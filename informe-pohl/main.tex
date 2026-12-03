@@ -49,6 +49,7 @@
 \usepgfplotslibrary{groupplots, fillbetween}
 \pgfplotsset{compat=1.17}
 \usepackage{booktabs}
+\usepackage{colortbl}
 \usepackage[section]{placeins}
 \usepackage{multirow}
 \usepackage[most]{tcolorbox}
@@ -147,7 +148,7 @@
   \section{#1}\subtitulo{#2}}
 
 % Índice: número en azul cobalto, título en azul marino y subtítulo en cursiva
-\def\l@section{\@tocline{1}{7pt}{0pt}{}{}}
+\def\l@section{\@tocline{1}{4pt}{0pt}{}{}}
 \renewcommand{\tocsection}[3]{%
   \indentlabel{\@ifnotempty{#2}{{\color{azulacero}#2}\quad}}{\color{azulprof}#3}}
 \def\l@subsection{\@tocline{2}{1pt}{1.55pc}{2.4pc}{\small}}
@@ -177,6 +178,9 @@
 \newcommand{\Tcoef}{t_{95,\nu}}               % factor de cobertura al 95 %
 \newcommand{\ext}[1]{U(#1)}                   % incertidumbre ampliada
 \newcommand{\mean}[1]{\overline{#1}}
+% Celdas de tablas: transitorio (gris) y picos excluidos (gris claro)
+\newcommand{\trans}[1]{\textcolor{grispizarra!60}{#1}}
+\newcommand{\excl}[1]{\textcolor{grispizarra!45}{#1}}
 % Dato pendiente de incorporar (se resalta con discreción)
 \newcommand{\pend}[1]{\textcolor{grispizarra}{\colorbox{grisclaro}{\strut\,#1\,}}}
 \newcommand{\pendiente}[1]{\textcolor{grispizarra}{\textit{[#1]}}}
@@ -191,6 +195,7 @@
 %        ENTORNOS FORMALES (enunciados numerados, estilo artículo)
 % =========================================================================
 \usepackage{amsthm}
+\usepackage{placeins}
 
 \newtheoremstyle{cienplano}{10pt}{10pt}{\itshape}{}%
   {\bfseries\color{azulprof}}{.}{0.6em}%
@@ -379,6 +384,10 @@
 % =========================================================================
 %                                DOCUMENTO
 % =========================================================================
+% Valores y ajustes calculados (scripts/analisis/gen.py)
+\input{tablas/valores}
+\input{tablas/ajustes-libre}
+
 \begin{document}
 % --- PORTADA ----------------------------------------------------------------
 \pagenumbering{alph}
@@ -392,10 +401,11 @@ Estudiamos el péndulo de Pohl, un oscilador de torsión formado por un anillo
 de cobre y un muelle en espiral, frenado por un electroimán y forzado por un
 motor a través de una biela. En la oscilación libre, sin electroimán y con el
 puente de la fuente en las posiciones~4 y~6, el periodo nos da la frecuencia
-natural, $\wz=(\pend{$\cdots\pm\cdots$})\ \si{\radian\per\second}$, y el
+natural, $\wz=(\valwz)\ \si{\radian\per\second}$, y el
 decrecimiento exponencial de los máximos, linealizado como
 $\ln\lvert\varphi_n\rvert$ frente a $t_n$, los coeficientes de
-amortiguamiento $\gamma_0$, $\gamma_4$ y $\gamma_6$ (\pend{valores}). En la
+amortiguamiento $\gamma_0=(\valGCero)$, $\gamma_4=(\valGCuatro)$ y
+$\gamma_6=(\valGSeis)\ \si[per-mode=power]{\per\second}$. En la
 oscilación forzada medimos la amplitud estacionaria $\beta$ para siete
 frecuencias $\Omega$ en torno a la resonancia y los tres amortiguamientos, y
 comparamos las curvas $\beta(\Omega)$ con la frecuencia de resonancia
@@ -412,14 +422,17 @@ típica y ampliada al \SI{95}{\percent}. \pend{Conclusión principal.}
 \seccion{Introducción}{Un oscilador que se deja frenar y empujar}\label{sec:introduccion}
 % =========================================================================
 Casi todo lo que oscila en la naturaleza lo hace en presencia de dos
-influencias externas: algo que le roba energía y algo que, de vez en cuando,
-se la devuelve. Un columpio se detiene por el rozamiento y vuelve a subir
+influencias externas: algo que le arrebata energía y algo que, cuando se da la ocasión,
+se la aporta. Un columpio se detiene por el rozamiento y vuelve a subir
 cuando alguien lo empuja en el momento justo; la membrana de un altavoz, un
-circuito sintonizado o la estructura de un puente responden de forma muy
+circuito sintonizado o la estructura de un puente mismamente responden de forma muy
 distinta según la frecuencia con que se les excite. Entender ese equilibrio
 entre disipación y forzamiento, y en particular el fenómeno de la
 \emph{resonancia}, es uno de los resultados centrales de la física de las
 oscilaciones~\cite{FIV,FRENCH}.
+
+Mostramos un curioso ejemplo de lo trascendental que resulta este fenómeno: cuando el Puente del Milenio de Londres se inauguró en el año 2000, el paso sincronizado de los peatones lo hizo balancearse lateralmente de forma tan
+llamativa que fue preciso cerrarlo y añadirle amortiguadores, una lección de resonancia a escala urbana.
 
 El péndulo que estudiamos lo ideó Robert Wichard Pohl en Gotinga, a comienzos
 del siglo~XX, precisamente para mostrar ese fenómeno en el aula, y su diseño
@@ -464,7 +477,7 @@ Hemos utilizado el siguiente instrumental (\cref{fig:montaje,fig:auxiliar}):
   \item Péndulo de Pohl: anillo de cobre que gira en torno a un eje horizontal,
         unido a un \emph{muelle en espiral}; fiel solidario con el anillo y
         escala graduada fija para leer la desviación angular.
-  \item Electroimán de frenado, cuyas bobinas abrazan la parte inferior del
+  \item Electroimán de frenado, cuyas bobinas «abrazan» la parte inferior del
         anillo.
   \item Motor de corriente continua con disco excéntrico y biela, y dos
         potenciómetros para ajustar su velocidad: uno de ajuste grueso y otro
@@ -477,7 +490,7 @@ Hemos utilizado el siguiente instrumental (\cref{fig:montaje,fig:auxiliar}):
 \end{itemize}
 
 \subsection{Montaje experimental}\label{sec:montaje}
-La \cref{fig:montaje} muestra el aparato en el laboratorio. El anillo de cobre
+La \cref{fig:montaje} muestra el susodicho aparato en el laboratorio. El anillo de cobre
 está unido al eje de giro por cuatro radios y, a través del eje, al extremo
 interior del muelle en espiral; el extremo exterior del muelle está sujeto a
 una palanca, el \emph{excitador}, que en la oscilación libre permanece
@@ -486,7 +499,7 @@ hace oscilar la palanca y esta, a su vez, retuerce periódicamente el muelle:
 así es como el motor le comunica al anillo un momento de fuerzas periódico.
 El fiel, solidario con el anillo, marca sobre la escala la desviación $\varphi$
 respecto de la posición de equilibrio, que debe coincidir con el cero; si no
-lo hace, se corrige girando a mano el disco del motor.
+lo hace, se corregiría girando a mano el disco del motor (en nuestro caso, no fue necesario).
 
 El electroimán se alimenta desde la fuente a través del rectificador, que
 convierte en continua la tensión alterna seleccionada con el puente enchufable
@@ -494,7 +507,7 @@ convierte en continua la tensión alterna seleccionada con el puente enchufable
 queda el rozamiento propio del aparato; cuanto mayor es la tensión elegida,
 más intenso es el campo y más fuerte el frenado. Un sensor en el eje del
 péndulo convierte el ángulo de giro en una señal que la unidad Cobra-3
-digitaliza y que PHYWE Measure representa en tiempo real como $\varphi(t)$.
+digitaliza y que el imprescindible programa de este laboratorio, PHYWE Measure, representa en tiempo real como $\varphi(t)$.
 La \cref{fig:esquema} resume el funcionamiento del aparato y los momentos que
 actúan sobre el anillo.
 
@@ -546,7 +559,7 @@ actúan sobre el anillo.
 la escala graduada fija y su desviación se lee con el fiel. El muelle en espiral
 une el eje del anillo con la palanca del excitador, que la biela mueve cuando
 el motor gira. El electroimán, alimentado desde la fuente a través del
-rectificador, frena el anillo induciendo en él corrientes de Foucault.}
+rectificador, frena el anillo induciendo en él las llamadas corrientes parásitas (de Foucault).}
 \label{fig:montaje}
 \end{figure}
 
@@ -608,7 +621,7 @@ momento de inercia $I$, se ha desviado un ángulo $\varphi$ desde la vertical
 (discontinua). Sobre él actúan el momento recuperador del muelle, $-k\varphi$,
 y el del frenado magnético, $-\eta\dot\varphi$, debido a las corrientes que el
 campo $\vec B$ del electroimán induce en el cobre (cruces: el campo entra en el
-papel). Con el motor en marcha, la biela mueve la palanca del excitador y el
+papel o, más bien, en el ordenador). Con el motor en marcha, la biela mueve la palanca del excitador y el
 muelle transmite al anillo un momento aproximadamente armónico, $M(t)$.}
 \label{fig:esquema}
 \end{figure}
@@ -635,16 +648,17 @@ fuerzas respecto del eje. Sobre él actúan tres:
         Lenz, la fuerza que el campo ejerce sobre esas corrientes se opone al
         movimiento que las crea y, como la densidad de corriente es
         proporcional a la velocidad, el momento resultante es
-        $-\eta\dot\varphi$~\cite{PURCELL}. El coeficiente $\eta$ crece con el
-        cuadrado del campo y, por tanto, con la corriente de la bobina: esa es
-        la palanca con la que regulamos el amortiguamiento. A él se suma un
-        pequeño rozamiento mecánico, que supondremos también proporcional a la
-        velocidad.
+        $-\eta\dot\varphi$~\cite{PURCELL}.
+        
+   \begin{observacion}[Un freno sin contacto]\label{obs:freno}
+   El coeficiente $\eta$ crece con el cuadrado del campo y, por tanto, con el cuadrado de la corriente de la bobina: esa es la palanca de la que nos valdremos para regular el amortiguamiento. Es un freno sin contacto, el mismo principio que emplean los frenos electromagnéticos de algunos trenes de alta velocidad y de las atracciones de caída libre. A él se suma un pequeño rozamiento mecánico, que supondremos, como buenos aspirantes a físicos, también proporcional a la velocidad.
+   \end{observacion}
+        
   \item \emph{El forzamiento.} Con el motor en marcha, la biela hace oscilar el
         extremo exterior del muelle, que transmite al anillo un momento
         periódico de la misma frecuencia angular $\Omega$ que el motor. Como
         la biela es mucho más larga que el radio de la excéntrica, ese momento
-        es prácticamente armónico, $M(t)=M_0\sin\Omega t$~\cite{GUION-P4}.
+        es prácticamente armónico, es decir, sinusoidal en el tiempo: $M(t)=M_0\sin\Omega t$~\cite{GUION-P4}.
 \end{itemize}
 La segunda ley de Newton para la rotación da, por tanto,
 \begin{equation}\label{eq:newton}
@@ -658,8 +672,7 @@ Dividiendo la \cref{eq:newton} por $I$ y definiendo
   \gamma\equiv\frac{\eta}{2I},\qquad
   \alpha_0\equiv\frac{M_0}{I},
 \end{equation}
-la ecuación del movimiento adopta la forma canónica del oscilador armónico
-amortiguado y forzado:
+la ecuación del movimiento adopta la forma canónica del oscilador armónico amortiguado y forzado, el mismo modelo que, con distintos ropajes, nos ha acompañado en todas las prácticas de este laboratorio:
 \begin{equation}\label{eq:movimiento}
   \ddot\varphi+2\gamma\dot\varphi+\wz^{2}\varphi=\alpha_0\sin\Omega t .
 \end{equation}
@@ -669,7 +682,7 @@ dimensiones de inversa de tiempo; y $\alpha_0$ mide la intensidad del
 forzamiento\footnote{En los apuntes de Física~IV~\cite{FIV} el término
 disipativo se escribe $\gamma\dot x$, de modo que aquel coeficiente es el doble
 del nuestro. Aquí seguimos la convención del guion~\cite{GUION-P4}, con el
-factor~2 explícito, que simplifica las soluciones.}.
+factor~2 explícito, que simplificará las soluciones.}.
 \end{definicion}
 
 \subsection{Oscilación libre amortiguada}\label{sec:libre}
@@ -721,10 +734,18 @@ amortiguamiento, y la propia linealidad de los datos pone a prueba la hipótesis
 de un frenado proporcional a la velocidad.
 \end{proposicion}
 
+En definitiva y sin complicarnos demasiado, el logaritmo convierte una curva que se aplana poco a poco en una recta, y
+nos permitirá leer $\gamma$ como una simple pendiente.
+
 \begin{observacion}[Lo que revela la forma del decrecimiento]\label{obs:coulomb}
-Si el frenado dominante fuera un rozamiento seco, de módulo constante, las
-amplitudes decrecerían en progresión \emph{aritmética} y no geométrica: una
-cantidad fija por ciclo~\cite{TAYLOR-CM}. En la representación
+Si el frenado dominante fuera un rozamiento seco, o \emph{de Coulomb}, de
+módulo constante, las amplitudes decrecerían en progresión
+\emph{aritmética} y no geométrica: una cantidad fija por ciclo~\cite{TAYLOR-CM}.
+Es el mismo Coulomb de la electrostática, que, por cierto, estudió también
+las oscilaciones de torsión de hilos metálicos para medir su constante
+recuperadora, el mismo papel que aquí desempeña $k$.
+
+En la representación
 semilogarítmica de la \cref{eq:linealizacion}, eso se manifestaría como una
 curvatura hacia abajo al final del registro, cuando las amplitudes son
 pequeñas. Vigilar esa curvatura, sobre todo sin electroimán, nos dirá hasta
@@ -747,13 +768,14 @@ entre dos máximos consecutivos de un mismo lado. El \emph{factor de calidad},
 que con nuestra convención es $Q=\wz/(2\gamma)$, indica cuántos radianes de
 oscilación tarda la energía, que decae como $e^{-2\gamma t}$, en reducirse en
 un factor $e$; para amortiguamiento débil, la energía perdida en cada ciclo es
-una fracción $2\pi/Q$ de la almacenada~\cite{FIV}.
+una fracción $2\pi/Q$ de la almacenada (a mayor Q, menor es la fracción de energía que se pierde en cada ciclo). Para hacernos una idea: un diapasón alcanza valores del orden de mil, y el
+cristal de cuarzo de un reloj, entre $10^{4}$ y $10^{6}$ ~\cite{FIV}.
 
 \subsection{Oscilación forzada: transitorio y estado estacionario}\label{sec:forzada}
-Con el motor en marcha, la solución general de la \cref{eq:movimiento} es la
+Con el motor en marcha (y empleando nuestros conocimientos de ecuaciones diferenciales), concluimos que la solución general de la \cref{eq:movimiento} es la
 suma de la solución general de la ecuación homogénea, ya conocida, y de una
 solución particular. Esta última se obtiene con comodidad pasando al plano
-complejo: si $z(t)$ resuelve
+complejo y entran en juego las exponenciales complejas de Euler: si $z(t)$ resuelve
 $\ddot z+2\gamma\dot z+\wz^{2}z=\alpha_0e^{\ii\Omega t}$, su parte imaginaria
 resuelve la \cref{eq:movimiento}. Ensayando $z=B\,e^{\ii\Omega t}$ resulta
 $B=\alpha_0/(\wz^{2}-\Omega^{2}+2\ii\gamma\Omega)$, cuyo módulo y argumento dan
@@ -774,23 +796,22 @@ con
 \end{equation}
 \end{proposicion}
 
-El transitorio recuerda las condiciones iniciales y se apaga con el tiempo
-característico $1/\gamma$; el término estacionario, en cambio, no depende de
-ellas: el anillo acaba oscilando con la frecuencia del motor, con una amplitud
-$\beta$ y un retraso $\delta$ que solo dependen de $\Omega$, $\wz$ y $\gamma$.
-El retraso crece con la frecuencia: es casi nulo cuando el motor gira despacio,
-vale exactamente $\pi/2$ cuando $\Omega=\wz$ (el anillo pasa por el
-equilibrio cuando la biela está en un extremo) y tiende a $\pi$, oposición de
-fase, cuando $\Omega\gg\wz$ (\figpanel{fig:resonancia}{b}).
+El transitorio guarda memoria de las condiciones iniciales y se apaga en un
+tiempo del orden de $1/\gamma$; el estacionario, en cambio, las olvida: el
+anillo acaba oscilando a la frecuencia del motor, con una amplitud $\beta$ y un
+retraso $\delta$ que solo dependen de $\Omega$, $\wz$ y $\gamma$. El retraso
+crece con la frecuencia: es casi nulo si el motor gira despacio, vale
+exactamente $\pi/2$ en $\Omega=\wz$ (el anillo cruza el equilibrio cuando la
+biela está en un extremo) y tiende a $\pi$, oposición de fase, si
+$\Omega\gg\wz$ (\figpanel{fig:resonancia}{b}).
 
 \begin{observacion}[Cuánto hay que esperar]\label{obs:espera}
-Para que el transitorio haya caído por debajo del \SI{1}{\percent} de su valor
-inicial hace falta que $e^{-\gamma t}<10^{-2}$, es decir, $t>\ln 100/\gamma\approx
-4.6/\gamma$. El tiempo de espera es, por tanto, más largo cuanto \emph{menor}
-es el amortiguamiento: precisamente sin electroimán, donde la resonancia es más
-aguda, es donde más paciencia hay que tener antes de empezar a registrar, y
-donde una medida precipitada mezcla en la amplitud la contribución del
-transitorio.
+Para que el transitorio caiga por debajo del \SI{1}{\percent} hace falta
+$e^{-\gamma t}<10^{-2}$, es decir, $t>\ln 100/\gamma\approx4.6/\gamma$: la
+espera es tanto más larga cuanto \emph{menor} es el amortiguamiento, y una
+medida precipitada mezcla el transitorio con la amplitud. Paradójicamente y
+para nuestra desgracia, el caso más vistoso (la resonancia aguda sin
+electroimán) es también el que más paciencia exige.
 \end{observacion}
 
 \subsection{La resonancia}\label{sec:resonancia}
@@ -802,7 +823,7 @@ resultado siguiente~\cite{GUION-P4,FIV}.
 
 \begin{proposicion}[Frecuencia y amplitud de resonancia]\label{prop:resonancia}
 Si $0<\gamma<\wz/\sqrt2$, la amplitud estacionaria crece con $\Omega$ desde
-$\beta(0)=\alpha_0/\wz^{2}$ hasta un máximo, y luego decrece. El máximo se
+$\beta(0)=\alpha_0/\wz^{2}$ hasta un máximo y después decrece. Ese máximo se
 alcanza en la \emph{frecuencia de resonancia}
 \begin{equation}\label{eq:resonancia}
   \WR=\sqrt{\wz^{2}-2\gamma^{2}},
@@ -815,22 +836,21 @@ Si $\gamma\geq\wz/\sqrt2$, no hay pico: la amplitud decrece monótonamente desde
 $\beta(0)$.
 \end{proposicion}
 
-La \cref{fig:resonancia} muestra la familia de curvas $\beta(\Omega)$ para
-varios amortiguamientos. Tres rasgos suyos guiarán la discusión de nuestras
+La \cref{fig:resonancia} recoge la familia de curvas $\beta(\Omega)$ para
+varios amortiguamientos. Tres de sus rasgos guiarán la discusión de nuestras
 medidas:
 \begin{itemize}
   \item \emph{La altura.} Para amortiguamiento débil,
         $\bR/\beta(0)\simeq\wz/(2\gamma)=Q$: el pico crece como $1/\gamma$ y,
-        sin rozamiento, la amplitud de resonancia divergería.
-  \item \emph{La anchura.} La curva de energía media, proporcional a
-        $\beta^{2}$, tiene una anchura a media altura
-        $\Delta\Omega\simeq2\gamma=\wz/Q$~\cite{FIV}: el pico se ensancha en
-        proporción directa al amortiguamiento.
-  \item \emph{La posición.} El desplazamiento del máximo respecto de la
-        frecuencia natural, $\wz-\WR\simeq\gamma^{2}/\wz$, es de segundo orden
-        en $\gamma/\wz$. Con amortiguamientos débiles, la resonancia delata el
-        rozamiento por su altura y su anchura, mucho antes que por su
-        posición.
+        sin rozamiento, divergería. Por suerte para el muelle, el rozamiento
+        nunca es nulo.
+  \item \emph{La anchura.} La energía media, proporcional a $\beta^{2}$, tiene
+        una anchura a media altura $\Delta\Omega\simeq2\gamma=\wz/Q$~\cite{FIV}:
+        el pico se ensancha en proporción directa al amortiguamiento.
+  \item \emph{La posición.} El máximo apenas se mueve:
+        $\wz-\WR\simeq\gamma^{2}/\wz$ es de segundo orden en $\gamma/\wz$. Dicho
+        de otro modo, el rozamiento aplasta y ensancha el pico mucho antes de
+        desplazarlo.
 \end{itemize}
 
 \begin{figure}[!htbp]
@@ -844,7 +864,9 @@ medidas:
   xtick={0,0.5,1,1.5,2},
 ]
 \nextgroupplot[ymin=0, ymax=7.2, ylabel={$\beta\,\wz^{2}/\alpha_0$},
-  legend style={at={(0.02,0.98)}, anchor=north west},
+  legend to name=leyresonancia,
+  legend columns=6,
+  legend style={/tikz/every even column/.append style={column sep=9pt}},
   title={\small(a)\ Amplitud}, title style={text=azulprof, yshift=-4pt}]
   \foreach \g/\c in {0.08/curva1, 0.12/curva2, 0.2/curva3, 0.35/curva4, 0.707/curva5}{
     \edef\tmp{\noexpand\addplot[\c] {1/sqrt((1-x^2)^2+4*\g^2*x^2)};}\tmp}
@@ -858,17 +880,17 @@ medidas:
     \edef\tmp{\noexpand\addplot[\c] {atan2(2*\g*x, 1-x^2)};}\tmp}
   \addplot[grispizarra!60, densely dashed, line width=0.4pt] coordinates {(0,90) (2,90)};
 \end{groupplot}
-\end{tikzpicture}
+\end{tikzpicture}\\[4pt]
+\pgfplotslegendfromname{leyresonancia}
 \caption{Respuesta estacionaria del oscilador forzado, según la
 \cref{eq:beta}, para cinco amortiguamientos. (a)~Amplitud normalizada por su
 valor estático $\alpha_0/\wz^{2}$: al crecer $\gamma$, el pico baja, se ensancha
-y se desplaza, muy poco, hacia frecuencias menores. La línea punteada es el
-lugar geométrico de los máximos, $\bR\wz^{2}/\alpha_0=[2(1-x^{4})]^{-1/2}$ con
-$x=\WR/\wz$, que se obtiene eliminando $\gamma$ entre las
-\cref{eq:resonancia,eq:amplitudR}; para $\gamma=\wz/\sqrt2$ el máximo se ha
-desplazado hasta $\Omega=0$. (b)~Desfase entre el forzamiento y la respuesta:
-todas las curvas pasan por $\delta=\pi/2$ en $\Omega=\wz$, y la transición es
-tanto más brusca cuanto menor es el amortiguamiento.}
+y se desplaza, muy poco, hacia frecuencias menores. La línea punteada une los
+máximos, $\bR\wz^{2}/\alpha_0=[2(1-x^{4})]^{-1/2}$ con $x=\WR/\wz$ (basta
+eliminar $\gamma$ entre las \cref{eq:resonancia,eq:amplitudR}); para
+$\gamma=\wz/\sqrt2$ el máximo llega a $\Omega=0$. (b)~Desfase entre el
+forzamiento y la respuesta: todas las curvas cruzan $\delta=\pi/2$ en
+$\Omega=\wz$, tanto más bruscamente cuanto menor es el amortiguamiento.}
 \label{fig:resonancia}
 \end{figure}
 
@@ -980,26 +1002,13 @@ al detener el anillo con la mano, los descartamos antes del ajuste.
 
 \begin{figure}[!htbp]
 \centering
-\begin{subfigure}[b]{\textwidth}\centering
-  \foto[0.8\textwidth]{figuras/picos-debil.jpg}
-  \caption{Amortiguamiento débil.}
-\end{subfigure}\\[8pt]
-\begin{subfigure}[b]{0.49\textwidth}\centering
-  \foto{figuras/picos-medio.jpg}
-  \caption{Amortiguamiento intermedio.}
-\end{subfigure}\hfill
-\begin{subfigure}[b]{0.49\textwidth}\centering
-  \foto{figuras/picos-fuerte.jpg}
-  \caption{Amortiguamiento fuerte.}
-\end{subfigure}
-\caption{Análisis de picos sobre tres oscilaciones libres, ordenadas de menor a
-mayor amortiguamiento. Las flechas señalan los máximos detectados, rotulados
-con su instante y su altura (\emph{Mostrar resultados}), y la ventana
-\emph{Análisis de picos} recoge para cada uno los instantes de entrada, máximo
-y salida, la altura y el área. Al aumentar el amortiguamiento, la amplitud cae
-en menos ciclos: en~(c), en apenas siete máximos pasa de
-\SI{77}{\degree} a \SI{12}{\degree}, mientras que en~(a) hacen falta casi
-veinte para una caída semejante.}
+\foto[0.78\textwidth]{figuras/picos-debil.jpg}
+\caption{Análisis de picos sobre la primera oscilación libre sin puente. Las
+flechas señalan los máximos detectados, rotulados con su instante y su altura
+(\emph{Mostrar resultados}), y la ventana \emph{Análisis de picos} recoge para
+cada uno los instantes de entrada, máximo y salida, la altura y el área. Los
+nueve registros de la oscilación libre se reúnen en la
+\cref{fig:capturas-libre}.}
 \label{fig:picos}
 \end{figure}
 
@@ -1074,8 +1083,10 @@ lo sumo, en
 \end{equation}
 Es un error \emph{relativo} y siempre del mismo signo. A ello se suma la
 resolución del sensor de ángulo.
-\pend{Fijar $u(\varphi_n)$ con el valor de $\wa$ medido y la resolución del
-sensor.}
+Con $\wa\approx\SI{3,43}{\radian\per\second}$ el sesgo es, a lo sumo, del
+\SI{1,5}{\percent}, pequeño frente a la dispersión de $\ln\varphi_n$ en torno
+a las rectas de ajuste (\cref{fig:ajuste-gamma}), que es la que fija la
+incertidumbre de $\gamma$.
 
 \subsubsection{Periodo y frecuencias}
 De la \cref{eq:periodo}, por la \cref{eq:propagacion},
@@ -1088,14 +1099,20 @@ y, para la frecuencia natural corregida, $\wz=\sqrt{\wa^{2}+\gamma^{2}}$,
 \begin{equation}\label{eq:uw0}
   u(\wz)=\frac{1}{\wz}\sqrt{\wa^{2}u^{2}(\wa)+\gamma^{2}u^{2}(\gamma)} .
 \end{equation}
+El periodo de la oscilación libre es la media de las tres medidas, con una
+incertidumbre que combina la desviación típica de la media ($\nu=2$) con la de
+la \cref{eq:uT}. En la oscilación forzada, donde a veces solo hay cinco
+máximos estacionarios, obtenemos $T$ como pendiente del ajuste de $t_n$
+frente a $n$, con $u(T)=\max(s_{\text{res}},u(t_n))/\sqrt{\sum(n-\bar n)^{2}}$.
 
 \subsubsection{Coeficiente de amortiguamiento}
 La incertidumbre de $\gamma$ es la de la pendiente del ajuste lineal,
 $u(\gamma)=u(b)$, con $\nu=N-2$ grados de libertad. Cada punto lleva una
 incertidumbre $u(\ln\lvert\varphi_n\rvert)=u(\varphi_n)/\lvert\varphi_n\rvert$,
 que, si $u(\varphi_n)$ es proporcional a $\varphi_n$, es la misma para todos;
-en ese caso el ajuste ordinario y el ponderado coinciden.
-\pend{Indicar si el ajuste es ponderado y con qué pesos.}
+en ese caso el ajuste ordinario y el ponderado coinciden, y usamos el primero.
+Con tres medidas por amortiguamiento, tomamos la media $\bar\gamma$ y como
+incertidumbre la desviación típica de la media, $s/\sqrt3$ ($\nu=2$).
 
 \subsubsection{Frecuencia de resonancia esperada}
 De la \cref{eq:resonancia},
@@ -1109,66 +1126,316 @@ De la \cref{eq:resonancia},
 \newpage
 \seccion{Análisis de datos y resultados}{Lo que dicen las medidas}\label{sec:analisis}
 % =========================================================================
-\subsection{Frecuencia natural}\label{sec:res-w0}
-\begin{pendientebox}[Cuestión 1]
-Tabla con los instantes de los máximos de la oscilación libre sin
-electroimán. Periodo $T$ por la \cref{eq:periodo}, frecuencia $\wa$ y
-frecuencia natural $\wz$ corregida con $\gamma_0$ (\cref{obs:w0}), con sus
-incertidumbres típica y ampliada. Comprobación opcional: ajuste lineal de
-$t_n$ frente a $n$, cuya pendiente es $T$.
-\end{pendientebox}
+\subsection{Datos experimentales}\label{sec:datos}
+De cada tabla de \emph{Análisis de picos} conservamos solo las dos columnas que
+intervienen en el análisis: el instante del máximo, $t_n$, y su altura,
+$\varphi_n$. Los instantes de entrada y salida y el área del pico no se usan.
+Los tiempos se registran en múltiplos de \SI{0,1}{\second} y las alturas se
+dan redondeadas a \SI{0,1}{\degree}.
 
-\subsection{Coeficientes de amortiguamiento}\label{sec:res-gamma}
-\begin{pendientebox}[Cuestión 2]
-Tabla con $t_n$, $\varphi_n$ y $\ln\lvert\varphi_n\rvert$ para los tres
-amortiguamientos (sin puente, puente en~4 y en~6), señalando los puntos
-excluidos del ajuste y el motivo. Gráfica semilogarítmica con las tres rectas
-de ajuste (\cref{met:gamma}). Parámetros del ajuste con sus incertidumbres y
-coeficiente de determinación. Comprobar la curvatura de la
-\cref{obs:coulomb} y comparar $\gamma_0$, $\gamma_4$ y $\gamma_6$ entre sí.
-\end{pendientebox}
+\subsubsection{Oscilación libre amortiguada}
+Para cada grado de amortiguamiento realizamos tres medidas, lo que nos permite
+obtener un resultado más fiable que con una sola y detectar cualquier medida
+que se aparte notablemente de las demás (\cref{tab:libre-0,tab:libre-46}). La
+\cref{fig:capturas-libre} reúne los nueve registros.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Oscilación libre sin puente: instantes $t_n$ (\si{\second}) y alturas
+$\varphi_n$ (\si{\degree}) de los máximos sucesivos en las tres medidas. Con
+$^{*}$, el pico excluido: el primero de la medida~3, en el que se soltó el
+anillo.}
+\label{tab:libre-0}
+\input{tablas/libre-datos-0}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Oscilación libre con el puente en las posiciones 4 y 6: instantes
+$t_n$ (\si{\second}) y alturas $\varphi_n$ (\si{\degree}) de los máximos. Con
+$^{*}$, los picos espurios excluidos (\cref{sec:res-gamma}).}
+\label{tab:libre-46}
+\begin{subtable}[t]{0.495\textwidth}\centering
+  \caption{Puente 4, $\gamma_4$.}
+  \input{tablas/libre-datos-4}
+\end{subtable}\hfill
+\begin{subtable}[t]{0.495\textwidth}\centering
+  \caption{Puente 6, $\gamma_6$.}
+  \input{tablas/libre-datos-6}
+\end{subtable}
+\end{table}
 
 \begin{figure}[!htbp]
 \centering
-\huecofigura{Gráfica: $\ln\lvert\varphi_n\rvert$ frente a $t_n$ para los tres
-amortiguamientos, con sus rectas de ajuste.}
-\caption{\pendiente{Pie de figura.}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}r ccc@{}}
+  & {\small\scshape\color{azulprof}sin puente} & {\small\scshape\color{azulprof}puente 4}
+  & {\small\scshape\color{azulprof}puente 6} \\[2pt]
+  \rotatebox{90}{\footnotesize\hspace{8pt}medida 1} &
+  \foto[0.315\textwidth]{figuras/libre-g0-m1.png} & \foto[0.315\textwidth]{figuras/libre-g4-m1.png} &
+  \foto[0.315\textwidth]{figuras/libre-g6-m1.png} \\[1pt]
+  \rotatebox{90}{\footnotesize\hspace{8pt}medida 2} &
+  \foto[0.315\textwidth]{figuras/libre-g0-m2.png} & \foto[0.315\textwidth]{figuras/libre-g4-m2.png} &
+  \foto[0.315\textwidth]{figuras/libre-g6-m2.png} \\[1pt]
+  \rotatebox{90}{\footnotesize\hspace{8pt}medida 3} &
+  \foto[0.315\textwidth]{figuras/libre-g0-m3.png} & \foto[0.315\textwidth]{figuras/libre-g4-m3.png} &
+  \foto[0.315\textwidth]{figuras/libre-g6-m3.png}
+\end{tabular}
+\caption{Registros $\varphi(t)$ de la oscilación libre con los máximos
+señalados por el análisis de picos. Por columnas, de menor a mayor
+amortiguamiento; por filas, las tres medidas.}
+\label{fig:capturas-libre}
+\end{figure}
+
+\subsubsection{Oscilación forzada}
+Encontrar la resonancia con el péndulo de Pohl fue un proceso tedioso, que
+exigió mucha paciencia tanto a quienes firmamos este informe como a los
+profesores y asistentes que nos ayudaron. No podemos afirmar que la frecuencia
+que tomamos como de resonancia lo sea exactamente, pero tras muchos intentos
+dimos con una muy próxima a ella.
+
+La \cref{tab:forzada} resume, para cada paso del potenciómetro fino y cada
+amortiguamiento, la frecuencia de forzamiento y la amplitud estacionaria,
+obtenidas con los \cref{met:periodo,met:beta} a partir de los máximos con
+$n\geq n_0$. Las tablas completas se recogen en el
+\hyperref[ap:forzada]{apéndice~\ref*{ap:forzada}}, y la
+\cref{fig:capturas-forzada} muestra los registros en la resonancia.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Oscilación forzada: frecuencia $\Omega$ y amplitud estacionaria
+$\beta$, con su incertidumbre típica. Con $^{\dagger}$, registros sin meseta
+estacionaria ($|\delta|>\SI{10}{\percent}$), en los que $\beta$ está
+sobrestimada. En el paso $+2$, el registro con el puente en 6 es idéntico al
+de la posición 4 y lo descartamos.}
+\label{tab:forzada}
+\input{tablas/forzada-resumen}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.325\textwidth}\centering
+  \foto{figuras/forzada-R-g0.png}
+  \caption{Sin puente.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.325\textwidth}\centering
+  \foto{figuras/forzada-R-g4.png}
+  \caption{Puente 4.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.325\textwidth}\centering
+  \foto{figuras/forzada-R-g6.png}
+  \caption{Puente 6.}
+\end{subfigure}
+\caption{Registros de la oscilación forzada en el paso de resonancia. Con el
+puente, la amplitud cae desde el valor que tenía sin él hasta una meseta.}
+\label{fig:capturas-forzada}
+\end{figure}
+
+\FloatBarrier
+% -------------------------------------------------------------------------
+\subsection{Frecuencia natural}\label{sec:res-w0}
+Aplicamos el \cref{met:periodo} a las tres medidas sin puente
+(\cref{tab:periodo}) y, como comprobación, ajustamos $t_n$ frente a $n$.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Periodo de la oscilación libre sin puente, con su incertidumbre
+típica.}
+\label{tab:periodo}
+\input{tablas/libre-periodo}
+\end{table}
+
+\begin{destacado}[Cuestión 1 · frecuencia natural]
+$\mean{T}=\valT\ \si{\second}$, \quad
+$\wa=2\pi/\mean{T}=\valw\ \si{\radian\per\second}$, \quad
+$\wz=\sqrt{\wa^{2}+\gamma_0^{2}}=\valwz\ \si{\radian\per\second}$.\\[3pt]
+Al \SI{95}{\percent} ($t_{95,2}=\num{4.303}$):
+$\wz=\valwzU\ \si{\radian\per\second}$. La corrección
+$\wz-\wa=\valDw\ \si{\radian\per\second}$ es despreciable
+(\cref{obs:w0}).
+\end{destacado}
+
+\begin{pendientebox}[Redactar]
+Comentar la coincidencia de las tres medidas y el acuerdo entre los dos
+métodos. Dato útil para la discusión: en la primera mitad de cada registro
+($\varphi\approx\SI{65}{\degree}$) el periodo es entre \SIlist{0,03;0,05}{\second}
+más largo que en la segunda ($\varphi\approx\SI{27}{\degree}$).
+\end{pendientebox}
+
+% -------------------------------------------------------------------------
+\subsection{Coeficientes de amortiguamiento}\label{sec:res-gamma}
+Ajustamos $\ln\varphi_n=a-\gamma t_n$ a cada medida (\cref{met:gamma}). La
+\cref{tab:gamma} recoge los parámetros y la \cref{fig:ajuste-gamma} los
+representa en la forma linealizada de la \cref{eq:linealizacion}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Ajustes lineales de $\ln\varphi_n$ frente a $t_n$, con incertidumbres
+típicas. La media de cada amortiguamiento lleva como incertidumbre la
+desviación típica de la media ($\nu=2$).}
+\label{tab:gamma}
+\input{tablas/libre-gamma}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[datos, width=0.8\textwidth, height=0.52\textwidth,
+  xmin=-0.5, xmax=33, ymin=-0.1, ymax=2.5,
+  xlabel={$t_n-t_1$ (\si{\second})},
+  ylabel={$\ln\lvert\varphi_1/\varphi_n\rvert$},
+  legend to name=leylog, legend columns=3,
+  legend style={font=\scriptsize, /tikz/every even column/.append style={column sep=6pt}}]
+  % rectas con la gamma media de cada amortiguamiento
+  \addplot[azulprof, densely dashed, line width=0.8pt, domain=0:33] {\fitGmo*x};
+  \addplot[azulacero, densely dashed, line width=0.8pt, domain=0:33] {\fitGmc*x};
+  \addplot[turquesa!90!azulprof, densely dashed, line width=0.8pt, domain=0:15] {\fitGms*x};
+  % puntos de las tres medidas de cada amortiguamiento
+  \addplot[puntoA] table {datos/libre-g0-m1-rel.dat};
+  \addplot[puntoB] table {datos/libre-g4-m1-rel.dat};
+  \addplot[puntoC] table {datos/libre-g6-m1-rel.dat};
+  \foreach \m in {2,3}{
+    \addplot[puntoA, forget plot] table {datos/libre-g0-m\m-rel.dat};
+    \addplot[puntoB, forget plot] table {datos/libre-g4-m\m-rel.dat};
+    \addplot[puntoC, forget plot] table {datos/libre-g6-m\m-rel.dat};}
+  \legend{{Ajuste: $\bar\gamma_0=(\valGCero)\ \si[per-mode=power]{\per\second}$},
+          {Ajuste: $\bar\gamma_4=(\valGCuatro)\ \si[per-mode=power]{\per\second}$},
+          {Ajuste: $\bar\gamma_6=(\valGSeis)\ \si[per-mode=power]{\per\second}$},
+          Sin puente, Puente 4, Puente 6}
+\end{axis}
+\end{tikzpicture}\\[3pt]
+\pgfplotslegendfromname{leylog}
+\caption{Linealización del decrecimiento: $\ln\lvert\varphi_1/\varphi_n\rvert$
+frente a $t_n-t_1$ para las tres medidas de cada amortiguamiento, con la recta
+de pendiente $\bar\gamma$. Las barras de error
+($u(t_n)=\SI{0,03}{\second}$, $u(\ln\varphi_n)\lesssim\num{0.01}$) son menores
+que los puntos.}
 \label{fig:ajuste-gamma}
 \end{figure}
 
-\subsection{Curvas de resonancia}\label{sec:res-curvas}
-\begin{pendientebox}[Cuestión 3]
-Tablas con $T$, $\Omega$ y $\beta$ para las siete frecuencias de forzamiento y
-los tres amortiguamientos (\cref{met:periodo,met:beta}). Gráfica de $\beta$
-frente a $\Omega$ con las tres series y sus barras de incertidumbre.
+\begin{destacado}[Cuestión 2 · coeficientes de amortiguamiento]
+$\bar\gamma_0=\valGCero\ \si[per-mode=power]{\per\second}$, \quad
+$\bar\gamma_4=\valGCuatro\ \si[per-mode=power]{\per\second}$, \quad
+$\bar\gamma_6=\valGSeis\ \si[per-mode=power]{\per\second}$.\\[3pt]
+Al \SI{95}{\percent}: \valGCeroU, \valGCuatroU\ y \valGSeisU\ \si[per-mode=power]{\per\second};
+factores de calidad $Q=\wz/(2\bar\gamma)\approx\valQCero$, \valQCuatro\ y
+\valQSeis.
+\end{destacado}
+
+\begin{pendientebox}[Redactar]
+$\gamma$ crece con la tensión del electroimán y siempre $\gamma\ll\wz$
+(amortiguamiento débil). Los puntos se curvan ligeramente hacia arriba al final
+(los residuos de los ajustes son negativos en los extremos y positivos en el
+centro): la firma del rozamiento seco de la \cref{obs:coulomb}. Por eso la medida~3 sin puente, que
+no llega a amplitudes pequeñas, da un $\gamma_0$ menor.
 \end{pendientebox}
+
+% -------------------------------------------------------------------------
+\subsection{Curvas de resonancia}\label{sec:res-curvas}
+La \cref{fig:curvas} representa $\beta$ frente a la $\Omega$ medida
+(\cref{tab:forzada}), junto con las frecuencias de resonancia esperadas
+(\cref{sec:res-WR}).
 
 \begin{figure}[!htbp]
 \centering
-\huecofigura[6.2cm]{Gráfica: amplitud estacionaria $\beta$ frente a la
-frecuencia de forzamiento $\Omega$ para los tres amortiguamientos, con las
-frecuencias de resonancia esperadas $\WR$ señaladas.}
-\caption{\pendiente{Pie de figura.}}
+\begin{tikzpicture}
+\begin{axis}[datos, width=0.9\textwidth, height=0.52\textwidth,
+  xmin=3.32, xmax=3.445, ymin=0, ymax=130,
+  xtick={3.32,3.34,...,3.44},
+  xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+  xlabel={$\Omega$ (\si{\radian\per\second})}, ylabel={$\beta$ (\si{\degree})},
+  legend to name=leycurvas, legend columns=4,
+  legend style={/tikz/every even column/.append style={column sep=9pt}},
+  error bars/error bar style={line width=0.5pt},
+  error bars/error mark options={rotate=90, mark size=1.6pt, line width=0.5pt}]
+  % banda de la resonancia esperada (las tres casi coinciden)
+  \fill[grisclaro!70] (axis cs:\WRs-\UWRs,0) rectangle (axis cs:\WRo+\UWRo,130);
+  \addplot[azulprof, densely dashed, line width=0.7pt, forget plot] coordinates {(\WRo,0) (\WRo,130)};
+  \addplot[azulacero, densely dashed, line width=0.7pt, forget plot] coordinates {(\WRc,0) (\WRc,130)};
+  \addplot[turquesa, densely dashed, line width=0.7pt, forget plot] coordinates {(\WRs,0) (\WRs,130)};
+  % datos
+  \addplot[puntoA, error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
+    table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g0-ok.dat};
+  \addplot[puntoB, error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
+    table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g4-ok.dat};
+  \addplot[puntoC, error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
+    table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g6-ok.dat};
+  \addplot[only marks, mark=o, mark size=2.3pt, grispizarra, line width=0.6pt,
+    error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
+    table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g6-no.dat};
+  \addplot[only marks, mark=o, mark size=2.3pt, grispizarra, line width=0.6pt, forget plot,
+    error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
+    table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g4-no.dat};
+  \legend{$\gamma_0$ · sin puente, $\gamma_4$ · puente 4, $\gamma_6$ · puente 6, sin meseta ($^{\dagger}$)}
+  \node[anchor=north east, font=\scriptsize, text=grispizarra, align=right]
+    at (axis cs:3.443,127) {$\WR\pm U$\\(esperadas)};
+\end{axis}
+\end{tikzpicture}\\[3pt]
+\pgfplotslegendfromname{leycurvas}
+\caption{Curvas de resonancia: amplitud estacionaria $\beta$ frente a la
+frecuencia de forzamiento $\Omega$ para los tres amortiguamientos. Las líneas
+discontinuas marcan las $\WR$ esperadas y la banda, su incertidumbre
+ampliada. Los círculos abiertos son registros sin meseta estacionaria.}
 \label{fig:curvas}
 \end{figure}
 
-\subsection{Frecuencias de resonancia}\label{sec:res-WR}
-\begin{pendientebox}[Cuestión 4]
-Valores esperados de $\WR$ para cada amortiguamiento a partir de $\wz$ y
-$\gamma$ (\cref{eq:resonancia,eq:uWR}), indicados en la gráfica anterior.
-Comparación con la frecuencia a la que se observa el máximo de cada curva,
-con el criterio de compatibilidad de la \cref{sec:incertidumbres}.
+\begin{pendientebox}[Redactar · Cuestión 3]
+Describir la forma de las tres series: alturas y anchuras, y la posición de
+los máximos respecto de la banda de $\WR$.
 \end{pendientebox}
 
+% -------------------------------------------------------------------------
+\subsection{Frecuencias de resonancia}\label{sec:res-WR}
+Con $\wz$ y $\bar\gamma$, la \cref{eq:resonancia} da las $\WR$ esperadas; las
+comparamos con la frecuencia de la mayor amplitud medida
+(\cref{tab:WR}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Frecuencia de resonancia esperada, con su incertidumbre típica $u$ y
+ampliada $U$, frente a la del máximo medido. La última columna es la
+discrepancia en unidades de la incertidumbre ampliada combinada: compatibles
+si es menor que 1.}
+\label{tab:WR}
+\input{tablas/forzada-WR}
+\end{table}
+
+\begin{pendientebox}[Redactar · Cuestión 4]
+Las tres $\WR$ son indistinguibles (difieren en $\gamma^{2}/\wz$). Los máximos
+medidos quedan por debajo: incompatibles para $\gamma_0$ (2,3) y al límite
+para $\gamma_4$ (1,1); compatible para $\gamma_6$ (0,8).
+\end{pendientebox}
+
+% -------------------------------------------------------------------------
 \subsection{Discusión}\label{sec:discusion-res}
-\begin{pendientebox}[Cuestión 5]
-Cómo cambian la altura y la anchura del pico con el amortiguamiento
-(\cref{sec:resonancia}) y si las razones entre alturas son coherentes con las
-razones entre los $\gamma$ medidos. Por qué las tres $\WR$ apenas se
-distinguen entre sí. Posibles fuentes de discrepancia: transitorio no
-extinguido, amplitudes fuera del régimen lineal del muelle, rozamiento añadido
-por la biela al conectar el motor, número de frecuencias medidas cerca del
-pico.
+\begin{pendientebox}[Redactar · Cuestión 5]
+\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=2pt]
+  \item \emph{Altura.} $\bR\propto1/\gamma$: se espera
+        $\beta_{4}/\beta_{0}\approx\gamma_0/\gamma_4\approx0.66$ y
+        $\beta_{6}/\beta_{0}\approx0.35$; medimos $0.63$ y $0.33$.
+  \item \emph{Posición.} Los máximos aparecen por debajo de $\WR$. Posible
+        causa: el periodo crece con la amplitud (\cref{sec:res-w0}); a
+        $\beta\approx\SI{110}{\degree}$ la frecuencia propia del anillo baja
+        hasta $\approx\SI{3,34}{\radian\per\second}$, justo donde está el máximo
+        sin puente.
+  \item \emph{Motor.} Con el motor fijo, $\Omega$ es
+        $\approx\SI{0,04}{\radian\per\second}$ mayor con el puente que sin él:
+        ¿la carga del electroimán altera la alimentación del motor?
+  \item \emph{Datos.} Barrido sin puente muy estrecho
+        ($\Delta\Omega\approx\SI{0,02}{\radian\per\second}$); registros cortos
+        con puente 6 (sin meseta); registro duplicado en el paso $+2$.
+\end{itemize}
 \end{pendientebox}
 
 \ornamento
@@ -1188,6 +1455,15 @@ mejoras que proponemos.
 \newpage
 %                              BIBLIOGRAFÍA
 % =========================================================================
+\appendix
+\seccion{Datos de la oscilación forzada}{Tablas completas}\label{ap:forzada}
+Máximos registrados en cada paso del potenciómetro fino y para cada
+amortiguamiento, tal como los da el análisis de picos.
+
+\input{tablas/apendice-forzada}
+
+\FloatBarrier
+\newpage
 \nocite{CRAWFORD,TIPLER,TAYLOR}
 \printbibliography[title={Referencias}]
 
