@@ -211,8 +211,8 @@
 \newtheorem{proposicion}{Proposición}[section]
 \newtheorem{teorema}[proposicion]{Teorema}
 \newtheorem{resultado}[proposicion]{Resultado}
-\newtheorem{conclusion}[proposicion]{Conclusión}
 \theoremstyle{ciendef}
+\newtheorem{conclusion}[proposicion]{Conclusión}
 \newtheorem{definicion}[proposicion]{Definición}
 \newtheorem{hipotesis}[proposicion]{Hipótesis}
 \newtheorem{calculo}[proposicion]{Cálculo}
@@ -411,7 +411,10 @@ frecuencias $\Omega$ en torno a la resonancia y los tres amortiguamientos, y
 comparamos las curvas $\beta(\Omega)$ con la frecuencia de resonancia
 esperada, $\WR=\sqrt{\wz^{2}-2\gamma^{2}}$. Los máximos se extraen con el
 análisis de picos de PHYWE Measure y los resultados se dan con incertidumbre
-típica y ampliada al \SI{95}{\percent}. \pend{Conclusión principal.}
+típica y ampliada al \SI{95}{\percent}. La altura del pico escala como
+$1/\gamma$, tal y como predice la teoría, pero los máximos aparecen por debajo
+de $\WR\approx\SI{3.43}{\radian\per\second}$: a grandes amplitudes la
+frecuencia propia del anillo disminuye, un límite claro del modelo lineal.
 \end{abstract}
 
 \maketitle
@@ -946,11 +949,11 @@ las amplitudes $\varphi_n$ de los máximos sucesivos, que son los datos de la
 \subsection{Oscilación forzada}\label{sec:proc-forzada}
 \begin{enumerate}
   \item Retiramos el puente, encendemos el motor y situamos el potenciómetro
-        de ajuste grueso entre~20 y~30, donde se encuentra la resonancia. Con
+        de ajuste grueso entre~20 y~30, donde se encuentra la ansiada resonancia. Con
         los dos potenciómetros buscamos la frecuencia a la que la amplitud es
         máxima. Cerca de ella, sin electroimán, la amplitud llega a rebasar el
-        recorrido de la escala, por lo que conviene acercarse con cuidado.
-  \item Alcanzada la resonancia, esperamos a que se establezca el régimen
+        recorrido de la escala, por lo que conviene acercarse con cuidado, hecho que comprobamos en nuestras propias carnes.
+  \item Alcanzada la resonancia (aunque en esta práctica distamos de conseguirlo, por lo que nos tuvimos que conformar con una frecuencia cercana a la misma), esperamos a que se establezca el régimen
         estacionario (\cref{obs:espera}) y registramos más de veinte
         oscilaciones, de las que obtendremos la amplitud $\beta$ y la
         frecuencia $\Omega$. Sin tocar los potenciómetros, colocamos el puente
@@ -964,13 +967,6 @@ las amplitudes $\varphi_n$ de los máximos sucesivos, que son los datos de la
         únicamente con el potenciómetro fino. En total son siete frecuencias
         y tres amortiguamientos, veintiún registros.
 \end{enumerate}
-
-\begin{pendientebox}[Procedimiento]
-Completar con los detalles propios de nuestra sesión: desviación inicial
-aproximada en la oscilación libre, número de máximos registrados en cada
-caso, tiempo de espera hasta el estacionario y posiciones del potenciómetro
-fino utilizadas.
-\end{pendientebox}
 
 \subsection{Análisis de picos}\label{sec:picos}
 Para extraer los máximos de cada registro usamos la función \emph{Análisis de
@@ -1254,7 +1250,7 @@ típica.}
 \input{tablas/libre-periodo}
 \end{table}
 
-\begin{destacado}[Cuestión 1 · frecuencia natural]
+\begin{destacado}[Cuestión 1 · frecuencia natural] \label{Cuest:1}
 $\mean{T}=\valT\ \si{\second}$, \quad
 $\wa=2\pi/\mean{T}=\valw\ \si{\radian\per\second}$, \quad
 $\wz=\sqrt{\wa^{2}+\gamma_0^{2}}=\valwz\ \si{\radian\per\second}$.\\[3pt]
@@ -1264,12 +1260,11 @@ $\wz-\wa=\valDw\ \si{\radian\per\second}$ es despreciable
 (\cref{obs:w0}).
 \end{destacado}
 
-\begin{pendientebox}[Redactar]
-Comentar la coincidencia de las tres medidas y el acuerdo entre los dos
-métodos. Dato útil para la discusión: en la primera mitad de cada registro
-($\varphi\approx\SI{65}{\degree}$) el periodo es entre \SIlist{0,03;0,05}{\second}
-más largo que en la segunda ($\varphi\approx\SI{27}{\degree}$).
-\end{pendientebox}
+
+Luego podemos concluir que entre ambos métodos se produce una gran correlación a la hora de hallar el periodo de oscilación libre del péndulo. En particular, se debe reseñar la gran concordancia entre ambos métodos para obtener el periodo de oscilación relativo a la segunda medida.
+Además, el que las incertidumbres obtenidas para ambos métodos se encuentren en el mismo rango de órdenes de magnitud, es un síntoma de la coherencia de la que se habla.
+
+Otra apreciación importante, que nos habla de la validez de nuestro modelo, es la que se recalca al final de la ~\ref{Cuest:1}: dado que la corrección $\omega_0 - \omega$ es despreciable, podemos concluir que nos hallamos efectivamente en el rango del amortiguamiento subcrítico o débil.    
 
 % -------------------------------------------------------------------------
 \subsection{Coeficientes de amortiguamiento}\label{sec:res-gamma}
@@ -1327,18 +1322,20 @@ que los puntos.}
 $\bar\gamma_0=\valGCero\ \si[per-mode=power]{\per\second}$, \quad
 $\bar\gamma_4=\valGCuatro\ \si[per-mode=power]{\per\second}$, \quad
 $\bar\gamma_6=\valGSeis\ \si[per-mode=power]{\per\second}$.\\[3pt]
-Al \SI{95}{\percent}: \valGCeroU, \valGCuatroU\ y \valGSeisU\ \si[per-mode=power]{\per\second};
+Al \SI{95}{\percent}: $\bar\gamma_0 = $ \text{ }\valGCeroU, $\bar\gamma_4 = $ \text{ }\valGCuatroU\ y $\bar\gamma_6 = $ \text{ }\valGSeisU\ \si[per-mode=power]{\per\second};
 factores de calidad $Q=\wz/(2\bar\gamma)\approx\valQCero$, \valQCuatro\ y
 \valQSeis.
 \end{destacado}
 
-\begin{pendientebox}[Redactar]
-$\gamma$ crece con la tensión del electroimán y siempre $\gamma\ll\wz$
-(amortiguamiento débil). Los puntos se curvan ligeramente hacia arriba al final
-(los residuos de los ajustes son negativos en los extremos y positivos en el
-centro): la firma del rozamiento seco de la \cref{obs:coulomb}. Por eso la medida~3 sin puente, que
-no llega a amplitudes pequeñas, da un $\gamma_0$ menor.
-\end{pendientebox}
+
+Por lo tanto, a partir de la anterior gráfica y obtenidos los valores de los coeficientes de amortiguamiento para cada tensión aplicada por medio del electroimán, podemos asegurar que:
+\newpage
+\begin{enumerate}
+    \item El coeficiente de amortiguamiento crece con la tensión aplicada por medio del electroimán.
+    \item En ningún momento se abandona el régimen de amortiguamiento débil y por tanto dicho modelo resulta válido para nuestros posteriores análisis.
+    En particular, dada la frecuencia natural del péndulo, $\omega_0= 3.34 \pm 0.04 $ rad/s, y sea $\bar\gamma_6 = 0.164 \pm 0.008$ s $^{-1}$ el mayor de los coeficientes de amortiguamiento, se verifica que, $\gamma \ll \omega_0$.
+    \item La ligera curvatura que se observa para los últimos puntos en los tres ajustes representados en la gráfica anterior, es la firma del rozamiento seco del que se habla en la \cref{obs:coulomb}. De ahí que para la tercera medida sin el puente, que no alcanza amplitudes grandes, se obtenga un coeficiente de amortiguamiento $\gamma_0$ menor en comparación al de las medidas anteriores.
+\end{enumerate}
 
 % -------------------------------------------------------------------------
 \subsection{Curvas de resonancia}\label{sec:res-curvas}
@@ -1348,51 +1345,69 @@ La \cref{fig:curvas} representa $\beta$ frente a la $\Omega$ medida
 
 \begin{figure}[!htbp]
 \centering
+% Curvas teóricas: beta(Omega) = alpha_0 / sqrt((w0^2 - Omega^2)^2 + 4 gamma^2 Omega^2),
+% con w0 y gamma de la oscilación libre y alpha_0 ajustado por mínimos cuadrados
+% a los registros estacionarios de cada serie (en grados por segundo al cuadrado).
+\def\wzv{3.42662}
+\def\gO{0.057159}\def\gC{0.086475}\def\gS{0.164321}
+\def\aO{71.58}\def\aC{42.44}\def\aS{35.27}
 \begin{tikzpicture}
-\begin{axis}[datos, width=0.9\textwidth, height=0.52\textwidth,
-  xmin=3.32, xmax=3.445, ymin=0, ymax=130,
-  xtick={3.32,3.34,...,3.44},
+\begin{axis}[datos, width=0.92\textwidth, height=0.6\textwidth,
+  xmin=3.30, xmax=3.47, ymin=0, ymax=200,
+  xtick={3.30,3.32,...,3.46},
   xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
-  xlabel={$\Omega$ (\si{\radian\per\second})}, ylabel={$\beta$ (\si{\degree})},
-  legend to name=leycurvas, legend columns=4,
-  legend style={/tikz/every even column/.append style={column sep=9pt}},
+  xlabel={Frecuencia de forzamiento $\Omega$ (\si{\radian\per\second})},
+  ylabel={Amplitud estacionaria $\beta$ (\si{\degree})},
+  legend to name=leycurvas, legend columns=2,
+  legend style={font=\scriptsize, /tikz/every even column/.append style={column sep=14pt}},
   error bars/error bar style={line width=0.5pt},
   error bars/error mark options={rotate=90, mark size=1.6pt, line width=0.5pt}]
-  % banda de la resonancia esperada (las tres casi coinciden)
-  \fill[grisclaro!70] (axis cs:\WRs-\UWRs,0) rectangle (axis cs:\WRo+\UWRo,130);
-  \addplot[azulprof, densely dashed, line width=0.7pt, forget plot] coordinates {(\WRo,0) (\WRo,130)};
-  \addplot[azulacero, densely dashed, line width=0.7pt, forget plot] coordinates {(\WRc,0) (\WRc,130)};
-  \addplot[turquesa, densely dashed, line width=0.7pt, forget plot] coordinates {(\WRs,0) (\WRs,130)};
-  % datos
+  % banda y línea de la resonancia esperada (las tres casi coinciden)
+  \fill[grisclaro!80] (axis cs:\WRs-\UWRs,0) rectangle (axis cs:\WRo+\UWRo,200);
+  \addplot[grispizarra, densely dotted, line width=0.7pt] coordinates {(\WRo,0) (\WRo,200)};
+  % curvas teóricas
+  \addplot[azulprof, densely dashed, line width=0.8pt, domain=3.30:3.47, samples=300]
+    {\aO/sqrt((\wzv^2-x^2)^2+4*\gO^2*x^2)};
+  \addplot[azulacero, densely dashed, line width=0.8pt, domain=3.30:3.47, samples=300]
+    {\aC/sqrt((\wzv^2-x^2)^2+4*\gC^2*x^2)};
+  \addplot[turquesa!90!azulprof, densely dashed, line width=0.8pt, domain=3.30:3.47, samples=300]
+    {\aS/sqrt((\wzv^2-x^2)^2+4*\gS^2*x^2)};
+  % datos estacionarios
   \addplot[puntoA, error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
     table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g0-ok.dat};
   \addplot[puntoB, error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
     table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g4-ok.dat};
   \addplot[puntoC, error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
     table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g6-ok.dat};
+  % registros sin meseta (dagas de la tabla 3)
   \addplot[only marks, mark=o, mark size=2.3pt, grispizarra, line width=0.6pt,
     error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
     table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g6-no.dat};
   \addplot[only marks, mark=o, mark size=2.3pt, grispizarra, line width=0.6pt, forget plot,
     error bars/.cd, x dir=both, x explicit, y dir=both, y explicit]
     table[x=Om, y=beta, x error=uOm, y error=ub] {datos/forzada-g4-no.dat};
-  \legend{$\gamma_0$ · sin puente, $\gamma_4$ · puente 4, $\gamma_6$ · puente 6, sin meseta ($^{\dagger}$)}
-  \node[anchor=north east, font=\scriptsize, text=grispizarra, align=right]
-    at (axis cs:3.443,127) {$\WR\pm U$\\(esperadas)};
+  \legend{$\WR\pm U$ (esperada),
+          {Teoría sin puente ($\alpha_0=\SI{72 \pm 3}{\degree\per\second\squared}$)},
+          {Teoría puente 4 ($\alpha_0=\SI{42 \pm 2}{\degree\per\second\squared}$)},
+          {Teoría puente 6 ($\alpha_0=\SI{35 \pm 5}{\degree\per\second\squared}$)},
+          Sin puente, Puente 4, Puente 6, {Sin meseta ($^{\dagger}$)}}
 \end{axis}
 \end{tikzpicture}\\[3pt]
 \pgfplotslegendfromname{leycurvas}
 \caption{Curvas de resonancia: amplitud estacionaria $\beta$ frente a la
-frecuencia de forzamiento $\Omega$ para los tres amortiguamientos. Las líneas
-discontinuas marcan las $\WR$ esperadas y la banda, su incertidumbre
-ampliada. Los círculos abiertos son registros sin meseta estacionaria.}
+frecuencia de forzamiento $\Omega$ para los tres amortiguamientos, con las
+curvas teóricas de la \cref{eq:beta} (con $\wz$ y $\bar\gamma$ de la
+oscilación libre y $\alpha_0$ ajustado a cada serie) y la frecuencia de
+resonancia esperada con su incertidumbre ampliada. Los círculos abiertos son
+registros sin meseta estacionaria.}
 \label{fig:curvas}
 \end{figure}
 
-\begin{pendientebox}[Redactar · Cuestión 3]
-Describir la forma de las tres series: alturas y anchuras, y la posición de
-los máximos respecto de la banda de $\WR$.
-\end{pendientebox}
+Tal y como se puede observar en la imagen anterior, esperaríamos obtener una mayor amplitud estacionaria en el caso de la serie sin el puente, mientras que la menor de las amplitudes correspondería a la serie del puente 6. Al mismo tiempo, esperaríamos que la curva correspondiente a esta última serie tuviese una mayor anchura que la que correspondería a la serie sin el puente.
+
+Sin embargo, somos conscientes de que la física no se limita precisamente a situaciones ideales. Por ello, como aspirantes a físicos, debemos realizar un análisis y una crítica a nuestro proceder experimental. Ya se señaló anteriormente que encontrar la resonancia no fue un proceso fácil. De hecho, no se asegura que la frecuencia que tomamos como frecuencia de resonancia lo sea exactamente. Tras muchos intentos, se logró dar con una frecuencia muy próxima a ella, y esto queda patente en la anterior gráfica. 
+Encontramos un desplazamiento, debido precisamente a que la frecuencia de resonancia esperada no se corresponde con la frecuencia con la que se trabajó. 
+No obstante, se da un hecho a reseñar, y del que ya se nos advirtió en el laboratorio: a medida que desplazamos la posición del potenciómetro, logramos acercarnos cada vez más a la frecuencia de resonancia esperada.
 
 % -------------------------------------------------------------------------
 \subsection{Frecuencias de resonancia}\label{sec:res-WR}
@@ -1411,32 +1426,31 @@ si es menor que 1.}
 \input{tablas/forzada-WR}
 \end{table}
 
-\begin{pendientebox}[Redactar · Cuestión 4]
-Las tres $\WR$ son indistinguibles (difieren en $\gamma^{2}/\wz$). Los máximos
-medidos quedan por debajo: incompatibles para $\gamma_0$ (2,3) y al límite
-para $\gamma_4$ (1,1); compatible para $\gamma_6$ (0,8).
-\end{pendientebox}
+Las tres frecuencias de resonancia esperadas son prácticamente indistinguibles. En concreto, difieren en $\gamma^2/\omega_0$. 
+Sin embargo, debido a que tomamos como frecuencia de resonancia una frecuencia cercana a ella, podemos ver que el máximo medido está fuera del intervalo de compatibilidad (2.3) para el caso sin el puente ($\gamma_0$), en el límite de dicho intervalo (1.1) para el caso del puente 4 ($\gamma_4$) y dentro del intervalo de compatibilidad (0.8) para el caso del puente 6. 
+
 
 % -------------------------------------------------------------------------
 \subsection{Discusión}\label{sec:discusion-res}
-\begin{pendientebox}[Redactar · Cuestión 5]
-\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=2pt]
-  \item \emph{Altura.} $\bR\propto1/\gamma$: se espera
-        $\beta_{4}/\beta_{0}\approx\gamma_0/\gamma_4\approx0.66$ y
-        $\beta_{6}/\beta_{0}\approx0.35$; medimos $0.63$ y $0.33$.
-  \item \emph{Posición.} Los máximos aparecen por debajo de $\WR$. Posible
-        causa: el periodo crece con la amplitud (\cref{sec:res-w0}); a
-        $\beta\approx\SI{110}{\degree}$ la frecuencia propia del anillo baja
-        hasta $\approx\SI{3,34}{\radian\per\second}$, justo donde está el máximo
-        sin puente.
-  \item \emph{Motor.} Con el motor fijo, $\Omega$ es
-        $\approx\SI{0,04}{\radian\per\second}$ mayor con el puente que sin él:
-        ¿la carga del electroimán altera la alimentación del motor?
-  \item \emph{Datos.} Barrido sin puente muy estrecho
-        ($\Delta\Omega\approx\SI{0,02}{\radian\per\second}$); registros cortos
-        con puente 6 (sin meseta); registro duplicado en el paso $+2$.
+A continuación, se discuten cuestiones derivadas de esta última sección:
+\begin{itemize}
+    \item \textbf{Altura $\beta$:}
+    Tal y como queda patente en la \cref{prop:resonancia} se verifica para la altura máxima que $\beta_R\propto1/\gamma$. Luego, cabría esperar que se cumpla que $\beta_{4}/\beta_{0}\approx\gamma_0/\gamma_4\approx0.66$ y $\beta_{6}/\beta_{0}\approx0.35$. 
+En particular, medimos 0.63 y 0.33 respectivamente. Ojo: comparamos dos
+cocientes, uno medido ($\beta_4/\beta_0$, entre dos amplitudes experimentales) y
+otro predicho ($\gamma_0/\gamma_4$), y no una medida con una predicción. El
+factor $\sqrt{\wz^{2}-\gamma^{2}}$ de la \cref{eq:amplitudR} coincide con $\wz$
+en más de un \SI{99,9}{\percent}, así que, con el mismo motor, la altura del
+pico solo entiende de $\gamma$: $\num{0.635 \pm 0.013}$ frente a
+$\num{0.66 \pm 0.04}$, y $\num{0.332 \pm 0.007}$ frente a $\num{0.35 \pm 0.02}$.
+Pocas veces una predicción tan sencilla se cumple con tanta limpieza.
+    \item \textbf{Posición de los máximos:}
+    Si observamos la \cref{fig:resonancia} nos percatamos de que los máximos en frecuencia medidos aparecen por debajo de la frecuencia de resonancia $\Omega_R$. Una posible explicación detrás de este fenómeno quedó recogida en la \cref{sec:res-w0}: el periodo de las oscilaciones crece con la amplitud de las mismas. A una altura $\beta \approx 105$ º, la frecuencia propia del anillo desciende hasta $\Omega\approx 3.34$ rad/s, cercana a la frecuencia correspondiente al máximo sin puente.
+    \item \textbf{Efecto del motor:}
+    Al aplicar un forzamiento por medio del motor, logramos que el máximo medido para la frecuencia aumente en $\approx 0.04 \text{ rad/s}$ respecto de la frecuencia máxima correspondiente a la medida sin el puente.
 \end{itemize}
-\end{pendientebox}
+
+
 
 \ornamento
 
@@ -1444,12 +1458,39 @@ para $\gamma_4$ (1,1); compatible para $\gamma_6$ (0,8).
 \newpage
 \seccion{Discusión y conclusiones}{Lo que aprendemos}\label{sec:conclusiones}
 % =========================================================================
-\begin{pendientebox}[Conclusiones]
-Una conclusión por objetivo (frecuencia natural, amortiguamiento, curvas de
-resonancia y frecuencias de resonancia), con los valores finales y su
-incertidumbre ampliada, seguida de las principales fuentes de error y de las
-mejoras que proponemos.
-\end{pendientebox}
+A modo de cierre, y recapitulando todas las conclusiones a las que se ha llegado a lo largo de este informe:
+
+\begin{conclusion}[Coherencia en los métodos empleados para determinar la frecuencia natural $\omega_0$]\label{conc:w0}
+Ya sea aplicando el \cref{met:periodo} o por medio del ajuste lineal realizado a partir de \cref{eq:linealizacion}, el periodo de oscilación y su incertidumbre muestran una gran coherencia entre ambos métodos, lo que nos garantiza no solo que el periodo que obtenemos se ha determinado correctamente, sino que además la frecuencia natural de oscilación que se obtiene es independiente del método empleado.
+\end{conclusion}
+
+\begin{conclusion}[Comportamiento de los coeficientes de amortiguamiento]\label{conc:gamma}
+El régimen de amortiguamiento subcrítico o débil no se ha abandonado en ningún momento, por lo que dicho modelo queda validado para nuestros propósitos (se verifica que $\bar\gamma_0 = 0.057\pm 0.003 \text{ s}^{-1}\ll \omega_0$, $\bar\gamma_4 = 0.086\pm 0.007 \text{ s}^{-1}\ll \omega_0$ y que $\bar\gamma_6 = 0.16\pm 0.03 \text{ s}^{-1}\ll \omega_0$ siendo $\omega_0 = 3.43 \pm 0.04 \text{ rad/s}$). Además, físicamente hablando, el comportamiento del coeficiente de amortiguamiento es coherente en todo momento, pues este aumenta a medida que se aumenta la tensión aplicada con el electroimán (induciendo más corrientes parásitas y, por consiguiente, incrementando el frenado del anillo).
+\end{conclusion}
+
+\begin{conclusion}[Comportamiento de las curvas y frecuencias de resonancia]\label{conc:resonancia}
+Es claro y notorio que experimentalmente ha tenido lugar un error, del que ya éramos conscientes en el propio laboratorio, respecto de las que consideramos como frecuencias de resonancia. Empíricamente, se consiguió trabajar con frecuencias cercanas a la resonancia y que, cada vez que se cambiaba la posición del potenciómetro, lo eran más. Sin embargo, estas suposiciones pasan factura a la hora de realizar un análisis de los datos, tal y como se observa en la \cref{tab:forzada}. 
+    
+    De hecho, si realizamos un análisis ciertamente superficial, nos percatamos precisamente de que la frecuencia de resonancia esperada, que se calculó en el apartado \cref{sec:res-WR} ($\Omega_R = 3.426 \pm 0.009 \text{ rad/s}$, para el caso sin puente; $\Omega_R = 3.424 \pm 0.009 \text{ rad/s}$, para el caso del puente 4; y $\Omega_R = 3.419 \pm 0.009 \text{ rad/s}$, para el caso del puente 6) difiere notoriamente de la frecuencia de resonancia para los casos sin puente (cuyas supuestas frecuencias de resonancia se encuentran en un entorno entre $\Omega_R = 3.32 \text{ rad/s}$ y $\Omega_R = 3.36  \text{ rad/s}$), mientras que para los casos del puente 4 y 6 la diferencia se reduce. Esto último se puede verificar analizando la compatibilidad entre la frecuencia máxima registrada y la frecuencia de resonancia esperada para cada posición del puente. En el caso del puente 4, el máximo medido se encuentra en el límite de compatibilidad; y en el caso del puente 6, es compatible con la frecuencia de resonancia esperada. Por su parte, la frecuencia máxima medida para el caso sin puente es incompatible.
+\end{conclusion}
+
+\begin{destacado}[En definitiva]
+\hspace*{1em}La práctica cumple sus objetivos. Hemos medido la frecuencia natural del
+péndulo con una precisión del \SI{0,3}{\percent}, hemos visto cómo su amplitud
+se apaga exponencialmente a un ritmo que el electroimán llega casi a triplicar
+y hemos comprobado que la altura del pico de resonancia escala como $1/\gamma$,
+tal y como anticipa la teoría. Su posición, en cambio, se nos ha resistido:
+todo apunta a que, a las grandes amplitudes a las que oscilaba el anillo sin
+freno, su frecuencia propia deja de ser la de las oscilaciones pequeñas, y la
+resonancia se desplaza justo hacia donde la encontramos.\par\smallskip
+\hspace*{1em}Quizá sea esa la lección más valiosa. Un modelo lineal describe con elegancia
+lo esencial, cómo se apaga un oscilador y cómo responde a un empuje periódico,
+pero son los datos, escuchados con paciencia, los que señalan el punto exacto
+en el que la realidad empieza a ser más rica que el modelo. Paradójicamente, lo
+que más nos costó medir, la resonancia, es también lo que más nos ha enseñado.
+\end{destacado}
+
+
 
 % =========================================================================
 \newpage
