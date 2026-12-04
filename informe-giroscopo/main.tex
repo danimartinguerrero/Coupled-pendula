@@ -5,9 +5,10 @@
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 
-% --- TIPOGRAFÍA (STIX Two: texto y matemáticas, la de muchas revistas) -------
-\usepackage{stix2}
-\linespread{1.07}
+% --- TIPOGRAFÍA (Charter: texto y matemáticas a juego, sobria y técnica) -------
+\usepackage{XCharter}
+\usepackage[xcharter,vvarbb]{newtxmath}
+\linespread{1.08}
 \usepackage[final]{microtype}
 
 % --- MATEMÁTICAS Y UNIDADES ------------------------------------------------
@@ -28,20 +29,21 @@
 }
 
 % --- PÁGINA, COLORES Y GRÁFICOS --------------------------------------------
-\usepackage[a4paper,margin=2.6cm,footskip=1.45cm]{geometry}
+\usepackage[a4paper,margin=2.6cm,footskip=1.45cm,headheight=16pt]{geometry}
 \usepackage{graphicx}
 \usepackage{xcolor}
-% Gama de azules: del marino al aguamarina, con el turquesa como acento
-\definecolor{azulprof}{HTML}{0B1F3A}     % azul marino profundo
-\definecolor{azulacero}{HTML}{1F5A96}    % azul cobalto
-\definecolor{azulpetroleo}{HTML}{12667A} % azul petróleo
-\definecolor{turquesa}{HTML}{17A2A6}     % turquesa
-\definecolor{aguamarina}{HTML}{86D3CF}   % aguamarina
-\definecolor{azulclaro}{HTML}{B8DCEF}    % azul cielo pálido
-\definecolor{grispizarra}{HTML}{44556B}  % gris pizarra azulado
-\definecolor{grisclaro}{HTML}{E2EBF3}    % gris perla azulado
-\definecolor{azulfondo}{HTML}{EFF6FB}    % fondo tenue de referencias y resultados
-\colorlet{acento}{turquesa!85!azulprof}  % curvas teóricas y comparaciones
+% Gama de azules puros, de la noche al cielo
+% (se conservan los nombres de los informes anteriores)
+\definecolor{azulprof}{HTML}{0A1736}     % azul noche
+\definecolor{azulacero}{HTML}{173A82}    % azul real oscuro
+\definecolor{azulpetroleo}{HTML}{2353A8} % azul cobalto
+\definecolor{turquesa}{HTML}{3D74C7}     % azul francés (acento)
+\definecolor{aguamarina}{HTML}{93B4E2}   % azul cielo
+\definecolor{azulclaro}{HTML}{C2D3EC}    % azul hielo
+\definecolor{grispizarra}{HTML}{3E4859}  % gris azulado
+\definecolor{grisclaro}{HTML}{E3E8F1}    % gris perla
+\definecolor{azulfondo}{HTML}{F2F5FA}    % fondo tenue de cajas y resultados
+\colorlet{acento}{azulpetroleo}          % fuerzas y comparaciones
 \usepackage{tikz}
 \usetikzlibrary{babel, arrows.meta, calc, positioning, decorations.pathmorphing,
                 decorations.pathreplacing, decorations.markings, patterns, shadings}
@@ -83,7 +85,7 @@
 % =========================================================================
 %        CABECERAS, PIE DE PÁGINA, SECCIONES E ÍNDICE
 % =========================================================================
-% Ornamento entre secciones: una oscilación amortiguada entre dos filetes
+% Ornamento entre secciones: la traza festoneada del eje entre dos filetes
 \newcommand{\ornamento}{%
   \par\vspace{10pt}{\centering
   \tikz{\draw[azulclaro, line width=0.4pt] (-1.6,0) -- (-0.4,0);
@@ -91,30 +93,36 @@
         \node at (0,0) {\ondita[1.25]};}\par}\vspace{6pt}}
 
 \makeatletter
+% Cabecera con filete fino y pie con el número entre dos trazos
+\newcommand{\piepagina}{\hfil\normalfont\small
+  {\color{azulclaro}\rule[0.55ex]{1.6cm}{0.4pt}}\enspace
+  {\color{azulacero}\thepage}\enspace
+  {\color{azulclaro}\rule[0.55ex]{1.6cm}{0.4pt}}\hfil}
 \def\ps@headings{%
   \let\@mkboth\markboth
-  \def\@evenhead{\normalfont\footnotesize\color{grispizarra}\scshape
+  \def\@evenhead{\vbox{\hbox to\textwidth{\normalfont\footnotesize\color{grispizarra}\scshape
     \textls[60]{Laboratorio de Mecánica y Ondas}\hfil
-    \textls[60]{Giróscopo\,\textperiodcentered\,Precesión y nutación}}%
+    \textls[60]{\NumPractica\,\textperiodcentered\,\TituloPractica}}%
+    \vskip 4pt{\color{azulclaro}\hrule height 0.4pt}}}%
   \let\@oddhead\@evenhead
-  \def\@evenfoot{\hfil\normalfont\small\color{azulacero}%
-    \ondita\enspace\thepage\enspace\ondita\hfil}%
+  \def\@evenfoot{\piepagina}%
   \let\@oddfoot\@evenfoot}
 \def\ps@firstpage{\ps@plain\def\@oddhead{}\let\@evenhead\@oddhead
-  \def\@oddfoot{\hfil\normalfont\small\color{azulacero}%
-    \ondita\enspace\thepage\enspace\ondita\hfil}%
+  \def\@oddfoot{\piepagina}%
   \let\@evenfoot\@oddfoot}
 \pagestyle{headings}
 
-% Secciones: número en azul cobalto, título en versalitas espaciadas; debajo,
-% un subtítulo en cursiva y un filete rematado en un pequeño círculo turquesa.
+% Secciones: número grande en azul real, separado del título (versalitas
+% espaciadas) por un trazo vertical; debajo, un subtítulo en cursiva y un
+% filete fino con un tramo grueso a la izquierda.
 \def\section{\@startsection{section}{1}%
   \z@{1.3\linespacing\@plus.8\linespacing}{.25\linespacing}%
   {\normalfont\Large\color{azulprof}\scshape\lsstyle\raggedright}}
 \let\@seccntformatorig\@seccntformat
 \def\@seccntformat#1{%
   \ifnum\pdfstrcmp{#1}{section}=\z@
-    {\color{azulacero}\upshape\csname the#1\endcsname}\hspace{0.55em}%
+    {\color{azulacero}\upshape\bfseries\csname the#1\endcsname}\hspace{0.5em}%
+    {\color{azulclaro}\rule[-0.12em]{0.6pt}{0.95em}}\hspace{0.55em}%
   \else\@seccntformatorig{#1}\fi}
 % Subsecciones: en negrita azul marino, con el número en azul cobalto
 \def\subsection{\@startsection{subsection}{2}%
@@ -124,8 +132,8 @@
   \z@{.7\linespacing\@plus.5\linespacing}{.2\linespacing}%
   {\normalfont\itshape\color{azulacero}}}
 \newcommand{\filete}{%
-  \tikz[baseline]{\draw[azulclaro, line width=0.45pt] (0,0) -- (\linewidth-5pt,0);
-    \draw[turquesa, line width=0.55pt, fill=white] (\linewidth-2.6pt,0) circle (2.3pt);}}
+  \tikz[baseline]{\draw[azulclaro, line width=0.4pt] (0,0) -- (\linewidth,0);
+    \draw[azulacero, line width=1.6pt] (0,0) -- (2.2cm,0);}}
 \DeclareRobustCommand{\tocsub}[1]{%
   \ \textperiodcentered\ {\itshape\color{grispizarra}#1}}
 \newcommand{\subtitulo}[1]{%
@@ -265,7 +273,7 @@
 % --- Resultado destacado ----------------------------------------------------
 \newtcolorbox{destacado}[1][]{%
   enhanced, sharp corners, frame hidden, colback=azulfondo,
-  borderline west={1.6pt}{0pt}{turquesa},
+  borderline west={1.6pt}{0pt}{azulacero},
   left=10pt, right=8pt, top=6pt, bottom=6pt,
   before skip=10pt, after skip=12pt,
   before upper={\ifx\relax#1\relax\else{\scshape\small\color{azulacero}#1}\par\vspace{5pt}\fi}}
@@ -537,57 +545,54 @@ $I$ (\cref{fig:movimientos}).
 \begin{figure}[!htbp]
 \centering
 \begin{subfigure}[b]{0.49\textwidth}\centering
-\tdplotsetmaincoords{65}{115}%
+\vista{65}{115}%
 \begin{tikzpicture}[tdplot_main_coords, scale=1.0, >={Stealth[length=5pt]}]
   % los tres movimientos: rotación (omega), precesión (Omega) y nutación (theta)
-  \def\th{25}\def\ph{110}\def\Lw{1.75}\def\Lt{3.35}\def\Rw{1.2}
+  \def\th{24}\def\ph{115}\def\Lw{1.8}\def\Lt{3.35}\def\Rw{1.2}
   \basegiro{\th}{\ph}
+  \pgfmathsetmacro{\Cx}{\Lw*\erx}\pgfmathsetmacro{\Cy}{\Lw*\ery}\pgfmathsetmacro{\Cz}{\Lw*\erz}
   \coordinate (O) at (0,0,0);
-  % pequeño soporte bajo el punto de apoyo
-  \fill[grisclaro] (-0.0,-0.35,-0.55) -- (0,0,0) -- (0,0.35,-0.55) -- cycle;
-  \draw[grispizarra!70, line width=0.4pt] (0,-0.35,-0.55) -- (0,0,0) -- (0,0.35,-0.55);
-  \draw[grispizarra!70, line width=0.6pt] (0,-0.6,-0.55) -- (0,0.6,-0.55);
+  % soporte bajo el punto de apoyo
+  \fill[grisclaro] ($(O)+({-0.34*\hx},{-0.34*\hy},0)+(0,0,{-0.5*\vz})$) -- (O) -- ($(O)+({0.34*\hx},{0.34*\hy},0)+(0,0,{-0.5*\vz})$) -- cycle;
+  \draw[grispizarra!70, line width=0.4pt] ($(O)+({-0.34*\hx},{-0.34*\hy},0)+(0,0,{-0.5*\vz})$) -- (O) -- ($(O)+({0.34*\hx},{0.34*\hy},0)+(0,0,{-0.5*\vz})$);
+  \draw[grispizarra!70, line width=0.6pt] ($(O)+({-0.62*\hx},{-0.62*\hy},0)+(0,0,{-0.5*\vz})$) -- ($(O)+({0.62*\hx},{0.62*\hy},0)+(0,0,{-0.5*\vz})$);
   % eje vertical z
-  \draw[grispizarra, densely dashed, line width=0.5pt] (O) -- (0,0,4.35)
-    node[anchor=south, text=grispizarra] {$z$};
-  % traza del extremo del eje: precesión (punteada) y nutación (festoneada)
-  \draw[grispizarra!55, densely dotted, line width=0.45pt]
-    plot[domain=0:360, samples=90, smooth cycle, variable=\t]
-    ({\Lt*sin(\th)*cos(\t)},{\Lt*sin(\th)*sin(\t)},{\Lt*cos(\th)});
-  \draw[turquesa!85!azulprof, line width=0.7pt]
-    plot[domain=0:360, samples=320, smooth cycle, variable=\t]
-    ({\Lt*sin(\th+3*sin(10*\t))*cos(\t)},{\Lt*sin(\th+3*sin(10*\t))*sin(\t)},
-     {\Lt*cos(\th+3*sin(10*\t))});
+  \draw[grispizarra, densely dashed, line width=0.5pt] (O) -- (0,0,4.45)
+    node[anchor=south, text=grispizarra, inner sep=2pt] {$z$};
+  % circunferencia de precesión (punteada) y traza de la nutación
+  \circh{\Lt*cos(\th)}{\Lt*sin(\th)}{grispizarra!60, densely dotted, line width=0.45pt}{grispizarra!30, densely dotted, line width=0.45pt}
+  \trazanut{\Lt}{\th}{3}{10}{azulpetroleo}
   % rueda y eje de simetría
-  \rueda{\Lw*\erx}{\Lw*\ery}{\Lw*\erz}{\Rw}{16}
+  \ruedaatras{\Cx}{\Cy}{\Cz}{\Rw}{16}
   \draw[azulprof, line width=1.3pt] (O) -- ({\Lt*\erx},{\Lt*\ery},{\Lt*\erz});
+  \ruedadelante{\Cx}{\Cy}{\Cz}{\Rw}
   \draw[grispizarra, densely dashed, line width=0.5pt]
-    ({\Lt*\erx},{\Lt*\ery},{\Lt*\erz}) -- ({4.3*\erx},{4.3*\ery},{4.3*\erz})
-    node[anchor=south west, text=grispizarra] {$z'$};
+    ({\Lt*\erx},{\Lt*\ery},{\Lt*\erz}) -- ({4.35*\erx},{4.35*\ery},{4.35*\erz})
+    node[anchor=south west, text=grispizarra, inner sep=2pt] {$z'$};
   \fill[white] (O) circle (1.8pt);
   \draw[azulprof, line width=0.6pt] (O) circle (1.8pt);
   % ángulo theta entre z y z'
   \tdplotsetthetaplanecoords{\ph}
-  \tdplotdrawarc[tdplot_rotated_coords, azulprof, line width=0.5pt]{(0,0,0)}{0.6}{0}{\th}{}{}
-  \node[text=azulprof] at ({0.82*sin(\th/2)*cos(\ph)},{0.82*sin(\th/2)*sin(\ph)},{0.82*cos(\th/2)}) {$\theta$};
-  % rotación omega alrededor de z'
-  \giroarco{2.75*\erx}{2.75*\ery}{2.75*\erz}{0.36}{-40}{250}{azulacero, line width=0.85pt, ->}
-  \node[text=azulacero] at ({2.75*\erx-0.62*\etx},{2.75*\ery-0.62*\ety},{2.75*\erz-0.62*\etz}) {$\omega$};
-  % precesión Omega alrededor de z
-  \tdplotdrawarc[azulpetroleo, line width=0.85pt, ->]{(0,0,4.0)}{0.42}{-60}{230}{}{}
-  \node[text=azulpetroleo] at (0,-0.75,4.05) {$\Omega$};
+  \tdplotdrawarc[tdplot_rotated_coords, azulprof, line width=0.5pt]{(0,0,0)}{0.62}{0}{\th}{}{}
+  \node[text=azulprof] at ({0.88*sin(\th/2)*cos(\ph)},{0.88*sin(\th/2)*sin(\ph)},{0.88*cos(\th/2)}) {$\theta$};
+  % rotación omega alrededor de z' y precesión Omega alrededor de z
+  \giroarco{2.45*\erx}{2.45*\ery}{2.45*\erz}{0.3}{-60}{230}{azulacero, line width=0.85pt, ->}
+  \node[text=azulacero] at ($({2.45*\erx},{2.45*\ery},{2.45*\erz})+({0.6*\hx},{0.6*\hy},{-0.1*\vz})$) {$\omega$};
+  \tdplotdrawarc[azulprof, line width=0.85pt, ->]{(0,0,4.05)}{0.4}{-40}{250}{}{}
+  \node[text=azulprof] at ($(0,0,4.05)+({-0.72*\hx},{-0.72*\hy},0)$) {$\Omega$};
   % rótulos de la traza
-  \draw[grispizarra!70, line width=0.35pt]
-    ({\Lt*sin(\th)*cos(300)},{\Lt*sin(\th)*sin(300)},{\Lt*cos(\th)}) -- ++(0,-0.9,0.6) -- ++(0,-0.6,0)
-    node[anchor=east, text=turquesa!80!azulprof, font=\footnotesize\itshape] {nutación};
-  \draw[grispizarra!70, line width=0.35pt]
-    ({\Lt*sin(\th)*cos(165)},{\Lt*sin(\th)*sin(165)},{\Lt*cos(\th)}) -- ++(0,0.75,0.45) -- ++(0,0.55,0)
+  \coordinate (Tn) at ({\Lt*sin(\th+3*sin(10*(\vP-130)))*cos(\vP-130)},{\Lt*sin(\th+3*sin(10*(\vP-130)))*sin(\vP-130)},{\Lt*cos(\th+3*sin(10*(\vP-130)))});
+  \fill[azulpetroleo] (Tn) circle (1.1pt);
+  \draw[grispizarra!70, line width=0.35pt] (Tn) -- ++({-0.55*\hx},{-0.55*\hy},0) -- ++({-0.45*\hx},{-0.45*\hy},0)
+    node[anchor=east, text=azulpetroleo, font=\footnotesize\itshape] {nutación};
+  \coordinate (Tp) at ({\Lt*sin(\th)*cos(\vP+40)},{\Lt*sin(\th)*sin(\vP+40)},{\Lt*cos(\th)});
+  \draw[grispizarra!70, line width=0.35pt] (Tp) -- ++({0.55*\hx},{0.55*\hy},0) -- ++({0.4*\hx},{0.4*\hy},0)
     node[anchor=west, text=grispizarra, font=\footnotesize\itshape] {precesión};
 \end{tikzpicture}
 \caption{Rotación, precesión y nutación.}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.49\textwidth}\centering
-\tdplotsetmaincoords{65}{115}%
+\vista{65}{115}%
 \begin{tikzpicture}[tdplot_main_coords, scale=1.0, >={Stealth[length=5pt]},
     vec/.style={line width=1.15pt, ->}]
   % sistema de referencia y base esférica en el centro de masas
@@ -596,30 +601,30 @@ $I$ (\cref{fig:movimientos}).
   \coordinate (O) at (0,0,0);
   \coordinate (C) at ({\d*\erx},{\d*\ery},{\d*\erz});
   \coordinate (Cxy) at ({\d*\erx},{\d*\ery},0);
-  \draw[grispizarra, line width=0.5pt, ->] (O) -- (2.9,0,0) node[anchor=north east] {$x$};
-  \draw[grispizarra, line width=0.5pt, ->] (O) -- (0,3.3,0) node[anchor=north west] {$y$};
-  \draw[grispizarra, line width=0.5pt, ->] (O) -- (0,0,3.9) node[anchor=south] {$z$};
+  \draw[grispizarra, line width=0.5pt, ->] (O) -- (2.9,0,0) node[anchor=north east, inner sep=2pt] {$x$};
+  \draw[grispizarra, line width=0.5pt, ->] (O) -- (0,3.3,0) node[anchor=north west, inner sep=2pt] {$y$};
+  \draw[grispizarra, line width=0.5pt, ->] (O) -- (0,0,3.9) node[anchor=south, inner sep=2pt] {$z$};
   % proyección del centro de masas sobre el plano horizontal
-  \draw[grispizarra!60, densely dashed, line width=0.4pt] (O) -- (Cxy) -- (C);
+  \draw[grispizarra!55, densely dashed, line width=0.4pt] (O) -- (Cxy) -- (C);
   % eje de simetría
   \draw[azulprof, line width=1.3pt] (O) -- (C);
-  \draw[grispizarra, densely dashed, line width=0.5pt] (C) -- ({4.55*\erx},{4.55*\ery},{4.55*\erz})
-    node[anchor=south west, text=grispizarra] {$z'$};
-  \node[text=azulprof, anchor=south east, inner sep=1.5pt] at ({0.55*\d*\erx},{0.55*\d*\ery},{0.55*\d*\erz}) {$d$};
+  \draw[grispizarra, densely dashed, line width=0.5pt] ($(C)+({\erx},{\ery},{\erz})$) -- ({4.6*\erx},{4.6*\ery},{4.6*\erz})
+    node[anchor=south west, text=grispizarra, inner sep=2pt] {$z'$};
+  \node[text=azulprof, anchor=south east, inner sep=1.5pt] at ({0.58*\d*\erx},{0.58*\d*\ery},{0.58*\d*\erz}) {$d$};
   % ángulos
   \tdplotdrawarc[azulprof, line width=0.5pt]{(0,0,0)}{0.85}{0}{\ph}{}{}
-  \node[text=azulprof] at ({1.15*cos(\ph/2)},{1.15*sin(\ph/2)},0) {$\phi$};
+  \node[text=azulprof] at ({1.17*cos(\ph/2)},{1.17*sin(\ph/2)},0) {$\phi$};
   \tdplotsetthetaplanecoords{\ph}
   \tdplotdrawarc[tdplot_rotated_coords, azulprof, line width=0.5pt]{(0,0,0)}{1.05}{0}{\th}{}{}
   \node[text=azulprof] at ({1.38*sin(\th/2)*cos(\ph)},{1.38*sin(\th/2)*sin(\ph)},{1.38*cos(\th/2)}) {$\theta$};
   % base esférica
-  \draw[vec, azulacero] (C) -- ++({\erx},{\ery},{\erz}) node[anchor=east, inner sep=2pt] {$\bm{e}_r$};
-  \draw[vec, turquesa!90!azulprof] (C) -- ++({\etx},{\ety},{\etz}) node[anchor=north west, inner sep=1pt] {$\bm{e}_\theta$};
+  \draw[vec, azulacero] (C) -- ++({\erx},{\ery},{\erz}) node[anchor=east, inner sep=3pt] {$\bm{e}_r$};
+  \draw[vec, turquesa] (C) -- ++({\etx},{\ety},{\etz}) node[anchor=north west, inner sep=1pt] {$\bm{e}_\theta$};
   \draw[vec, azulpetroleo] (C) -- ++({\epx},{\epy},{\epz}) node[anchor=south east, inner sep=1pt] {$\bm{e}_\phi$};
   % peso
-  \draw[vec, acento] (C) -- ++(0,0,-1.3) node[anchor=north, inner sep=1.5pt] {$M\bm{g}$};
+  \draw[vec, azulprof] (C) -- ++(0,0,-1.3) node[anchor=north, inner sep=1.5pt] {$M\bm{g}$};
   \fill[azulprof] (C) circle (1.8pt);
-  \node[anchor=north east, text=grispizarra, font=\footnotesize, inner sep=1pt] at ($(C)+(-0.06,-0.06,-0.06)$) {CM};
+  \node[anchor=east, text=grispizarra, font=\footnotesize, inner sep=1pt] at ($(C)+({-0.14*\hx},{-0.14*\hy},0)$) {CM};
   \fill[white] (O) circle (1.8pt);
   \draw[azulprof, line width=0.6pt] (O) circle (1.8pt);
   \node[anchor=east, text=azulprof, inner sep=4pt] at (O) {$O$};

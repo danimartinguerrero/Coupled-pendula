@@ -1,65 +1,90 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Piezas de dibujo del giróscopo (TikZ + tikz-3dplot)
 %
-% Una rueda de radios en una orientación cualquiera, definida por los
-% ángulos esféricos (theta, phi) de su eje de simetría z', y los vectores
-% de la base esférica asociada. Se usan en la portada y en los diagramas.
-% Todo se dibuja en las coordenadas principales de tikz-3dplot
-% (\tdplotsetmaincoords{...}{...} antes de la figura).
-% Requiere los colores azulprof, azulacero, azulpetroleo, turquesa,
-% aguamarina, azulclaro, grispizarra y grisclaro (definidos en main.tex).
+% \vista{theta}{phi} fija el punto de vista (como \tdplotsetmaincoords) y
+% guarda la dirección hacia el observador, de modo que las piezas dibujan
+% atenuada su mitad trasera y la figura gana profundidad.
+% \basegiro{theta}{phi} define la base esférica del eje de simetría z'.
+% Requiere la paleta de azules definida en main.tex.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% \basegiro{theta}{phi}: define las componentes de e_r, e_theta y e_phi
-% (macros \erx, \ery, \erz, \etx, \ety, \etz, \epx, \epy, \epz).
+% Punto de vista y dirección hacia el observador (nx, ny, nz)
+\newcommand{\vista}[2]{%
+  \tdplotsetmaincoords{#1}{#2}%
+  \pgfmathsetmacro{\vT}{#1}\pgfmathsetmacro{\vP}{#2}%
+  \pgfmathsetmacro{\nvx}{sin(#2)*sin(#1)}%
+  \pgfmathsetmacro{\nvy}{-cos(#2)*sin(#1)}%
+  \pgfmathsetmacro{\nvz}{cos(#1)}%
+  % desplazamientos en el plano de la figura: a la derecha (hx, hy, 0) y
+  % hacia arriba (0, 0, vz)
+  \pgfmathsetmacro{\hx}{cos(#2)}\pgfmathsetmacro{\hy}{sin(#2)}%
+  \pgfmathsetmacro{\vz}{1/sin(#1)}}
+
+% Base esférica del eje z' (e_r, e_theta, e_phi)
 \newcommand{\basegiro}[2]{%
   \pgfmathsetmacro{\erx}{sin(#1)*cos(#2)}\pgfmathsetmacro{\ery}{sin(#1)*sin(#2)}%
   \pgfmathsetmacro{\erz}{cos(#1)}%
   \pgfmathsetmacro{\etx}{cos(#1)*cos(#2)}\pgfmathsetmacro{\ety}{cos(#1)*sin(#2)}%
   \pgfmathsetmacro{\etz}{-sin(#1)}%
-  \pgfmathsetmacro{\epx}{-sin(#2)}\pgfmathsetmacro{\epy}{cos(#2)}\pgfmathsetmacro{\epz}{0}}
+  \pgfmathsetmacro{\epx}{-sin(#2)}\pgfmathsetmacro{\epy}{cos(#2)}\pgfmathsetmacro{\epz}{0}%
+  % ángulo (en el plano de la rueda) del punto más cercano al observador
+  \pgfmathsetmacro{\dth}{\etx*\nvx+\ety*\nvy+\etz*\nvz}%
+  \pgfmathsetmacro{\dph}{\epx*\nvx+\epy*\nvy+\epz*\nvz}%
+  \pgfmathsetmacro{\tcerca}{atan2(\dph,\dth)}%
+  % ángulo del punto de la rueda situado más a la derecha en la figura
+  \pgfmathsetmacro{\tder}{atan2(\epx*cos(\vP)+\epy*sin(\vP),\etx*cos(\vP)+\ety*sin(\vP))}}
 
-% \rueda{cx}{cy}{cz}{R}{n}: rueda de radio R y n radios, centrada en
-% (cx,cy,cz) y perpendicular al eje e_r definido con \basegiro.
-\newcommand{\rueda}[5]{%
-  % radios
+
+% \ptrueda{nombre}{cx}{cy}{cz}{r}{t}: define la coordenada del punto de la
+% circunferencia de radio r y ángulo t en el plano de la rueda
+\newcommand{\ptrueda}[6]{\coordinate (#1) at ({#2+#5*(cos(#6)*\etx+sin(#6)*\epx)},{#3+#5*(cos(#6)*\ety+sin(#6)*\epy)},{#4+#5*(cos(#6)*\etz+sin(#6)*\epz)});}
+
+% Rueda en dos tiempos, para poder dibujar el eje entre ambos:
+% \ruedaatras{cx}{cy}{cz}{R}{n}: mitad trasera de la llanta, radios y buje
+% \ruedadelante{cx}{cy}{cz}{R}: mitad delantera de la llanta
+\newcommand{\ruedaatras}[5]{%
+  \draw[azulprof!40, line width=1.1pt]
+    plot[domain=\tcerca+90:\tcerca+270, samples=70, smooth, variable=\t] ({#1+#4*(cos(\t)*\etx+sin(\t)*\epx)},{#2+#4*(cos(\t)*\ety+sin(\t)*\epy)},{#3+#4*(cos(\t)*\etz+sin(\t)*\epz)});
   \foreach \k in {1,...,#5}{%
-    \pgfmathsetmacro{\ang}{\k*360/#5}%
-    \draw[grispizarra!70, line width=0.35pt]
-      ({#1+0.2*#4*(cos(\ang)*\etx+sin(\ang)*\epx)},
-       {#2+0.2*#4*(cos(\ang)*\ety+sin(\ang)*\epy)},
-       {#3+0.2*#4*(cos(\ang)*\etz+sin(\ang)*\epz)}) --
-      ({#1+0.95*#4*(cos(\ang+9)*\etx+sin(\ang+9)*\epx)},
-       {#2+0.95*#4*(cos(\ang+9)*\ety+sin(\ang+9)*\epy)},
-       {#3+0.95*#4*(cos(\ang+9)*\etz+sin(\ang+9)*\epz)});}
-  % buje
-  \draw[azulacero, line width=0.9pt] plot[domain=0:360, samples=60, smooth cycle, variable=\t]
-    ({#1+0.2*#4*(cos(\t)*\etx+sin(\t)*\epx)},
-     {#2+0.2*#4*(cos(\t)*\ety+sin(\t)*\epy)},
-     {#3+0.2*#4*(cos(\t)*\etz+sin(\t)*\epz)});
-  % llanta (doble trazo para darle cuerpo)
-  \draw[azulprof, line width=1.6pt] plot[domain=0:360, samples=120, smooth cycle, variable=\t]
-    ({#1+#4*(cos(\t)*\etx+sin(\t)*\epx)},
-     {#2+#4*(cos(\t)*\ety+sin(\t)*\epy)},
-     {#3+#4*(cos(\t)*\etz+sin(\t)*\epz)});
-  \draw[azulclaro, line width=0.5pt] plot[domain=0:360, samples=120, smooth cycle, variable=\t]
-    ({#1+0.955*#4*(cos(\t)*\etx+sin(\t)*\epx)},
-     {#2+0.955*#4*(cos(\t)*\ety+sin(\t)*\epy)},
-     {#3+0.955*#4*(cos(\t)*\etz+sin(\t)*\epz)});}
+    \pgfmathsetmacro{\ang}{\k*360/#5}\pgfmathsetmacro{\angb}{\ang+10}%
+    \draw[grispizarra!55, line width=0.3pt] ({#1+0.2*#4*(cos(\ang)*\etx+sin(\ang)*\epx)},{#2+0.2*#4*(cos(\ang)*\ety+sin(\ang)*\epy)},{#3+0.2*#4*(cos(\ang)*\etz+sin(\ang)*\epz)}) -- ({#1+0.965*#4*(cos(\angb)*\etx+sin(\angb)*\epx)},{#2+0.965*#4*(cos(\angb)*\ety+sin(\angb)*\epy)},{#3+0.965*#4*(cos(\angb)*\etz+sin(\angb)*\epz)});}
+  \draw[azulacero, line width=0.9pt]
+    plot[domain=0:360, samples=60, smooth cycle, variable=\t] ({#1+0.2*#4*(cos(\t)*\etx+sin(\t)*\epx)},{#2+0.2*#4*(cos(\t)*\ety+sin(\t)*\epy)},{#3+0.2*#4*(cos(\t)*\etz+sin(\t)*\epz)});}
+\newcommand{\ruedadelante}[4]{%
+  \draw[white, line width=3.2pt]
+    plot[domain=\tcerca-90:\tcerca+90, samples=70, smooth, variable=\t] ({#1+#4*(cos(\t)*\etx+sin(\t)*\epx)},{#2+#4*(cos(\t)*\ety+sin(\t)*\epy)},{#3+#4*(cos(\t)*\etz+sin(\t)*\epz)});
+  \draw[azulprof, line width=1.7pt, line cap=round]
+    plot[domain=\tcerca-90:\tcerca+90, samples=70, smooth, variable=\t] ({#1+#4*(cos(\t)*\etx+sin(\t)*\epx)},{#2+#4*(cos(\t)*\ety+sin(\t)*\epy)},{#3+#4*(cos(\t)*\etz+sin(\t)*\epz)});
+  \draw[azulclaro, line width=0.45pt]
+    plot[domain=\tcerca-88:\tcerca+88, samples=70, smooth, variable=\t] ({#1+0.955*#4*(cos(\t)*\etx+sin(\t)*\epx)},{#2+0.955*#4*(cos(\t)*\ety+sin(\t)*\epy)},{#3+0.955*#4*(cos(\t)*\etz+sin(\t)*\epz)});}
 
-% \giroarco{cx}{cy}{cz}{r}{a0}{a1}{estilo}: arco orientado alrededor del eje
-% e_r, en el plano perpendicular a él (para indicar el giro omega).
+% Arco orientado alrededor del eje z' (para el giro omega)
+% \giroarco{cx}{cy}{cz}{r}{a0}{a1}{estilo}
 \newcommand{\giroarco}[7]{%
-  \draw[#7] plot[domain=#5:#6, samples=40, smooth, variable=\t]
-    ({#1+#4*(cos(\t)*\etx+sin(\t)*\epx)},
-     {#2+#4*(cos(\t)*\ety+sin(\t)*\epy)},
-     {#3+#4*(cos(\t)*\etz+sin(\t)*\epz)});}
+  \draw[#7] plot[domain=#5:#6, samples=40, smooth, variable=\t] ({#1+#4*(cos(\t)*\etx+sin(\t)*\epx)},{#2+#4*(cos(\t)*\ety+sin(\t)*\epy)},{#3+#4*(cos(\t)*\etz+sin(\t)*\epz)});}
 
-% Ornamento: la traza del eje de un giróscopo que precesiona y nuta
+% Circunferencia horizontal (alrededor de z) de radio r a la altura h:
+% delante continua, detrás punteada.  \circh{h}{r}{estilo delante}{estilo detrás}
+\newcommand{\circh}[4]{%
+  \draw[#4] plot[domain=\vP:\vP+180, samples=60, smooth, variable=\t] ({#2*cos(\t)},{#2*sin(\t)},{#1});
+  \draw[#3] plot[domain=\vP-180:\vP, samples=60, smooth, variable=\t] ({#2*cos(\t)},{#2*sin(\t)},{#1});}
+
+% Traza del extremo del eje (longitud L, inclinación media th, amplitud de
+% nutación a, n festones): delante intensa, detrás atenuada.
+% \trazanut{L}{th}{a}{n}{color}
+\newcommand{\trazanut}[5]{%
+  \draw[#5!45, line width=0.55pt]
+    plot[domain=\vP:\vP+180, samples=200, smooth, variable=\t]
+    ({#1*sin(#2+#3*sin(#4*\t))*cos(\t)},{#1*sin(#2+#3*sin(#4*\t))*sin(\t)},{#1*cos(#2+#3*sin(#4*\t))});
+  \draw[#5, line width=0.75pt]
+    plot[domain=\vP-180:\vP, samples=200, smooth, variable=\t]
+    ({#1*sin(#2+#3*sin(#4*\t))*cos(\t)},{#1*sin(#2+#3*sin(#4*\t))*sin(\t)},{#1*cos(#2+#3*sin(#4*\t))});}
+
+% Ornamento: la traza festoneada del eje (nuestro sello entre secciones)
 % \ondita[escala]
 \newcommand{\ondita}[1][1]{%
   \tikz[baseline=-0.55ex, x=#1*1pt, y=#1*1pt]{%
-    \draw[azulprof!45, line width=0.3pt, densely dotted] (9,0) ellipse (8 and 2.6);
-    \draw[turquesa, line width=0.45pt, line join=round]
+    \draw[azulprof!40, line width=0.3pt, densely dotted] (9,0) ellipse (8 and 2.6);
+    \draw[azulpetroleo, line width=0.45pt, line join=round]
       plot[domain=0:360, samples=140, smooth cycle, variable=\t]
       ({9+8*cos(\t)},{2.6*sin(\t)+0.75*sin(9*\t)});}}

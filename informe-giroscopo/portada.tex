@@ -1,11 +1,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Portada — estilo artículo científico, motivo: el giróscopo
-% Misma estructura que las de los informes anteriores (cabecera con
-% logotipos, motivo gráfico, franja, bloque de título y pie con autores).
-% El motivo es el giróscopo del laboratorio en perspectiva, apoyado en su
-% varilla, con el eje inclinado que precesiona y nuta; debajo, la traza del
-% eje y la recta que relaciona la precesión con la posición del centro de
-% masas.
+% Cabecera con logotipos, motivo gráfico, franja, bloque de título y pie
+% con autores; como sello, una banda vertical en el margen izquierdo con la
+% gama de azules. El motivo es el giróscopo del laboratorio en perspectiva,
+% apoyado en su varilla, con el eje inclinado que precesiona y nuta; debajo,
+% la traza del eje y la recta que relaciona la precesión con la posición
+% del centro de masas.
 % Requiere (definidos en main.tex): la paleta de azules, tikz-3dplot,
 % figuras/giroscopio.tex y las macros \Universidad, \Facultad, \Titulacion,
 % \Asignatura, \NumPractica, \TituloPractica, \SubtituloPractica,
@@ -15,10 +15,18 @@
 \begin{titlepage}
 \thispagestyle{empty}
 \pagecolor{white}
-\tdplotsetmaincoords{63}{118}
+\vista{63}{118}
 
 \begin{tikzpicture}[remember picture, overlay]
   \coordinate (O) at (current page.south west);
+
+  % ----------------------------------------------------------------
+  % Sello: banda vertical en el margen izquierdo
+  % ----------------------------------------------------------------
+  \fill[azulprof] ($(O)+(0,0)$) rectangle ($(O)+(0.5cm,29.7cm)$);
+  \fill[azulacero] ($(O)+(0,14.6cm)$) rectangle ($(O)+(0.5cm,18.2cm)$);
+  \fill[azulpetroleo] ($(O)+(0,18.2cm)$) rectangle ($(O)+(0.5cm,19.6cm)$);
+  \fill[turquesa] ($(O)+(0,19.6cm)$) rectangle ($(O)+(0.5cm,20.2cm)$);
 
   % ----------------------------------------------------------------
   % Cabecera: logotipos y filete
@@ -27,76 +35,72 @@
     {\includegraphics[height=1.42cm]{figuras/logo-usal.png}};
   \node[anchor=north east, inner sep=0] at ($(O)+(18.8cm,27.9cm)$)
     {\includegraphics[height=1.42cm]{figuras/logo-ciencias.png}};
-  \draw[grispizarra!60, line width=0.4pt]
-    ($(O)+(2.2cm,26.0cm)$) -- ($(O)+(18.8cm,26.0cm)$);
+  \draw[azulclaro, line width=0.4pt] ($(O)+(2.2cm,26.0cm)$) -- ($(O)+(18.8cm,26.0cm)$);
+  \draw[azulacero, line width=1.6pt] ($(O)+(2.2cm,26.0cm)$) -- ($(O)+(4.4cm,26.0cm)$);
   \node[anchor=north west, inner sep=0, text=grispizarra, font=\scshape\small]
-    at ($(O)+(2.2cm,25.75cm)$)
+    at ($(O)+(2.2cm,25.7cm)$)
     {\textls[80]{\Universidad\ \textbar\ \Facultad}};
   \node[anchor=north east, inner sep=0, text=grispizarra, font=\scshape\small]
-    at ($(O)+(18.8cm,25.75cm)$)
+    at ($(O)+(18.8cm,25.7cm)$)
     {\textls[80]{\Titulacion}};
 
   % ----------------------------------------------------------------
-  % Motivo gráfico: el giróscopo, con el eje inclinado sobre el punto de
+  % Motivo gráfico: el giróscopo con el eje inclinado sobre el punto de
   % apoyo; la rueda cuelga de la horquilla y gira con omega, el eje
   % precesiona con Omega y su extremo dibuja la traza de la nutación.
   % ----------------------------------------------------------------
-  \begin{scope}[shift={($(O)+(10.3cm,20.9cm)$)}, tdplot_main_coords, scale=1.0,
+  \begin{scope}[shift={($(O)+(10.0cm,20.85cm)$)}, tdplot_main_coords, scale=1.0,
                 >={Stealth[length=4.5pt]}]
-    \def\th{15}\def\ph{96}\def\Lt{2.75}\def\Lw{1.4}\def\Rw{2.9}
+    \def\th{15}\def\ph{118}\def\Lt{2.75}\def\Lw{1.4}\def\Rw{2.9}
     \basegiro{\th}{\ph}
+    \pgfmathsetmacro{\Cx}{-\Lw*\erx}\pgfmathsetmacro{\Cy}{-\Lw*\ery}\pgfmathsetmacro{\Cz}{-\Lw*\erz}
     % base en trípode y varilla de apoyo
     \foreach \a in {30,150,270}{
-      \draw[azulprof, line width=3.2pt, line cap=round] (0,0,-4.7) -- ({1.45*cos(\a)},{1.45*sin(\a)},-4.7);
-      \fill[azulprof] ({1.45*cos(\a)},{1.45*sin(\a)},-4.76) circle (2.4pt);}
-    \draw[grispizarra, line width=1.5pt] (0,0,-4.7) -- (0,0,-0.05);
-    % eje vertical z (de referencia)
-    \draw[grispizarra!70, densely dashed, line width=0.45pt] (0,0,0) -- (0,0,3.9)
-      node[anchor=south, text=grispizarra, font=\small] {$z$};
-    % traza del extremo del eje: precesión con nutación
-    \draw[grispizarra!45, densely dotted, line width=0.4pt]
-      plot[domain=0:360, samples=90, smooth cycle, variable=\t]
-      ({\Lt*sin(\th)*cos(\t)},{\Lt*sin(\th)*sin(\t)},{\Lt*cos(\th)});
-    \draw[turquesa!85!azulprof, line width=0.65pt]
-      plot[domain=0:360, samples=320, smooth cycle, variable=\t]
-      ({\Lt*sin(\th+3.2*sin(12*\t))*cos(\t)},{\Lt*sin(\th+3.2*sin(12*\t))*sin(\t)},
-       {\Lt*cos(\th+3.2*sin(12*\t))});
-    % rueda
-    \rueda{-\Lw*\erx}{-\Lw*\ery}{-\Lw*\erz}{\Rw}{18}
+      \draw[azulprof, line width=3pt, line cap=round] (0,0,-4.7) -- ({1.45*cos(\a)},{1.45*sin(\a)},-4.7);
+      \fill[azulprof] ({1.45*cos(\a)},{1.45*sin(\a)},-4.76) circle (2.3pt);}
+    \draw[grispizarra, line width=1.4pt] (0,0,-4.7) -- (0,0,-0.06);
+    % rueda (mitad trasera, radios y buje)
+    \ruedaatras{\Cx}{\Cy}{\Cz}{\Rw}{18}
     % horquilla: dos brazos desde el rodamiento hasta el buje
     \foreach \s in {-1,1}{
       \draw[azulacero, line width=2.2pt, line cap=round]
         ({-0.55*\erx+\s*0.14*\etx},{-0.55*\ery+\s*0.14*\ety},{-0.55*\erz+\s*0.14*\etz}) --
-        ({-\Lw*\erx+\s*0.6*\etx},{-\Lw*\ery+\s*0.6*\ety},{-\Lw*\erz+\s*0.6*\etz});}
+        ({\Cx+\s*0.58*\etx},{\Cy+\s*0.58*\ety},{\Cz+\s*0.58*\etz});}
     % rodamiento y eje del giróscopo
-    \draw[azulclaro!80!azulacero, line width=5pt, line cap=round]
-      ({-0.6*\erx},{-0.6*\ery},{-0.6*\erz}) -- ({-0.08*\erx},{-0.08*\ery},{-0.08*\erz});
+    \draw[azulclaro!70!azulacero, line width=5pt, line cap=round]
+      ({-0.62*\erx},{-0.62*\ery},{-0.62*\erz}) -- ({-0.1*\erx},{-0.1*\ery},{-0.1*\erz});
     \draw[azulprof, line width=2.1pt, line cap=round]
       ({-0.1*\erx},{-0.1*\ery},{-0.1*\erz}) -- ({\Lt*\erx},{\Lt*\ery},{\Lt*\erz});
     \giroarco{1.05*\erx}{1.05*\ery}{1.05*\erz}{0.13}{0}{360}{azulacero, line width=1.6pt}
-    % eje de simetría z'
+    % rueda (mitad delantera)
+    \ruedadelante{\Cx}{\Cy}{\Cz}{\Rw}
+    % ejes z y z'
+    \draw[grispizarra!70, densely dashed, line width=0.45pt] (0,0,0) -- (0,0,4.05)
+      node[anchor=south, text=grispizarra, font=\small, inner sep=2pt] {$z$};
     \draw[grispizarra!70, densely dashed, line width=0.45pt]
-      ({\Lt*\erx},{\Lt*\ery},{\Lt*\erz}) -- ({3.8*\erx},{3.8*\ery},{3.8*\erz})
-      node[anchor=south west, text=grispizarra, font=\small] {$z'$};
+      ({\Lt*\erx},{\Lt*\ery},{\Lt*\erz}) -- ({3.95*\erx},{3.95*\ery},{3.95*\erz})
+      node[anchor=south west, text=grispizarra, font=\small, inner sep=2pt] {$z'$};
+    % traza del extremo del eje: circunferencia media y festones de la nutación
+    \circh{\Lt*cos(\th)}{\Lt*sin(\th)}{grispizarra!55, densely dotted, line width=0.4pt}{grispizarra!30, densely dotted, line width=0.4pt}
+    \trazanut{\Lt}{\th}{3.4}{12}{azulpetroleo}
     % punto de apoyo
     \fill[white] (0,0,0) circle (2.2pt);
     \draw[azulprof, line width=0.7pt] (0,0,0) circle (2.2pt);
-    % rotación omega alrededor del eje
-    \giroarco{1.75*\erx}{1.75*\ery}{1.75*\erz}{0.36}{-30}{250}{azulacero, line width=0.8pt, ->}
-    % precesión Omega alrededor de la vertical
-    \tdplotdrawarc[azulpetroleo, line width=0.8pt, ->]{(0,0,3.45)}{0.42}{-50}{240}{}{}
+    % rotación omega alrededor del eje y precesión Omega alrededor de z
+    \giroarco{1.85*\erx}{1.85*\ery}{1.85*\erz}{0.34}{-60}{230}{azulacero, line width=0.8pt, ->}
+    \node[text=azulacero, font=\small] at ($({1.85*\erx},{1.85*\ery},{1.85*\erz})+({0.72*\hx},{0.72*\hy},0)+(0,0,{-0.05*\vz})$) {$\omega$};
+    \tdplotdrawarc[azulprof, line width=0.8pt, ->]{(0,0,3.6)}{0.4}{-40}{250}{}{}
+    \node[text=azulprof, font=\small] at ($(0,0,3.6)+({-0.78*\hx},{-0.78*\hy},0)$) {$\Omega$};
     % rótulos
-    \node[text=azulpetroleo, font=\small] at (0,-0.85,3.6) {$\Omega$};
-    \node[text=azulacero, font=\small] at ({1.75*\erx+0.7*\epx},{1.75*\ery+0.7*\epy},{1.75*\erz}) {$\omega$};
-    \draw[grispizarra!70, line width=0.35pt] (0,0,0) -- (0,-1.15,0.35) -- ++(0,-2.4,0);
-    \node[anchor=east, text=grispizarra, font=\itshape\small] at (0,-3.6,0.35) {punto de apoyo};
-    \draw[grispizarra!70, line width=0.35pt]
-      ({\Lt*sin(\th)*cos(300)},{\Lt*sin(\th)*sin(300)},{\Lt*cos(\th)}) -- ++(0,2.2,0.55) -- ++(0,1.4,0);
-    \node[anchor=west, text=grispizarra, font=\itshape\small]
-      at ({\Lt*sin(\th)*cos(300)},{\Lt*sin(\th)*sin(300)+3.65},{\Lt*cos(\th)+0.55}) {precesión y nutación};
-    \coordinate (Rr) at ({-\Lw*\erx+\Rw*\etx},{-\Lw*\ery+\Rw*\ety},{-\Lw*\erz+\Rw*\etz});
-    \fill[azulprof] (Rr) circle (1.3pt);
-    \draw[grispizarra!70, line width=0.35pt] (Rr) -- ++(0,0.9,-0.5) -- ++(0,1.0,0)
+    \draw[grispizarra!70, line width=0.35pt] (0,0,0) -- ++({-0.7*\hx},{-0.7*\hy},{0.95*\vz}) -- ++({-1.5*\hx},{-1.5*\hy},0)
+      node[anchor=east, text=grispizarra, font=\itshape\small] {punto de apoyo};
+    \coordinate (Tr) at ({\Lt*sin(\th+3.4*sin(12*(\vP-165)))*cos(\vP-165)},{\Lt*sin(\th+3.4*sin(12*(\vP-165)))*sin(\vP-165)},{\Lt*cos(\th+3.4*sin(12*(\vP-165)))});
+    \fill[azulpetroleo] (Tr) circle (1.2pt);
+    \draw[grispizarra!70, line width=0.35pt] (Tr) -- ++({-0.9*\hx},{-0.9*\hy},0)
+      node[anchor=east, text=grispizarra, font=\itshape\small] {precesión y nutación};
+    \ptrueda{Rr}{\Cx}{\Cy}{\Cz}{\Rw}{\tder}
+    \fill[azulprof] (Rr) circle (1.2pt);
+    \draw[grispizarra!70, line width=0.35pt] (Rr) -- ++({0.7*\hx},{0.7*\hy},0)
       node[anchor=west, text=grispizarra, font=\itshape\small] {rueda, $I$};
   \end{scope}
 
@@ -105,7 +109,7 @@
   % cúspides, como cuando se suelta sin velocidad de precesión); a la
   % derecha, la recta Omega omega = (Mg/I) d, con d positivo y negativo.
   % ----------------------------------------------------------------
-  \begin{scope}[shift={($(O)+(0,14.05cm)$)}, x=1cm, y=1cm]
+  \begin{scope}[shift={($(O)+(0,13.85cm)$)}, x=1cm, y=1cm]
     \def\xa{2.2}\def\xb{9.9}
     \pgfmathsetmacro{\sc}{(\xb-\xa)/(6*2*pi)}
     \draw[grispizarra!35, line width=0.3pt] (\xa,0) -- (\xb,0);
@@ -113,7 +117,7 @@
     \draw[azulprof, line width=0.65pt, domain=0:6*2*pi, samples=500, smooth, variable=\t]
       plot ({\xa+\sc*(\t-0.92*sin(\t r))},{0.55-0.55*(1-cos(\t r))});
     \foreach \k in {0,...,6}{
-      \fill[turquesa] ({\xa+\sc*\k*2*pi},0.55) circle (1.35pt);}
+      \fill[azulpetroleo] ({\xa+\sc*\k*2*pi},0.55) circle (1.35pt);}
     \node[anchor=east, text=azulprof, font=\footnotesize] at (\xa-0.08,0) {$\theta$};
     \node[anchor=west, text=grispizarra, font=\footnotesize] at (\xb+0.05,0) {$\phi$};
     \node[anchor=north, text=grispizarra, font=\scshape\scriptsize] at ({(\xa+\xb)/2},-1.05)
@@ -138,21 +142,20 @@
   % Bloque del título
   % ----------------------------------------------------------------
   \node[anchor=north west, inner sep=0, text width=16.6cm, align=left]
-    at ($(O)+(2.2cm,11.0cm)$)
+    at ($(O)+(2.2cm,10.9cm)$)
     {{\color{azulacero}\scshape\large\textls[120]{\Asignatura\ \textbar\ \NumPractica}}\\[12pt]
-     {\color{azulprof}\fontsize{36}{41}\selectfont\bfseries\spaceskip=0.28em\relax\TituloPractica}\\[10pt]
-     {\color{azulpetroleo}\itshape\Large\SubtituloPractica}\\[12pt]
-     {\color{turquesa}\rule{2.5cm}{1.4pt}}\\[9pt]
+     {\color{azulprof}\fontsize{38}{43}\selectfont\bfseries\TituloPractica}\\[10pt]
+     {\color{azulpetroleo}\itshape\Large\SubtituloPractica}\\[13pt]
+     {\color{azulacero}\rule{2.2cm}{1.6pt}}\\[10pt]
      {\color{grispizarra}\large
       $\Omega=\dfrac{Mgd}{I\omega}$
-      \quad\textperiodcentered\quad
+      \qquad\textperiodcentered\qquad
       $T=2\pi\sqrt{\dfrac{I+mR^{2}}{mgR}}$}};
 
   % ----------------------------------------------------------------
   % Pie: tipo de trabajo, autores, tutores, lugar y fecha
   % ----------------------------------------------------------------
-  \draw[grispizarra!60, line width=0.4pt]
-    ($(O)+(2.2cm,4.6cm)$) -- ($(O)+(18.8cm,4.6cm)$);
+  \draw[azulclaro, line width=0.4pt] ($(O)+(2.2cm,4.6cm)$) -- ($(O)+(18.8cm,4.6cm)$);
 
   \node[anchor=north west, inner sep=0, text width=4.6cm, align=left]
     at ($(O)+(2.2cm,4.25cm)$)
@@ -170,14 +173,9 @@
      {\large\color{black!85}\miTutor}};
 
   \node[anchor=south east, inner sep=0, text=grispizarra, font=\scshape\small]
-    at ($(O)+(18.8cm,1.2cm)$)
+    at ($(O)+(18.8cm,1.4cm)$)
     {\textls[100]{\miUbicacion, \number\year}};
-  % franja inferior: la gama completa, del marino al aguamarina
-  \fill[azulprof] ($(O)+(0,0)$) rectangle ($(O)+(21cm,0.45cm)$);
-  \fill[azulacero] ($(O)+(0,0)$) rectangle ($(O)+(11cm,0.45cm)$);
-  \fill[azulpetroleo] ($(O)+(0,0)$) rectangle ($(O)+(7cm,0.45cm)$);
-  \fill[turquesa] ($(O)+(0,0)$) rectangle ($(O)+(4.2cm,0.45cm)$);
-  \fill[aguamarina] ($(O)+(0,0)$) rectangle ($(O)+(2cm,0.45cm)$);
+  \draw[azulacero, line width=1.6pt] ($(O)+(16.6cm,1.15cm)$) -- ($(O)+(18.8cm,1.15cm)$);
 \end{tikzpicture}
 
 \end{titlepage}
