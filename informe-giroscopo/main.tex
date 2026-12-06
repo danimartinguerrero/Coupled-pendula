@@ -416,16 +416,16 @@ pie a una peonza y estable a una bicicleta en marcha, es la manifestación más
 visible de que el momento angular es un vector. El peso no lo hace disminuir,
 sino que lo hace cambiar de dirección~\cite{TAYLOR-CM,GOLDSTEIN}.
 
-En esta práctica estudiamos un giróscopo de laboratorio: una rueda de radios,
+En esta práctica estudiamos un giróscopo (de laboratorio): una rueda de radios,
 de unos \SI{3}{\kilogram}, que gira alrededor de su eje de simetría y se apoya
 en un único punto. Distinguiremos sus tres movimientos característicos
 (rotación, precesión y nutación) y aprovecharemos la relación entre los dos
-primeros para medir el momento de inercia de la rueda, que contrastaremos con
+primeros, intentando minimizar el tercero, a fin de medir el momento de inercia de la rueda, que contrastaremos con
 el que se obtiene al hacerla oscilar como un péndulo~\cite{GUION-P5}.
 
 \subsection{Objetivos}\label{sec:objetivos}
 \begin{itemize}
-  \item Observar los movimientos de rotación, precesión y nutación del
+  \item Contemplar los movimientos de rotación, precesión y nutación del
         giróscopo.
   \item Medir simultáneamente la velocidad angular de rotación, $\omega$, y la
         de precesión, $\Omega$, para distintas posiciones del centro de masas
@@ -538,11 +538,78 @@ apoyo; abajo a la derecha, el cronómetro.}
 \clearpage
 \seccion{Fundamentos teóricos}{Rotación, precesión y nutación}\label{sec:fundamentos}
 % =========================================================================
+\subsection{El giróscopo y sus tres movimientos}\label{sec:giroscopio}
+Durante siglos, las leyes del movimiento giroscópico fueron un enigma sin
+resolver debido a la difícil comprensión de los sistemas de naturaleza
+rotacional. Una moto o una bicicleta, sin aditamentos que las sostengan, por sí
+mismas caerán al suelo por efecto gravitatorio si se encuentran en reposo. Sin
+embargo, estas se mantendrán estables si las ponemos en marcha.
+
+Un giróscopo, al igual que los dos ejemplos anteriores, experimenta un
+movimiento perpendicular a las fuerzas que se le aplican. Comprender y
+describir íntegramente este tipo de movimiento rotacional, así como formular
+las leyes del movimiento giroscópico, es una tarea muy complicada, pues nos
+adentramos en la teoría de los sólidos rígidos, y en mecánica clásica
+únicamente el formalismo lagrangiano es capaz de llevar a cabo estas tareas.
+
+La comprensión del movimiento giroscópico no es una mera curiosidad
+científica, ni café para cafeteros. Cada vez que queremos ver un vídeo en
+YouTube y giramos el móvil hasta colocarlo horizontalmente para ver dicho vídeo
+apaisado, lo hacemos gracias a un giróscopo. Cuando jugamos a un videojuego y
+movemos el mando o los controles, dicho movimiento se traduce en acciones
+gracias a un giróscopo. Cada vez que viajamos en coche, el fundamento detrás
+de sistemas como el GPS o el sistema de control de la estabilidad es el
+giróscopo.
+
+Luego, sobra decir que la comprensión del giróscopo y de sus leyes de
+movimiento es vital para todo tipo de aplicaciones de lo más
+cotidianas~\cite{eckardt2018giroscopo}.
+
+Como ya se ha dicho, en un giróscopo podemos distinguir tres tipos de
+movimiento: precesión, nutación y rotación. Cada uno de ellos tiene una
+velocidad angular propia que, generalmente y por infortunio para nosotros,
+verifica ecuaciones diferenciales para nada triviales. A pesar de ello, hay
+motivos para la esperanza: en el caso en el que la velocidad de rotación es
+mucho mayor que la de precesión y la de nutación, podemos establecer una
+simple relación entre ellas.
+
+\subsection{Sistema de coordenadas y ecuación del movimiento}\label{sec:ecuacion}
+Podemos comenzar primero, como buenos estudiantes de segundo año, estableciendo
+el sistema de coordenadas más adecuado para este caso. Elegimos obviamente,
+debido a la geometría de nuestro problema, un sistema de coordenadas
+esféricas, de tal modo que podemos definir vectores en función de los vectores
+de la base $\{\er,\et,\ep\}$. Por ejemplo, como muy bien sabemos, el vector de
+posición para un punto de referencia dado del giróscopo será
+\begin{equation}\label{eq:posicion}
+  \bm{r}=r\,\er
+  =r\sin\theta\left(\cos\phi\,\hat{\bm{\imath}}+\sin\phi\,\hat{\bm{\jmath}}\right)
+   +r\cos\theta\,\hat{\bm{k}} .
+\end{equation}
+
+En particular, si nos centramos en el giróscopo, podemos partir de la ecuación
+dinámica del sólido rígido:
+\begin{equation}\label{eq:dinamica}
+  \bm{\tau}=\frac{\dif\bm{J}}{\dif t},
+\end{equation}
+siendo $\bm{\tau}$ el momento de las fuerzas externas y $\bm{J}$ el momento
+angular del cuerpo que se estudia. Si consideramos el punto de apoyo del sólido
+como nuestro origen, la única fuerza que genera un momento de fuerzas externo
+es el peso. Con lo cual, tal y como se aprecia en la
+\figpanel{fig:movimientos}{b}, el momento de fuerzas externas será
+\begin{equation}\label{eq:momento}
+  \bm{\tau}=Mgd\sin\theta\,\ep ,
+\end{equation}
+donde definimos $d$ como la distancia desde el punto de apoyo del giróscopo de
+masa $M$ a su centro de masas, y $g$ como la aceleración debida a la gravedad.
+
+Además, como el giróscopo rota más rápidamente que precesiona, y con velocidad
+angular $\omega$ alrededor de su eje de simetría, podemos definir el momento
+angular $\bm{J}$ como:
+
 \begin{pendientebox}[Fundamentos teóricos]
-Ecuación fundamental de la dinámica del sólido rígido, momento del peso
-respecto del punto de apoyo, aproximación giroscópica y relación entre $\Omega$
-y $\omega$. Péndulo físico: periodo de las pequeñas oscilaciones y expresión de
-$I$ (\cref{fig:movimientos}).
+Continuar: expresión de $\bm{J}$, su derivada, comparación de componentes con
+la \cref{eq:momento} y relación entre $\Omega$ y $\omega$. Péndulo físico:
+periodo de las pequeñas oscilaciones y expresión de $I$.
 \end{pendientebox}
 
 \begin{figure}[!htbp]
