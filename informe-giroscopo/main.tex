@@ -180,9 +180,9 @@
 % =========================================================================
 \newcommand{\dif}{\mathrm{d}}
 \newcommand{\ii}{\mathrm{i}}                  % unidad imaginaria
-\newcommand{\er}{\bm{e}_r}                     % vectores de la base esférica
-\newcommand{\et}{\bm{e}_\theta}
-\newcommand{\ep}{\bm{e}_\phi}
+\newcommand{\er}{\hat{\bm{e}}_r}               % vectores unitarios de la base esférica
+\newcommand{\et}{\hat{\bm{e}}_\theta}
+\newcommand{\ep}{\hat{\bm{e}}_\phi}
 \newcommand{\Tcoef}{t_{95,\nu}}               % factor de cobertura al 95 %
 \newcommand{\ext}[1]{U(#1)}                   % incertidumbre ampliada
 \newcommand{\mean}[1]{\overline{#1}}
@@ -387,6 +387,9 @@
 % =========================================================================
 %                                DOCUMENTO
 % =========================================================================
+% Valores calculados (scripts/analisis/gen.py)
+\input{tablas/valores}
+
 \begin{document}
 % --- PORTADA ----------------------------------------------------------------
 \pagenumbering{alph}
@@ -618,9 +621,9 @@ $I$ (\cref{fig:movimientos}).
   \tdplotdrawarc[tdplot_rotated_coords, azulprof, line width=0.5pt]{(0,0,0)}{1.05}{0}{\th}{}{}
   \node[text=azulprof] at ({1.38*sin(\th/2)*cos(\ph)},{1.38*sin(\th/2)*sin(\ph)},{1.38*cos(\th/2)}) {$\theta$};
   % base esférica
-  \draw[vec, azulacero] (C) -- ++({\erx},{\ery},{\erz}) node[anchor=east, inner sep=3pt] {$\bm{e}_r$};
-  \draw[vec, turquesa] (C) -- ++({\etx},{\ety},{\etz}) node[anchor=north west, inner sep=1pt] {$\bm{e}_\theta$};
-  \draw[vec, azulpetroleo] (C) -- ++({\epx},{\epy},{\epz}) node[anchor=south east, inner sep=1pt] {$\bm{e}_\phi$};
+  \draw[vec, azulacero] (C) -- ++({\erx},{\ery},{\erz}) node[anchor=east, inner sep=3pt] {$\hat{\bm{e}}_r$};
+  \draw[vec, turquesa] (C) -- ++({\etx},{\ety},{\etz}) node[anchor=north west, inner sep=1pt] {$\hat{\bm{e}}_\theta$};
+  \draw[vec, azulpetroleo] (C) -- ++({\epx},{\epy},{\epz}) node[anchor=south east, inner sep=1pt] {$\hat{\bm{e}}_\phi$};
   % peso
   \draw[vec, azulprof] (C) -- ++(0,0,-1.3) node[anchor=north, inner sep=1.5pt] {$M\bm{g}$};
   \fill[azulprof] (C) circle (1.8pt);
@@ -638,7 +641,7 @@ $\theta$ oscila ligeramente (nutación), de modo que su extremo dibuja la traza
 festoneada en torno a la circunferencia de precesión. (b)~Sistema de
 referencia con origen en el punto de apoyo $O$: el centro de masas (CM) está a
 una distancia $d$ sobre el eje $z'$, en la dirección de ángulos esféricos
-$(\theta,\phi)$, con la base local $\{\bm{e}_r,\bm{e}_\theta,\bm{e}_\phi\}$; el
+$(\theta,\phi)$, con la base local $\{\er,\et,\ep\}$; el
 peso $M\bm{g}$ actúa en él.}
 \label{fig:movimientos}
 \end{figure}
@@ -670,10 +673,113 @@ de las masas.
 \end{pendientebox}
 
 \subsection{Tratamiento de incertidumbres}\label{sec:incertidumbres}
-\begin{pendientebox}
-Propagación de incertidumbres, incertidumbre ampliada al \SI{95}{\percent} y
-criterio de compatibilidad~\cite{NUM-ARG,GUM}.
-\end{pendientebox}
+Seguimos la \emph{Guide to the expression of uncertainty in
+measurement}~\cite{GUM}, tal como se recoge en las notas del
+laboratorio~\cite{NUM-ARG}. Para una magnitud $y=f(x_1,\dots,x_N)$ con entradas
+no correlacionadas, la incertidumbre típica se propaga como
+\begin{equation}\label{eq:propagacion}
+  u^{2}(y)=\sum_{k=1}^{N}\left(\frac{\partial f}{\partial x_k}\right)^{\!2}u^{2}(x_k),
+\end{equation}
+y la incertidumbre ampliada al \SI{95}{\percent} es $U(y)=t_{95,\nu}\,u(y)$, con
+$t_{95,\nu}$ el factor de cobertura de Student para $\nu$ grados de
+libertad~\cite{NUM-ARG}; el resultado se expresa como $y\pm U(y)$. Una magnitud
+medida una sola vez con un instrumento de resolución $\Delta$ tiene
+$u=\Delta/\sqrt{12}$ (distribución rectangular). Las incertidumbres se dan con
+una sola cifra significativa, salvo cuando la primera es un 1, en cuyo caso se
+conservan dos, y el valor se redondea a la misma posición
+decimal~\cite{ERR-MP}. Dos valores $a$ y $b$ son compatibles al
+\SI{95}{\percent} si $\lvert a-b\rvert\leq\sqrt{U^{2}(a)+U^{2}(b)}$.
+
+\subsubsection{Tiempos cronometrados}
+La incertidumbre dominante al cronometrar a mano es el tiempo de reacción, que
+la resolución del cronómetro ($\Delta=\SI{0,01}{\second}$) no recoge. La
+estimamos con los propios datos: en el péndulo repetimos cada medida dos veces,
+de modo que, con los $P=11$ pares $(t_1,t_2)$, la desviación típica de una
+medida aislada es
+\begin{equation}\label{eq:st}
+  s_t=\sqrt{\frac{1}{P}\sum_{j=1}^{P}\frac{(t_{1,j}-t_{2,j})^{2}}{2}}
+  =\valst\ \si{\second},\qquad \nu=P=\valnut,
+\end{equation}
+y, combinada con la resolución,
+$u(t)=\sqrt{s_t^{2}+\Delta^{2}/12}=\valut\ \si{\second}$. Como el operador y el
+cronómetro son los mismos, aplicamos este valor también a los tiempos de
+precesión.
+
+\subsubsection{Distancia entre el punto de apoyo y el centro de masas}
+$s_0$ y $s$ se miden una vez con el calibre ($\Delta=\SI{0,002}{\centi\meter}$),
+de modo que, para $d=s-s_0$,
+\begin{equation}\label{eq:ud}
+  u(d)=\sqrt{u^{2}(s)+u^{2}(s_0)}=\frac{\sqrt2\,\Delta}{\sqrt{12}}
+  =\valud\ \si{\centi\meter}.
+\end{equation}
+
+\subsubsection{Velocidad angular de precesión}
+Si $t$ es el tiempo que tarda el eje en dar $n$ vueltas alrededor de la
+vertical, $\Omega=\pm2\pi n/t$, con el signo de $d$, ya que la precesión invierte
+su sentido cuando el centro de masas queda por debajo del punto de apoyo. Por
+la \cref{eq:propagacion},
+\begin{equation}\label{eq:uOmega}
+  u(\Omega)=\frac{2\pi n}{t^{2}}\,u(t)=\lvert\Omega\rvert\,\frac{u(t)}{t}.
+\end{equation}
+
+\subsubsection{Velocidad angular de rotación}
+El contador da el número $N$ de interrupciones de la barrera por segundo, y la
+rueda tiene $n_r=18$ radios, de modo que $\omega=2\pi N/n_r$. Durante una vuelta
+de precesión la rueda se frena y la lectura baja de $N_i$ a $N_f$; tomamos el
+valor medio y, como cualquier valor intermedio es igual de probable, una
+distribución rectangular entre ambos:
+\begin{equation}\label{eq:uomega}
+  \bar N=\frac{N_i+N_f}{2},\qquad u(\bar N)=\frac{N_i-N_f}{2\sqrt3},\qquad
+  \omega=\frac{2\pi\bar N}{n_r},\qquad u(\omega)=\frac{2\pi}{n_r}\,u(\bar N).
+\end{equation}
+La resolución del contador ($\SI[per-mode=power]{0,001}{\per\second}$) es despreciable frente a
+esta variación.
+
+\subsubsection{Producto \texorpdfstring{$\Omega\omega$}{Omega omega}}
+\begin{equation}\label{eq:uprod}
+  u(\Omega\omega)=\sqrt{\omega^{2}u^{2}(\Omega)+\Omega^{2}u^{2}(\omega)} .
+\end{equation}
+En la práctica domina el segundo término: en términos relativos, la incertidumbre de
+$\omega$ (entre un \SI{2}{\percent} y un \SI{11}{\percent}) es más de un orden de
+magnitud mayor que la de $\Omega$ (inferior al \SI{1}{\percent}).
+
+\subsubsection{Periodo del péndulo}
+Con dos medidas de tres oscilaciones por masa, $T=(t_1+t_2)/6$ y
+\begin{equation}\label{eq:uT}
+  u(T)=\frac{u(t)}{3\sqrt2}=\valuT\ \si{\second},\qquad
+  u(T^{2})=2T\,u(T).
+\end{equation}
+Las pesas, de \SI{49,8}{\gram} cada una, se pesan con una balanza de resolución
+\SI{0,1}{\gram}; la incertidumbre relativa de $m$, inferior al
+\SI{0,06}{\percent}, es despreciable frente a la de $T^{2}$. El radio de la
+rueda, $R=D/2$, se obtiene del diámetro medido con la regla milimetrada,
+$u(R)=\Delta/(2\sqrt{12})=\valuR\ \si{\centi\meter}$.
+
+\subsubsection{Ajustes lineales}
+Ajustamos por mínimos cuadrados $y=ax+b$ a los $n$ puntos de cada serie. Con
+la desviación típica de los residuos,
+$s_\varepsilon=\sqrt{\sum_i(y_i-ax_i-b)^{2}/(n-2)}$, las incertidumbres de los
+parámetros son~\cite{NUM-ARG}
+\begin{equation}\label{eq:uajuste}
+  u(a)=\frac{s_\varepsilon}{\sqrt{(n-1)\operatorname{var}(x)}},\qquad
+  u(b)=u(a)\sqrt{\overline{x^{2}}},\qquad \nu=n-2 .
+\end{equation}
+
+\subsubsection{Momento de inercia}
+\paragraph{A partir de la precesión.} La pendiente del ajuste de $\Omega\omega$
+frente a $d$ es $a_1=Mg/I$, de modo que, tomando $M$ y $g$ como exactos,
+\begin{equation}\label{eq:uI1}
+  I=\frac{Mg}{a_1},\qquad u(I)=I\,\frac{u(a_1)}{a_1},\qquad \nu=n-2=6 .
+\end{equation}
+
+\paragraph{A partir del péndulo.} La pendiente del ajuste de $T^{2}$ frente a
+$1/m$ es $a_2=4\pi^{2}I/(gR)$, de modo que
+\begin{equation}\label{eq:uI2}
+  I=\frac{a_2\,gR}{4\pi^{2}},\qquad
+  u(I)=\frac{g}{4\pi^{2}}\sqrt{R^{2}u^{2}(a_2)+a_2^{2}u^{2}(R)},\qquad \nu=n-2=9 .
+\end{equation}
+Su ordenada en el origen debe valer $b_2=4\pi^{2}R/g$, lo que sirve de
+comprobación del modelo.
 
 \ornamento
 
@@ -682,10 +788,41 @@ criterio de compatibilidad~\cite{NUM-ARG,GUM}.
 \seccion{Análisis de datos y resultados}{Lo que dicen las medidas}\label{sec:analisis}
 % =========================================================================
 \subsection{Datos experimentales}\label{sec:datos}
-\begin{pendientebox}
-Tablas de $d$, $\omega$ y $\Omega$; tablas de masas, distancias y periodos del
-péndulo.
-\end{pendientebox}
+\subsubsection{Rotación y precesión}
+La \cref{tab:precesion} recoge, para cada medida, la distancia $d=s-s_0$
+(con $s_0=\SI{3,760}{\centi\meter}$), el número $n$ de vueltas de precesión
+cronometradas y su duración $t$, las lecturas inicial y final del contador y
+las magnitudes que se derivan de ellas con sus incertidumbres típicas
+(\cref{sec:incertidumbres}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\caption{Rotación y precesión. La incertidumbre de $d$ es $u(d)=\valud\
+\si{\centi\meter}$ y la de cada tiempo, $u(t)=\valut\ \si{\second}$. $\Omega$ y
+$\Omega\omega$ llevan el signo de $d$, porque la precesión invierte su sentido
+cuando el centro de masas queda por debajo del punto de apoyo. En la medida~8
+se cronometraron dos vueltas.}
+\label{tab:precesion}
+\input{tablas/precesion}
+\end{table}
+
+\subsubsection{El giróscopo como péndulo}
+La \cref{tab:pendulo} recoge, para cada número $k$ de pesas, la masa añadida,
+los dos tiempos de tres oscilaciones y las magnitudes del ajuste: el periodo
+$T$, su cuadrado y la inversa de la masa. Las pesas se colocan en la llanta, a
+una distancia $R=D/2=\valR\ \si{\centi\meter}$ del eje.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{El giróscopo como péndulo, con $m=k\cdot\SI{49,8}{\gram}$. Cada
+$t_i$ es el tiempo de tres oscilaciones completas; $T=(t_1+t_2)/6$, con
+$u(T)=\valuT\ \si{\second}$.}
+\label{tab:pendulo}
+\input{tablas/pendulo}
+\end{table}
 
 \subsection{Momento de inercia a partir de la precesión}\label{sec:res-precesion}
 \begin{pendientebox}[Cuestión 1]
