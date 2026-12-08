@@ -406,20 +406,20 @@
   \foreach \i/\j in {1/2,2/3,3/4}{\draw[flecha] (p\i.east) -- (p\j.west);}
 \end{tikzpicture}
 
-\vspace{8pt}
+\vspace{2pt}
 \begin{columns}[c, totalwidth=\textwidth]
 \begin{column}{0.6\textwidth}\centering
   \begin{tikzpicture}
-  \begin{axis}[datos, width=9.2cm, height=4.0cm, xmin=0, xmax=13, ymin=-1.95, ymax=1.5,
+  \begin{axis}[datos, width=9.2cm, height=4.05cm, xmin=0, xmax=13, ymin=-2.2, ymax=1.45,
       grid=none, axis y line=left, ytick=\empty, xtick={0,2,...,12},
       xlabel={$t$ (\si{\second})}, ylabel={$\varphi_2$}, ylabel style={yshift=2pt},
       xlabel style={yshift=3pt}, clip=false]
     \addplot[grispizarra!40, line width=0.35pt] table[x=t, y=bruta] {figuras/contrafase-l1.dat};
     \addplot[azulacero, line width=1.1pt] table[x=t, y=suave] {figuras/contrafase-l1.dat};
-    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:1.784,-1.12) -- (axis cs:1.784,-1.72);
+    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:1.784,-1.12) -- (axis cs:1.784,-2.0);
     \fill[turquesa] (axis cs:1.784,1) circle (2pt);
     \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:1.784,1.05) {1784};
-    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:3.672,-1.12) -- (axis cs:3.672,-1.72);
+    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:3.672,-1.12) -- (axis cs:3.672,-1.38);
     \fill[turquesa] (axis cs:3.672,1) circle (2pt);
     \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:3.672,1.05) {3672};
     \fill[turquesa] (axis cs:5.608,1) circle (2pt);
@@ -428,13 +428,13 @@
     \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:7.616,1.05) {7616};
     \fill[turquesa] (axis cs:9.556,1) circle (2pt);
     \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:9.556,1.05) {9556};
-    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:11.58,-1.12) -- (axis cs:11.58,-1.72);
+    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:11.58,-1.12) -- (axis cs:11.58,-2.0);
     \fill[turquesa] (axis cs:11.58,1) circle (2pt);
     \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:11.58,1.05) {11580};
-    \draw[azulprof, line width=0.6pt, |<->|] (axis cs:1.784,-1.3) -- (axis cs:3.672,-1.3)
-      node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$T_1$};
-    \draw[ambar, line width=0.7pt, |<->|] (axis cs:1.784,-1.72) -- (axis cs:11.580,-1.72)
-      node[midway, fill=white, inner sep=1.5pt, font=\scriptsize, text=ambar] {$t_N-t_1=(N-1)\,T_1$};
+    \draw[azulprof, line width=0.6pt, |<->|] (axis cs:1.784,-1.38) -- (axis cs:3.672,-1.38)
+      node[right=2pt, inner sep=0, font=\scriptsize] {$T_1$};
+    \draw[ambar, line width=0.7pt, |<->|] (axis cs:1.784,-2.0) -- (axis cs:11.580,-2.0)
+      node[pos=0.55, above=1pt, inner sep=1pt, font=\scriptsize, text=ambar] {$t_N-t_1=(N-1)\,T_1$};
   \end{axis}
   \end{tikzpicture}\\[1pt]
   {\scriptsize\color{grispizarra}Contrafase, $\ell_1$: señal bruta (gris), suavizada (azul) y máximos ($t_i$ en ms)}
@@ -536,7 +536,7 @@
     \addplot[azulprof, line width=1pt, dash pattern=on 4pt off 2pt, domain=0:46, samples=120]
       {-abs(cos(deg(\wmT*x)))};
     \draw[grispizarra, line width=0.45pt, |<->|] (axis cs:0,1.4) -- (axis cs:\Tbt,1.4)
-      node[midway, above=-1pt, text=azulprof, font=\scriptsize, fill=white, inner sep=1pt] {$T_{\mathrm b}=\pi/\omega_-$};
+      node[midway, above=1pt, text=azulprof, font=\scriptsize, inner sep=1pt] {$T_{\mathrm b}=\pi/\omega_-$};
   \nextgroupplot[ylabel={$\varphi_1$}]
     \addplot[turquesa!45, line width=0.4pt, domain=0:46, samples=900]
       {sin(deg(\wmT*x))*sin(deg(\wpT*x))};
@@ -771,7 +771,7 @@ El nodo puede caer en cualquier punto entre dos de ellos.
     \draw[turquesa!80!azulprof, line width=0.9pt] (axis cs:0.5,1.9960) -- (axis cs:4.5,1.9960)
       node[pos=0.97, above, font=\scriptsize] {$\overline{T}_0$};
     \draw[grispizarra, densely dashed, line width=0.6pt] (axis cs:0.5,2.006) -- (axis cs:4.5,2.006)
-      node[pos=0.5, anchor=south, font=\scriptsize, text=grispizarra, fill=white, inner sep=1pt, yshift=1pt] {péndulo simple de \SI{1}{\meter}};
+      node[pos=0.5, anchor=south, font=\scriptsize, text=grispizarra, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt, yshift=1pt] {péndulo simple de \SI{1}{\meter}};
     \addplot[puntoA, error bars/.cd, y dir=both, y explicit,
              error bar style={line width=0.6pt, azulprof}, error mark options={rotate=90, mark size=2pt, azulprof}]
       coordinates {(1,2.0056) +- (0,0.0011) (2,1.9904) +- (0,0.0011) (3,1.9912) +- (0,0.0011) (4,1.9968) +- (0,0.0011)};
