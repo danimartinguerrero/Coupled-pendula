@@ -410,35 +410,40 @@
 \begin{columns}[c, totalwidth=\textwidth]
 \begin{column}{0.6\textwidth}\centering
   \begin{tikzpicture}
-  \begin{axis}[datos, width=9.2cm, height=3.9cm, xmin=0, xmax=40, ymin=-1.25, ymax=1.3,
-      grid=none, axis y line=left, ytick=\empty, xtick={0,10,20,30,40},
-      xlabel={$t$ (\si{\second})}, ylabel={$\varphi_1$}, ylabel style={yshift=2pt},
+  \begin{axis}[datos, width=9.2cm, height=4.0cm, xmin=0, xmax=13, ymin=-1.95, ymax=1.5,
+      grid=none, axis y line=left, ytick=\empty, xtick={0,2,...,12},
+      xlabel={$t$ (\si{\second})}, ylabel={$\varphi_2$}, ylabel style={yshift=2pt},
       xlabel style={yshift=3pt}, clip=false]
-    \fill[ambar!12] (axis cs:1.2,-1.25) rectangle (axis cs:3.8,1.3);
-    \fill[ambar!12] (axis cs:19.0,-1.25) rectangle (axis cs:21.6,1.3);
-    \fill[ambar!12] (axis cs:36.8,-1.25) rectangle (axis cs:39.4,1.3);
-    \addplot[grispizarra!40, line width=0.3pt] table[x=t, y=bruta] {figuras/pulsante-l5.dat};
-    \addplot[azulacero, line width=0.8pt] table[x=t, y=suave] {figuras/pulsante-l5.dat};
-    \addplot[azulprof, line width=1.1pt, dashed] table[x=t, y=env] {figuras/pulsante-l5.dat};
-    \addplot[azulprof, line width=1.1pt, dashed] table[x=t, y expr=-\thisrow{env}] {figuras/pulsante-l5.dat};
-    \addplot[only marks, mark=*, mark size=1.3pt, turquesa] table[x=t, y=y] {figuras/pulsante-l5-max.dat};
-    \draw[ambar, line width=0.8pt, fill=white] (axis cs:2.5,0) circle (2.2pt);
-    \draw[ambar, line width=0.8pt, fill=white] (axis cs:20.298,0) circle (2.2pt);
-    \draw[ambar, line width=0.8pt, fill=white] (axis cs:38.096,0) circle (2.2pt);
-    \draw[ambar, line width=0.7pt, |<->|] (axis cs:2.5,1.15) -- (axis cs:20.298,1.15)
-      node[midway, fill=white, inner sep=1.5pt, font=\scriptsize, text=ambar] {$T_{\mathrm b}$: entre nodos};
-    \node[font=\scriptsize, text=turquesa!80!azulprof, anchor=west] at (axis cs:24.5,1.15)
-      {$\bullet$ máximos: $T_+$};
+    \addplot[grispizarra!40, line width=0.35pt] table[x=t, y=bruta] {figuras/contrafase-l1.dat};
+    \addplot[azulacero, line width=1.1pt] table[x=t, y=suave] {figuras/contrafase-l1.dat};
+    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:1.784,-1.12) -- (axis cs:1.784,-1.72);
+    \fill[turquesa] (axis cs:1.784,1) circle (2pt);
+    \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:1.784,1.05) {1784};
+    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:3.672,-1.12) -- (axis cs:3.672,-1.72);
+    \fill[turquesa] (axis cs:3.672,1) circle (2pt);
+    \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:3.672,1.05) {3672};
+    \fill[turquesa] (axis cs:5.608,1) circle (2pt);
+    \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:5.608,1.05) {5608};
+    \fill[turquesa] (axis cs:7.616,1) circle (2pt);
+    \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:7.616,1.05) {7616};
+    \fill[turquesa] (axis cs:9.556,1) circle (2pt);
+    \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:9.556,1.05) {9556};
+    \draw[turquesa, line width=0.4pt, densely dotted] (axis cs:11.58,-1.12) -- (axis cs:11.58,-1.72);
+    \fill[turquesa] (axis cs:11.58,1) circle (2pt);
+    \node[font=\tiny, text=azulprof, anchor=south] at (axis cs:11.58,1.05) {11580};
+    \draw[azulprof, line width=0.6pt, |<->|] (axis cs:1.784,-1.3) -- (axis cs:3.672,-1.3)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$T_1$};
+    \draw[ambar, line width=0.7pt, |<->|] (axis cs:1.784,-1.72) -- (axis cs:11.580,-1.72)
+      node[midway, fill=white, inner sep=1.5pt, font=\scriptsize, text=ambar] {$t_N-t_1=(N-1)\,T_1$};
   \end{axis}
   \end{tikzpicture}\\[1pt]
-  {\scriptsize\color{grispizarra}Pulsante con las $\omega_\pm$ de $\ell_5$: señal (bruta y suavizada), envolvente y nodos}
+  {\scriptsize\color{grispizarra}Contrafase, $\ell_1$: señal bruta (gris), suavizada (azul) y máximos ($t_i$ en ms)}
 \end{column}
 \begin{column}{0.36\textwidth}
 \tarjeta[4.1cm]{Periodo}{%
   \[T=\frac{t_N-t_1}{N-1}\]
   {\scriptsize\color{grispizarra}Con $N=6$ máximos: el error de los extremos se reparte entre
-  cinco periodos. Resolución temporal: \SI{4}{\milli\second}.}\par\vspace{3pt}
-  {\scriptsize\color{grispizarra}En el pulsante, $T_+$ entre máximos y $T_{\mathrm b}$ entre nodos.}}
+  cinco periodos. Resolución temporal: \SI{4}{\milli\second}.}}
 \end{column}
 \end{columns}
 \end{frame}
