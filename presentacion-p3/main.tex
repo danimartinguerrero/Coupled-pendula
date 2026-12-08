@@ -611,6 +611,60 @@
 \end{columns}
 \end{frame}
 
+\begin{frame}{Tratamiento de incertidumbres (II)}{Periodos y frecuencias angulares}
+\vspace{0.25cm}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\begin{columns}[t, totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+\tarjeta[5.95cm]{Periodos intermedios}{%
+  \textbf{Picos consecutivos} ($N=6$, $N-1=5$ intervalos):
+  \[u(T)=\frac{\sqrt2}{5}\,u(t_i)\approx\SI{1,1}{\milli\second}\]
+  \textbf{Periodo de pulsación} ($n$ intervalos entre nodos):
+  \[u(T_{\mathrm b})=\frac{\sqrt2}{n}\,u(t_{\mathrm{nodo}})\approx\frac{\sqrt2}{n}\,T_{+}\]
+  \textbf{Periodo medio en fase} (4 medidas, tipos A + B):
+  \[u(\overline{T}_0)=\sqrt{\left(\frac{s}{\sqrt4}\right)^{2}+u^{2}(T_0)}\]}
+\end{column}
+\begin{column}{0.49\textwidth}
+\tarjeta[5.95cm]{Frecuencias angulares}{%
+  \textbf{Frecuencia natural y en contrafase:}
+  \[u(\omega_0)=\frac{2\pi}{\overline{T}_0^{2}}\,u(\overline{T}_0),\qquad
+    u(\omega_1)=\frac{2\pi}{T_1^{2}}\,u(T_1)\]
+  \textbf{Cuadrado de $\omega_1$:}
+  \[u(\omega_1^{2})=2\omega_1\,u(\omega_1)=\frac{8\pi^{2}}{T_1^{3}}\,u(T_1)\]
+  \textbf{Pulsación y portadora:}
+  \[u(\omega_-)=\frac{\pi}{T_{\mathrm b}^{2}}\,u(T_{\mathrm b}),\qquad
+    u(\omega_+)=\frac{2\pi}{T_+^{2}}\,u(T_+)\]}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tratamiento de incertidumbres (III)}{Momento de inercia $I$ y constante elástica $k$}
+\vspace{0.1cm}\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\centering
+\tarjeta[12.9cm]{1. Momento de inercia ($I=mgL/\omega_0^{2}$)}{%
+  \begin{minipage}[c]{0.3\linewidth}\raggedright
+    Despreciando incertidumbres en $m$, $g$ y $L$ frente a la de $\omega_0$:
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.68\linewidth}\centering
+    $\displaystyle u(I)=\frac{2mgL}{\omega_0^{3}}\,u(\omega_0)\quad\Longrightarrow\quad
+    \frac{u(I)}{I}=2\,\frac{u(\omega_0)}{\omega_0}=2\,\frac{u(\overline{T}_0)}{\overline{T}_0}$
+  \end{minipage}}
+
+\vspace{4pt}
+\tarjeta[12.9cm]{2. Constante elástica ($k$) a partir de ajustes lineales $y=a\,\ell^{2}+b$}{%
+  \begin{minipage}[t]{0.46\linewidth}
+    \textbf{Método 1} ($\omega_1^{2}$ frente a $\ell^{2}$, con $k_1=I\,a_1/2$):
+    \[u(k_1)=\sqrt{\left(\frac{I}{2}\right)^{2}u^{2}(a_1)+\left(\frac{a_1}{2}\right)^{2}u^{2}(I)}\]
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.5\linewidth}
+    \textbf{Métodos 2 y 3} ($\omega_-$ o $\omega_+$ frente a $\ell^{2}$, \mbox{$k=2mgLa/\omega_0$}):
+    \[u(k)=\frac{2mgL}{\omega_0}\sqrt{u^{2}(a)+\left(\frac{a}{\omega_0}\right)^{2}u^{2}(\omega_0)}\]
+  \end{minipage}\par\vspace{2pt}
+  {\centering\scriptsize\color{grispizarra}Con $u(a)$ dada por el ajuste por mínimos cuadrados y
+   $u(\ell)=\SI{1}{\milli\meter}$.\par}}
+\end{frame}
+
 \begin{frame}{La incertidumbre clave: los nodos de la envolvente}{En $\omega_-$, la incertidumbre pasa a ser la distancia entre máximos}
 \begin{columns}[c, totalwidth=\textwidth]
 \begin{column}{0.58\textwidth}\centering
@@ -698,60 +752,6 @@ El nodo puede caer en cualquier punto entre dos de ellos.
 \end{itemize}
 \end{column}
 \end{columns}
-\end{frame}
-
-\begin{frame}{Tratamiento de incertidumbres (II)}{Periodos y frecuencias angulares}
-\vspace{0.25cm}
-\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
-\begin{columns}[t, totalwidth=\textwidth]
-\begin{column}{0.49\textwidth}
-\tarjeta[5.95cm]{Periodos intermedios}{%
-  \textbf{Picos consecutivos} ($N=6$, $N-1=5$ intervalos):
-  \[u(T)=\frac{\sqrt2}{5}\,u(t_i)\approx\SI{1,1}{\milli\second}\]
-  \textbf{Periodo de pulsación} ($n$ intervalos entre nodos):
-  \[u(T_{\mathrm b})=\frac{\sqrt2}{n}\,u(t_{\mathrm{nodo}})\approx\frac{\sqrt2}{n}\,T_{+}\]
-  \textbf{Periodo medio en fase} (4 medidas, tipos A + B):
-  \[u(\overline{T}_0)=\sqrt{\left(\frac{s}{\sqrt4}\right)^{2}+u^{2}(T_0)}\]}
-\end{column}
-\begin{column}{0.49\textwidth}
-\tarjeta[5.95cm]{Frecuencias angulares}{%
-  \textbf{Frecuencia natural y en contrafase:}
-  \[u(\omega_0)=\frac{2\pi}{\overline{T}_0^{2}}\,u(\overline{T}_0),\qquad
-    u(\omega_1)=\frac{2\pi}{T_1^{2}}\,u(T_1)\]
-  \textbf{Cuadrado de $\omega_1$:}
-  \[u(\omega_1^{2})=2\omega_1\,u(\omega_1)=\frac{8\pi^{2}}{T_1^{3}}\,u(T_1)\]
-  \textbf{Pulsación y portadora:}
-  \[u(\omega_-)=\frac{\pi}{T_{\mathrm b}^{2}}\,u(T_{\mathrm b}),\qquad
-    u(\omega_+)=\frac{2\pi}{T_+^{2}}\,u(T_+)\]}
-\end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}{Tratamiento de incertidumbres (III)}{Momento de inercia $I$ y constante elástica $k$}
-\vspace{0.1cm}\footnotesize
-\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-\centering
-\tarjeta[12.9cm]{1. Momento de inercia ($I=mgL/\omega_0^{2}$)}{%
-  \begin{minipage}[c]{0.3\linewidth}\raggedright
-    Despreciando incertidumbres en $m$, $g$ y $L$ frente a la de $\omega_0$:
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.68\linewidth}\centering
-    $\displaystyle u(I)=\frac{2mgL}{\omega_0^{3}}\,u(\omega_0)\quad\Longrightarrow\quad
-    \frac{u(I)}{I}=2\,\frac{u(\omega_0)}{\omega_0}=2\,\frac{u(\overline{T}_0)}{\overline{T}_0}$
-  \end{minipage}}
-
-\vspace{4pt}
-\tarjeta[12.9cm]{2. Constante elástica ($k$) a partir de ajustes lineales $y=a\,\ell^{2}+b$}{%
-  \begin{minipage}[t]{0.46\linewidth}
-    \textbf{Método 1} ($\omega_1^{2}$ frente a $\ell^{2}$, con $k_1=I\,a_1/2$):
-    \[u(k_1)=\sqrt{\left(\frac{I}{2}\right)^{2}u^{2}(a_1)+\left(\frac{a_1}{2}\right)^{2}u^{2}(I)}\]
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.5\linewidth}
-    \textbf{Métodos 2 y 3} ($\omega_-$ o $\omega_+$ frente a $\ell^{2}$, \mbox{$k=2mgLa/\omega_0$}):
-    \[u(k)=\frac{2mgL}{\omega_0}\sqrt{u^{2}(a)+\left(\frac{a}{\omega_0}\right)^{2}u^{2}(\omega_0)}\]
-  \end{minipage}\par\vspace{2pt}
-  {\centering\scriptsize\color{grispizarra}Con $u(a)$ dada por el ajuste por mínimos cuadrados y
-   $u(\ell)=\SI{1}{\milli\meter}$.\par}}
 \end{frame}
 
 % =============================================================================
