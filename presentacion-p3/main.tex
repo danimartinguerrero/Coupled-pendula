@@ -1,0 +1,1020 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Práctica 3 · Péndulos acoplados — presentación (unos 10 minutos)
+% Laboratorio de Mecánica y Ondas · Grado en Física · Universidad de Salamanca
+% Compilar con pdfLaTeX.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% --- IDIOMA Y TIPOGRAFÍA ------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-nodecimaldot, es-noshorthands]{babel}
+\usepackage[sfdefault, scaled=0.96]{FiraSans}
+\usepackage[cmintegrals]{newtxsf}
+\usefonttheme{professionalfonts}
+\usepackage[final, expansion=false]{microtype}
+\usepackage{amsmath, mathtools, bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, per-mode=symbol, separate-uncertainty=true,
+         group-minimum-digits=4, group-separator={\,}}
+
+% --- COLORES (los del informe) ------------------------------------------------
+\definecolor{azulprof}{HTML}{0B2545}
+\definecolor{azulacero}{HTML}{1D5C7A}
+\definecolor{turquesa}{HTML}{1E9E9B}
+\definecolor{azulclaro}{HTML}{A8D5E2}
+\definecolor{grispizarra}{HTML}{4B5B6B}
+\definecolor{grisclaro}{HTML}{E2EAEF}
+\definecolor{azulfondo}{HTML}{F1F8FA}
+\colorlet{acento}{turquesa!85!azulprof}
+\definecolor{ambar}{HTML}{C2821A}
+
+% --- GRÁFICOS -------------------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning, decorations.pathmorphing,
+                decorations.pathreplacing, shadows.blur, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\usepackage{booktabs}
+\input{figuras/pendulos}
+\tikzset{invisible/.style={opacity=0, text opacity=0},
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}},
+  visible on/.style={alt={#1{}{invisible}}}}
+
+\pgfplotsset{
+  datos/.style={
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    axis lines=left, axis line style={grispizarra, line width=0.5pt},
+    grid=major, grid style={grisclaro, line width=0.4pt},
+    every tick/.style={grispizarra}, tick align=outside, major tick length=2.5pt,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9,
+                  text opacity=1, cells={anchor=west}},
+    legend cell align=left,
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    scaled ticks=false,
+  },
+  puntoA/.style={only marks, mark=*, mark size=2.1pt, azulprof,
+    mark options={fill=azulprof, draw=white, line width=0.35pt}},
+  puntoB/.style={only marks, mark=square*, mark size=1.9pt, azulacero,
+    mark options={fill=azulclaro, draw=azulacero, line width=0.5pt}},
+  barras/.style={error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.6pt, azulprof},
+    error mark options={rotate=90, mark size=1.8pt, azulprof}},
+  recta/.style={turquesa!80!azulprof, line width=1.1pt},
+  ajuste/.style={datos, width=8.2cm, xmin=0.03, xmax=0.46, xtick={0.1,0.2,0.3,0.4},
+    xlabel={$\ell^{2}$ (\si{\meter\squared})},
+    xticklabel style={/pgf/number format/fixed},
+    yticklabel style={/pgf/number format/fixed}},
+}
+
+% =============================================================================
+%                              PLANTILLA
+% =============================================================================
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=azulprof!85!black}
+\setbeamercolor{structure}{fg=azulacero}
+\setbeamercolor{alerted text}{fg=turquesa!80!azulprof}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamersize{text margin left=1.05cm, text margin right=1.05cm}
+\setbeamertemplate{itemize items}{%
+  \tikz[baseline=-0.6ex]\fill[turquesa] (0,0) circle (1.6pt);}
+\setbeamertemplate{itemize subitem}{%
+  \tikz[baseline=-0.6ex]\draw[turquesa, line width=0.6pt] (0,0) circle (1.4pt);}
+\setbeamertemplate{enumerate items}{%
+  \tikz[baseline=(n.base)]\node[circle, fill=azulacero, text=white, inner sep=1.2pt,
+    minimum size=12pt, font=\scriptsize\bfseries] (n) {\insertenumlabel};}
+
+% Título de cada diapositiva: barra vertical, título y subtítulo, filete fino
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.45cm}%
+  \begin{tikzpicture}[baseline=(t.base)]
+    \node[anchor=base west, inner sep=0, text=azulprof,
+          font=\usebeamerfont{frametitle}] (t) {\insertframetitle};
+    \fill[turquesa] ($(t.north west)+(-0.38cm,0.04cm)$) rectangle
+                    ($(t.south west)+(-0.3cm,-0.04cm)$);
+  \end{tikzpicture}%
+  \ifx\insertframesubtitle\@empty\else
+    \par\vspace{1pt}{\footnotesize\mdseries\color{grispizarra}\insertframesubtitle}%
+  \fi
+  \par\vspace{3pt}{\color{grisclaro}\rule{\textwidth}{0.5pt}}%
+}
+\makeatother
+
+% Pie: barra de progreso, sección actual y paginación
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \pgfmathsetmacro{\progreso}{\insertframenumber/\inserttotalframenumber}
+    \fill[grisclaro] (current page.south west) rectangle
+      ($(current page.south east)+(0,0.07cm)$);
+    \fill[turquesa] (current page.south west) rectangle
+      ($(current page.south west)+({\progreso*\paperwidth},0.07cm)$);
+    \node[anchor=south west, inner sep=0, font=\fontsize{6}{7}\selectfont,
+          text=grispizarra] at ($(current page.south west)+(1.05cm,0.26cm)$)
+      {\textsc{Péndulos acoplados}\ifx\insertsectionhead\empty\else\ \ \textperiodcentered\ \ \insertsectionhead\fi};
+    \node[anchor=south east, inner sep=0, font=\fontsize{6.5}{7.5}\selectfont,
+          text=azulacero] at ($(current page.south east)+(-1.05cm,0.26cm)$)
+      {\insertframenumber\,/\,\inserttotalframenumber};
+  \end{tikzpicture}}
+
+% Diapositiva de sección
+\newcommand{\subtitulosec}{}
+\AtBeginSection[]{%
+  {\setbeamertemplate{footline}{}
+  \begin{frame}[plain, noframenumbering]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[azulprof] (current page.north west) rectangle
+      ($(current page.south west)+(5.1cm,0)$);
+    \fill[turquesa] ($(current page.north west)+(5.1cm,0)$) rectangle
+      ($(current page.south west)+(5.2cm,0)$);
+    \node[text=white, font=\fontsize{64}{64}\selectfont\bfseries]
+      at ($(current page.west)+(2.55cm,0.15cm)$) {\insertsectionnumber};
+    \node[anchor=south west, inner sep=0, text=azulprof, font=\LARGE\bfseries, text width=8.8cm, align=left,
+          execute at begin node={\hyphenpenalty=10000}]
+      at ($(current page.west)+(6.1cm,0.2cm)$) {\insertsectionhead};
+    \draw[turquesa, line width=1.2pt] ($(current page.west)+(6.1cm,-0.1cm)$) -- ++(1.6cm,0);
+    \node[anchor=north west, inner sep=0, text=grispizarra, font=\normalsize\itshape, text width=8.8cm, align=left,
+          execute at begin node={\hyphenpenalty=10000}]
+      at ($(current page.west)+(6.1cm,-0.45cm)$) {\subtitulosec};
+  \end{tikzpicture}
+  \end{frame}}}
+\newcommand{\seccion}[2]{\renewcommand{\subtitulosec}{#2}\section{#1}}
+
+% Tarjeta: caja con fondo suave y barra lateral
+% \tarjeta[ancho]{título}{contenido}
+\newcommand{\tarjeta}[3][4.6cm]{%
+  \begin{tikzpicture}[baseline=(T.north)]
+    \node[fill=azulfondo, inner xsep=9pt, inner ysep=7pt, text width=#1,
+          align=left, font=\footnotesize] (T) {%
+      {\scriptsize\bfseries\color{azulacero}\MakeUppercase{#2}}\par\vspace{4pt}#3};
+    \fill[turquesa] (T.north west) rectangle ($(T.south west)+(1.8pt,0)$);
+  \end{tikzpicture}}
+% Resultado destacado (cifra grande)
+% \cifra{etiqueta}{valor}
+\newcommand{\cifra}[2]{%
+  \begin{tikzpicture}[baseline=(c.base)]
+    \node[anchor=base west, inner sep=0, font=\scriptsize, text=grispizarra] (e) {#1};
+    \node[anchor=north west, inner sep=0, font=\Large, text=azulprof]
+      (c) at ($(e.south west)+(0,-4pt)$) {#2};
+  \end{tikzpicture}}
+\newcommand{\linea}[2]{\makebox[0.85cm][l]{#1}\hfill#2\par\vspace{2pt}}
+
+% =============================================================================
+%                          ICONOS VECTORIALES
+% =============================================================================
+\newcommand{\iconoteoria}{%
+  \begin{tikzpicture}[scale=0.42]
+    \parpendulos{12}{-12}{1.35}{2.6}{2.1}{0.62}
+  \end{tikzpicture}}
+\newcommand{\iconoprocedimiento}{%
+  \begin{tikzpicture}[x=0.31cm, y=0.5cm]
+    \draw[grispizarra, line width=0.5pt, -{Stealth[length=2.5pt]}] (0,-1.2) -- (0,1.3);
+    \draw[grispizarra, line width=0.5pt, -{Stealth[length=2.5pt]}] (0,0) -- (8.4,0);
+    \draw[azulacero, line width=0.8pt, domain=0:8, samples=120, smooth]
+      plot (\x,{exp(-0.12*\x)*cos(2.1*\x r)});
+    \foreach \k in {0,1,2,3}{
+      \pgfmathsetmacro{\tk}{2*pi*\k/2.1}
+      \fill[turquesa] (\tk,{exp(-0.12*\tk)}) circle (2pt);}
+  \end{tikzpicture}}
+\newcommand{\iconoresultados}{%
+  \begin{tikzpicture}[x=0.5cm, y=0.4cm]
+    \draw[grispizarra, line width=0.5pt, -{Stealth[length=2.5pt]}] (0,0) -- (5.3,0);
+    \draw[grispizarra, line width=0.5pt, -{Stealth[length=2.5pt]}] (0,0) -- (0,3.4);
+    \draw[turquesa!80!azulprof, line width=1pt] (0.3,0.5) -- (5,3);
+    \foreach \x/\y in {0.8/0.9, 1.8/1.25, 2.8/1.95, 3.8/2.3, 4.6/2.85}{
+      \fill[azulprof] (\x,\y) circle (2.2pt);}
+  \end{tikzpicture}}
+\newcommand{\iconoconclusiones}{%
+  \begin{tikzpicture}[x=0.5cm, y=0.42cm]
+    \fill[azulfondo] (2.0,-0.3) rectangle (3.1,3.3);
+    \draw[azulacero!60, densely dashed, line width=0.5pt] (2.55,-0.3) -- (2.55,3.3);
+    \foreach \c/\h/\y in {1.6/1.1/2.7, 2.55/0.5/1.5, 1.8/1.3/0.3}{
+      \draw[azulprof, line width=0.8pt, |-|] ({\c-\h},\y) -- ({\c+\h},\y);
+      \fill[azulprof] (\c,\y) circle (2.2pt);}
+  \end{tikzpicture}}
+
+% Panel de los tres modos: \panel{x}{phi1}{phi2}{fantasma1}{fantasma2}{instante}
+\newcommand{\panel}[6]{%
+    \begin{scope}[shift={(#1,0)}]
+      \def\fa{#4}\def\fb{#5}\def\no{no}%
+      \ifx\fa\no\else
+        \fantasma{-0.7,0}{#4}{\Lr}{\sr}
+        \movimiento{-0.7,0}{0.55*#2}{0.55*#4}{\Rm}\fi
+      \ifx\fb\no\else
+        \fantasma{0.7,0}{#5}{\Lr}{\sr}
+        \movimiento{0.7,0}{0.55*#3}{0.55*#5}{\Rm}\fi
+      \parpendulos{#2}{#3}{\lr}{\Lr}{\dr}{\sr}
+      \node[text=grispizarra, font=\scriptsize] at (0,-3.0) {#6};
+    \end{scope}}
+
+% =============================================================================
+%                           DATOS DEL TRABAJO
+% =============================================================================
+\newcommand{\Universidad}{Universidad de Salamanca}
+\newcommand{\Facultad}{Facultad de Ciencias}
+\newcommand{\Titulacion}{Grado en Física}
+\newcommand{\Asignatura}{Laboratorio de Mecánica y Ondas}
+\newcommand{\NumPractica}{Práctica 3}
+\newcommand{\TituloPractica}{Péndulos acoplados}
+\newcommand{\SubtituloPractica}{Modos normales de oscilación y pulsaciones}
+
+\hypersetup{colorlinks=true, linkcolor=azulacero, urlcolor=azulacero,
+            pdftitle={Práctica 3: Péndulos acoplados},
+            pdfauthor={David Gómez García; Daniel Martín Guerrero}}
+
+\begin{document}
+
+% =============================================================================
+% PORTADA
+% =============================================================================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain, noframenumbering]
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (NO) at (current page.north west);
+  \coordinate (SO) at (current page.south west);
+  % logotipos y filete superior
+  \node[anchor=north west, inner sep=0] at ($(NO)+(1.05cm,-0.5cm)$)
+    {\includegraphics[height=0.78cm]{figuras/logo-usal.png}};
+  \node[anchor=north east, inner sep=0] at ($(current page.north east)+(-1.05cm,-0.5cm)$)
+    {\includegraphics[height=0.78cm]{figuras/logo-ciencias.png}};
+  \draw[grisclaro, line width=0.6pt] ($(NO)+(1.05cm,-1.55cm)$) -- ($(current page.north east)+(-1.05cm,-1.55cm)$);
+  \node[anchor=north west, inner sep=0, font=\fontsize{6.5}{8}\selectfont\scshape, text=grispizarra]
+    at ($(NO)+(1.05cm,-1.7cm)$) {\textls[80]{\Universidad\ \textbar\ \Facultad}};
+  \node[anchor=north east, inner sep=0, font=\fontsize{6.5}{8}\selectfont\scshape, text=grispizarra]
+    at ($(current page.north east)+(-1.05cm,-1.7cm)$) {\textls[80]{\Titulacion}};
+  % título
+  \node[anchor=west, inner sep=0, text width=8.4cm, align=left]
+    at ($(current page.west)+(1.05cm,0.35cm)$) {%
+      {\color{azulacero}\fontsize{8}{10}\selectfont\scshape\textls[100]{\Asignatura\ \textbar\ \NumPractica}}\\[7pt]
+      {\color{azulprof}\fontsize{26}{29}\selectfont\bfseries\TituloPractica}\\[6pt]
+      {\color{grispizarra}\fontsize{11.5}{14}\selectfont\itshape\SubtituloPractica}\\[9pt]
+      {\color{turquesa}\rule{1.4cm}{1.6pt}}};
+  % motivo: los péndulos en un instante del modo pulsante y su señal
+  \begin{scope}[shift={($(current page.east)+(-3.55cm,1.55cm)$)}]
+    \fill[azulfondo] (0,-1.75) circle (2.45);
+    \parpendulos{-5}{13}{1.35}{2.75}{2.3}{0.72}
+    \angulo{P2}{13}{0.85}{$\varphi_2$}
+  \end{scope}
+  % pie: autores y tutores
+  \draw[grisclaro, line width=0.6pt] ($(SO)+(1.05cm,1.95cm)$) -- ($(current page.south east)+(-1.05cm,1.95cm)$);
+  \node[anchor=north west, inner sep=0, text width=4cm, align=left, font=\footnotesize]
+    at ($(SO)+(1.05cm,1.75cm)$) {%
+      {\fontsize{6}{7}\selectfont\bfseries\color{azulacero}DOCUMENTO}\\[3pt]
+      Presentación de laboratorio};
+  \node[anchor=north west, inner sep=0, text width=4.2cm, align=left, font=\footnotesize]
+    at ($(SO)+(5.4cm,1.75cm)$) {%
+      {\fontsize{6}{7}\selectfont\bfseries\color{azulacero}AUTORES}\\[3pt]
+      David Gómez García\\ Daniel Martín Guerrero};
+  \node[anchor=north west, inner sep=0, text width=4.6cm, align=left, font=\footnotesize]
+    at ($(SO)+(9.9cm,1.75cm)$) {%
+      {\fontsize{6}{7}\selectfont\bfseries\color{azulacero}TUTORES}\\[3pt]
+      Mario Amado\ \textperiodcentered\ Ivan de Martino\\ Manuel Pino};
+  \node[anchor=south east, inner sep=0, font=\fontsize{7}{8.5}\selectfont\scshape, text=grispizarra]
+    at ($(current page.south east)+(-1.05cm,0.5cm)$) {\textls[80]{Salamanca, \number\year}};
+  \fill[azulprof] (SO) rectangle ($(current page.south east)+(0,0.12cm)$);
+  \fill[azulacero] (SO) rectangle ($(SO)+(8.5cm,0.12cm)$);
+  \fill[turquesa] (SO) rectangle ($(SO)+(4.8cm,0.12cm)$);
+  \fill[azulclaro] (SO) rectangle ($(SO)+(2cm,0.12cm)$);
+\end{tikzpicture}
+\end{frame}}
+
+% =============================================================================
+% ABSTRACT
+% =============================================================================
+\begin{frame}{Abstract}
+\vspace{0.55cm}
+\centering
+\begin{tikzpicture}
+  \node[fill=azulfondo, text width=12.4cm, inner xsep=16pt, inner ysep=14pt, align=justify,
+        font=\normalsize, text=azulprof!85!black] (A) {%
+    Por medio de dos péndulos iguales unidos por un muelle sujeto a una distancia $\ell$ de
+    sus ejes de giro, estudiamos, en el régimen de pequeñas oscilaciones, los dos modos normales
+    del sistema: uno en fase, y otro en contrafase; cuya superposición da lugar al modo pulsante.
+    En él, la energía se transfiere de un péndulo al otro de forma periódica. Registramos los
+    tres modos para cinco longitudes de acoplamiento, entre 25 y \SI{65}{\centi\meter}.};
+  \fill[turquesa] (A.north west) rectangle ($(A.south west)+(2pt,0)$);
+  % los tres modos, en miniatura
+  \foreach \i/\a/\b/\t in {0/9/9/en fase, 1/9/-9/en contrafase, 2/0/12/pulsante}{
+    \begin{scope}[shift={($(A.south)+({(\i-1)*3.8},-0.5)$)}, scale=0.5]
+      \parpendulos{\a}{\b}{1.35}{2.6}{2.1}{0.62}
+      \node[font=\footnotesize, text=grispizarra] at (0,-3.75) {\t};
+    \end{scope}}
+\end{tikzpicture}
+\end{frame}
+
+% =============================================================================
+% OBJETIVOS
+% =============================================================================
+\begin{frame}{Objetivos}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.54\textwidth}
+\begin{enumerate}\setlength{\itemsep}{16pt}
+  \item Determinar $\omega_0$ e $I$.
+  \item Representar $\omega_1^{2}$, $\omega_-$ y $\omega_+$ frente a $\ell^{2}$.
+  \item Discutir valores de $k$.
+\end{enumerate}
+\end{column}
+\begin{column}{0.44\textwidth}\centering
+\begin{tikzpicture}[>=Stealth, x=0.62cm, y=0.62cm, font=\small]
+  \def\Lm{7.2}\def\lm{3.2}\def\dm{5.4}
+  \parpendulos{7}{-5}{\lm}{\Lm}{\dm}{1}
+  \angulo{P1}{7}{2.0}{$\varphi_1$}
+  \angulo{P2}{-5}{2.0}{$\varphi_2$}
+  \draw[grispizarra, line width=0.45pt, |<->|]
+    ($(P2)+(0.95,0)$) -- ($(P2)+(0.95,-\lm)$) node[midway, right=1pt, text=azulprof] {$\ell$};
+  \draw[grispizarra, line width=0.45pt, |<->|]
+    ($(P1)+(-1.0,0)$) -- ($(P1)+(-1.0,-\Lm)$) node[pos=0.6, left=1pt, text=azulprof] {$L$};
+  \node[text=grispizarra, font=\footnotesize\itshape, anchor=south] at ($(S1)!0.5!(S2)+(0,0.25)$) {muelle, $k$};
+  \node[text=azulprof, anchor=west] at ($(B2)+(0.5,0)$) {$m$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =============================================================================
+% ÍNDICE
+% =============================================================================
+\begin{frame}{Índice}
+\vspace{0.4cm}
+\centering
+\begin{tikzpicture}[
+    carta/.style={fill=azulfondo, minimum width=3.3cm, minimum height=5.2cm, inner sep=0},
+    num/.style={font=\Large\bfseries, text=turquesa},
+    tit/.style={font=\small\bfseries, text=azulprof, text width=2.95cm, align=center, inner sep=0,
+                 execute at begin node={\hyphenpenalty=10000}},
+    sub/.style={font=\scriptsize, text=grispizarra, text width=2.95cm, align=center, inner sep=0,
+                 execute at begin node={\hyphenpenalty=10000}}]
+  \foreach \i/\t/\s/\ic in {1/{Montaje y desarrollo experimental}/{Péndulos, muelle y sensores}/\iconoteoria,
+                            2/{Fundamento teórico y tratamiento de incertidumbres}/{Modos normales y nodos de la envolvente}/\iconoprocedimiento,
+                            3/{Análisis de resultados}/{Ajustes lineales y constante $k$}/\iconoresultados,
+                            4/{Conclusiones y aspectos a mejorar}/{Lo que aprendemos}/\iconoconclusiones}{
+    \begin{scope}[shift={({(\i-1)*3.55},0)}]
+      \node[carta] (c\i) at (0,0) {};
+      \fill[turquesa] (c\i.north west) rectangle ($(c\i.north east)+(0,-2pt)$);
+      \node[num] at ($(c\i.north)+(0,-0.55)$) {0\i};
+      \node at ($(c\i.center)+(0,0.45)$) {\ic};
+      \node[tit, anchor=north] (t\i) at ($(c\i.center)+(0,-0.6)$) {\t};
+      \node[sub, anchor=north] at ($(t\i.south)+(0,-5pt)$) {\s};
+    \end{scope}}
+\end{tikzpicture}
+\end{frame}
+
+% =============================================================================
+\seccion{Montaje y desarrollo experimental}{Cómo registramos y medimos cada modo}
+% =============================================================================
+\begin{frame}{Montaje experimental}{Dos péndulos, un muelle y dos sensores de ángulo}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.27\textwidth}\centering
+  \includegraphics[height=4.5cm]{figuras/montaje-foto.jpg}\\[3pt]
+  {\scriptsize\color{grispizarra}\textbf{(a)} Montaje completo\\(Cobra-3 y alimentación)}
+\end{column}
+\begin{column}{0.36\textwidth}\centering
+  \includegraphics[width=\linewidth]{figuras/montaje-muelle.jpg}\\[3pt]
+  {\scriptsize\color{grispizarra}\textbf{(b)} Detalle del muelle de acoplamiento ($\ell$)}
+\end{column}
+\begin{column}{0.33\textwidth}
+\tarjeta[3.75cm]{Parámetros clave}{%
+  \linea{$m$}{\SI{1}{\kilogram}}
+  \linea{$L$}{\SI{1}{\meter}}
+  \linea{$\ell$}{\SIrange{25}{65}{\centi\meter}}
+  {\scriptsize\color{grispizarra}$\ell$ variable (pinzas): cinco longitudes, cada \SI{10}{\centi\meter}}}
+\par\vspace{8pt}
+\tarjeta[3.75cm]{Cadena de medida}{%
+  sensores de ángulo\par $\to$ Cobra-3 $\to$ PHYWE Measure\par\vspace{3pt}
+  {\scriptsize\color{grispizarra}dos canales: $\varphi_1(t)$ y $\varphi_2(t)$}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{De la señal al periodo}{Cuatro pasos para cada modo y cada longitud}
+\vspace{0.15cm}
+\centering
+\begin{tikzpicture}[
+    paso/.style={fill=azulfondo, text width=2.45cm, minimum height=1.55cm, align=center,
+                 inner sep=5pt, font=\footnotesize},
+    flecha/.style={turquesa, line width=1.2pt, -{Stealth[length=5pt]}}]
+  \foreach \i/\t/\s in {1/{Excitar}/{condiciones iniciales del modo},
+                        2/{Registrar}/{de \SI{15}{\second} a \SI{2}{\minute} según el modo},
+                        3/{Suavizar}/{elimina el ruido sin mover los máximos},
+                        4/{Análisis de picos}/{instantes $t_i$ de los máximos}}{
+    \node[paso] (p\i) at ({(\i-1)*3.4},0) {%
+      {\bfseries\color{azulprof}\t}\\[2pt]{\scriptsize\color{grispizarra}\s}};
+    \node[circle, fill=turquesa, text=white, font=\scriptsize\bfseries, inner sep=1.2pt,
+          minimum size=13pt] at (p\i.north) {\i};}
+  \foreach \i/\j in {1/2,2/3,3/4}{\draw[flecha] (p\i.east) -- (p\j.west);}
+\end{tikzpicture}
+
+\vspace{8pt}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.55\textwidth}\centering
+  \includegraphics[width=0.92\linewidth]{figuras/analisis-picos.jpg}
+\end{column}
+\begin{column}{0.4\textwidth}
+\tarjeta[4.3cm]{Periodo}{%
+  \[T=\frac{t_N-t_1}{N-1}\]
+  {\scriptsize\color{grispizarra}Con $N=6$ máximos: el error de los extremos se reparte entre
+  cinco periodos. Resolución temporal: \SI{4}{\milli\second}.}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =============================================================================
+\seccion{Fundamento teórico y tratamiento de incertidumbres}{De dos ecuaciones acopladas a dos osciladores independientes}
+% =============================================================================
+\begin{frame}{Ecuaciones del movimiento y modos normales}{El muelle acopla; sumar y restar desacopla}
+\vspace{4pt}
+\begin{columns}[t, totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+{\scriptsize\bfseries\color{azulacero}ECUACIONES ACOPLADAS}\par\vspace{4pt}
+\begin{align*}
+  I\ddot\varphi_1&=-mgL\,\varphi_1+k\ell^{2}(\varphi_2-\varphi_1)\\
+  I\ddot\varphi_2&=-mgL\,\varphi_2-k\ell^{2}(\varphi_2-\varphi_1)
+\end{align*}
+\vspace{2pt}
+{\footnotesize Con $\omega_0^{2}=mgL/I$ y $\Omega^{2}=k\ell^{2}/I$:}
+\[
+  \begin{pmatrix}\ddot\varphi_1\\ \ddot\varphi_2\end{pmatrix}
+  =-\begin{pmatrix}\omega_0^{2}+\Omega^{2} & -\Omega^{2}\\
+                   -\Omega^{2} & \omega_0^{2}+\Omega^{2}\end{pmatrix}
+   \begin{pmatrix}\varphi_1\\ \varphi_2\end{pmatrix}
+\]
+\end{column}
+\begin{column}{0.06\textwidth}\centering
+\vspace{1.55cm}
+\tikz\draw[turquesa, line width=1.4pt, -{Stealth[length=6pt]}] (0,0) -- (0.55,0);
+\end{column}
+\begin{column}{0.45\textwidth}
+{\scriptsize\bfseries\color{azulacero}COORDENADAS NORMALES}\par\vspace{4pt}
+\[
+  q_0=\varphi_1+\varphi_2,\qquad q_1=\varphi_1-\varphi_2
+\]
+\[
+  \ddot q_0+\omega_0^{2}\,q_0=0,\qquad \ddot q_1+\omega_1^{2}\,q_1=0
+\]
+\vspace{2pt}
+\tarjeta[4.95cm]{Dos modos normales}{%
+  \[\omega_0=\sqrt{\frac{mgL}{I}},\qquad
+    \omega_1=\sqrt{\omega_0^{2}+\frac{2k\ell^{2}}{I}}>\omega_0\]
+  {\scriptsize\color{grispizarra}Cualquier movimiento es una superposición de ambos.}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Los tres modos fundamentales}{Las condiciones iniciales eligen qué modos se excitan}
+\vspace{0.2cm}
+\centering
+\begin{tikzpicture}[x=0.76cm, y=0.76cm, >=Stealth]
+  \def\Lr{2.15}\def\lr{0.95}\def\dr{1.4}\def\sr{0.42}\def\Rm{2.5}
+  \panel{0}{13}{13}{-13}{-13}{$t$}
+  \panel{3.0}{-13}{-13}{13}{13}{$t+T_0/2$}
+  \panel{6.5}{-13}{13}{13}{-13}{$t$}
+  \panel{9.5}{13}{-13}{-13}{13}{$t+T_1/2$}
+  \panel{13.0}{0}{13}{no}{-13}{$t$}
+  \panel{16.0}{-13}{0}{13}{no}{$t+T_{\mathrm b}/2$}
+  \foreach \x/\t/\s in {1.5/{En fase}/{$\varphi_1(0)=\varphi_2(0)$},
+                         8.0/{Contrafase}/{$\varphi_1(0)=-\varphi_2(0)$},
+                         14.5/{Pulsante}/{$\varphi_1(0)=0$, $\varphi_2(0)=\varphi_0$}}{
+    \node[anchor=south, align=center, inner sep=1pt] at (\x,0.72)
+      {{\small\bfseries\color{azulprof}\t}\\[-1pt]{\scriptsize\color{grispizarra}\s}};}
+  \foreach \x in {4.75,11.25}{\draw[grisclaro, line width=0.6pt] (\x,1.55) -- (\x,-4.6);}
+  % frecuencia de cada modo
+  \foreach \x/\f/\n in {1.5/{$\omega_0$}/{el muelle no trabaja},
+                        8.0/{$\omega_1$}/{el muelle trabaja al máximo},
+                        14.5/{$\omega_\pm=\dfrac{\omega_1\pm\omega_0}{2}$}/{la energía pasa de uno a otro}}{
+    \node[align=center, font=\footnotesize] at (\x,-3.95)
+      {{\color{turquesa!80!azulprof}\f}\\[1pt]{\scriptsize\color{grispizarra}\n}};}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{El modo pulsante}{Una portadora rápida dentro de una envolvente lenta}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.62\textwidth}\centering
+\begin{tikzpicture}
+  \pgfmathsetmacro{\wmT}{0.0872}\pgfmathsetmacro{\wpT}{3.2351}
+  \pgfmathsetmacro{\Tbt}{pi/\wmT}
+  \begin{groupplot}[group style={group size=1 by 2, vertical sep=6pt,
+                                  xlabels at=edge bottom, xticklabels at=edge bottom},
+                    datos, width=8.6cm, height=3.25cm,
+                    xmin=0, xmax=46, ymin=-1.15, ymax=1.75,
+                    ytick={-1,0,1}, yticklabels={$-\varphi_0$,$0$,$\varphi_0$},
+                    xlabel={$t$ (\si{\second})}, grid=none, clip=false]
+  \nextgroupplot[ylabel={$\varphi_2$}]
+    \addplot[azulacero!40, line width=0.4pt, domain=0:46, samples=900]
+      {cos(deg(\wmT*x))*cos(deg(\wpT*x))};
+    \addplot[azulprof, line width=1pt, dash pattern=on 4pt off 2pt, domain=0:46, samples=120]
+      {abs(cos(deg(\wmT*x)))};
+    \addplot[azulprof, line width=1pt, dash pattern=on 4pt off 2pt, domain=0:46, samples=120]
+      {-abs(cos(deg(\wmT*x)))};
+    \draw[grispizarra, line width=0.45pt, |<->|] (axis cs:0,1.4) -- (axis cs:\Tbt,1.4)
+      node[midway, above=-1pt, text=azulprof, font=\scriptsize, fill=white, inner sep=1pt] {$T_{\mathrm b}=\pi/\omega_-$};
+  \nextgroupplot[ylabel={$\varphi_1$}]
+    \addplot[turquesa!45, line width=0.4pt, domain=0:46, samples=900]
+      {sin(deg(\wmT*x))*sin(deg(\wpT*x))};
+    \addplot[turquesa!60!azulprof, line width=1pt, dash pattern=on 4pt off 2pt, domain=0:46, samples=120]
+      {abs(sin(deg(\wmT*x)))};
+    \addplot[turquesa!60!azulprof, line width=1pt, dash pattern=on 4pt off 2pt, domain=0:46, samples=120]
+      {-abs(sin(deg(\wmT*x)))};
+    \addplot[only marks, mark=*, mark size=2.1pt, mark options={fill=white, draw=azulprof, line width=0.7pt}]
+      coordinates {(0,0) (\Tbt,0)};
+    \node[anchor=south, text=azulprof, font=\scriptsize, inner sep=1pt] at (axis cs:\Tbt,0.3) {nodo};
+    \draw[grispizarra, line width=0.45pt, |<->|]
+      (axis cs:{(pi/2+16*pi)/\wpT},1.4) -- (axis cs:{(pi/2+18*pi)/\wpT},1.4)
+      node[right=2pt, text=azulprof, font=\scriptsize] {$T_+=2\pi/\omega_+$};
+  \end{groupplot}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.36\textwidth}
+\[\varphi_1=\varphi_0\sin\omega_-t\,\sin\omega_+t\]
+\[\varphi_2=\varphi_0\cos\omega_-t\,\cos\omega_+t\]
+\vspace{2pt}
+\tarjeta[4.25cm]{Qué medimos}{%
+  \linea{$\omega_-$}{$\pi/T_{\mathrm b}$}
+  \linea{$\omega_+$}{$2\pi/T_+$}
+  \vspace{2pt}{\scriptsize\color{grispizarra}$T_{\mathrm b}$: entre dos nodos de la
+  envolvente. Usar $2\pi/T_{\mathrm b}$ daría el doble.}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tres caminos hacia $k$}{Todas las frecuencias dependen linealmente de $\ell^{2}$}
+\vspace{0.35cm}
+\centering
+\begin{tikzpicture}[
+    caja/.style={fill=azulfondo, text width=3.85cm, minimum height=3.6cm, align=center,
+                 inner sep=7pt, font=\normalsize}]
+  \foreach \i/\t/\e/\k/\n in {
+      1/{Contrafase}/{$\omega_1^{2}=\omega_0^{2}+\dfrac{2k}{I}\,\ell^{2}$}/{$k=\dfrac{I\,a_1}{2}$}/{exacta},
+      2/{Modulación}/{$\omega_-\simeq\dfrac{\omega_0k}{2mgL}\,\ell^{2}$}/{$k=\dfrac{2mgL\,a_-}{\omega_0}$}/{acoplamiento débil},
+      3/{Portadora}/{$\omega_+\simeq\omega_0+\dfrac{\omega_0k}{2mgL}\,\ell^{2}$}/{$k=\dfrac{2mgL\,a_+}{\omega_0}$}/{acoplamiento débil}}{
+    \node[caja] (b\i) at ({(\i-1)*4.6},0) {%
+      {\scriptsize\bfseries\color{azulacero}\MakeUppercase{\t}}\\[7pt]
+      \e\\[9pt]
+      {\color{turquesa!80!azulprof}\k}\\[5pt]
+      {\scriptsize\color{grispizarra}\n}};
+    \fill[turquesa] (b\i.north west) rectangle ($(b\i.north east)+(0,-2pt)$);}
+\end{tikzpicture}
+
+\vspace{12pt}
+{\footnotesize Ajustamos rectas $y=a\,\ell^{2}+b$; la ordenada en el origen sirve de comprobación
+($\omega_0^{2}$, $0$ y $\omega_0$).}
+\end{frame}
+
+\begin{frame}{Tratamiento de incertidumbres (I)}{Criterio general e incertidumbres en tiempos}
+\vspace{0.35cm}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\begin{columns}[t, totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+\tarjeta[5.95cm]{Propagación y expresión}{\small
+  \textbf{Incertidumbre típica} ($y=f(x_1,\dots,x_N)$):
+  \[u^{2}(y)=\sum_{k=1}^{N}\left(\frac{\partial f}{\partial x_k}\right)^{2}u^{2}(x_k)\]
+  \textbf{Incertidumbre ampliada} (\SI{95}{\percent}):
+  \[U(y)=t_{95,\nu}\,u(y)\quad\longrightarrow\quad y\pm U(y)\]}
+\end{column}
+\begin{column}{0.49\textwidth}
+\tarjeta[5.95cm]{Incertidumbres en instantes temporales}{\small
+  \textbf{Instantes de pico} (fase, contrafase y portadora):
+  \[u(t_i)=\SI{4}{\milli\second}\quad\text{(resolución tras suavizado)}\]
+  \textbf{Nodos de la envolvente} (modo pulsante):
+  \[u(t_{\mathrm{nodo}})\approx T_{+}\approx\SI{2}{\second}\]
+  \vspace{-2pt}{\scriptsize\color{turquesa!80!azulprof}\bfseries$\to$ la incertidumbre clave}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{La incertidumbre clave: los nodos de la envolvente}{En $\omega_-$, la incertidumbre pasa a ser la distancia entre máximos}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.58\textwidth}\centering
+\begin{tikzpicture}
+  \pgfmathsetmacro{\wmT}{0.0886}\pgfmathsetmacro{\wpT}{3.2535}
+  \pgfmathsetmacro{\ds}{0.6}
+  \begin{axis}[datos, width=8.1cm, height=5.5cm,
+               xmin=-9.5, xmax=9.5, ymin=-1.0, ymax=1.35,
+               ytick={0}, yticklabels={equilibrio},
+               xtick={-8,-4,0,4,8},
+               xlabel={$t-t_{\text{nodo}}$ (\si{\second})}, ylabel={$\varphi_1$},
+               grid=none, clip=false]
+    % zona en la que puede estar el nodo
+    \fill[turquesa!12] (axis cs:{-\ds},-1) rectangle (axis cs:{pi/\wpT-\ds},1.35);
+    \draw[grispizarra!60, line width=0.5pt] (axis cs:-9.5,0) -- (axis cs:9.5,0);
+    \addplot[azulacero!45, line width=0.5pt, domain=-9.5:9.5, samples=700]
+      {sin(deg(\wmT*x))*cos(deg(\wpT*(x+\ds)))};
+    \addplot[azulprof, line width=1.1pt, dash pattern=on 5pt off 2.5pt, domain=-9.5:9.5, samples=120]
+      {abs(sin(deg(\wmT*x)))};
+    \addplot[azulprof, line width=1.1pt, dash pattern=on 5pt off 2.5pt, domain=-9.5:9.5, samples=120]
+      {-abs(sin(deg(\wmT*x)))};
+    \addplot[puntoA, mark size=1.7pt, domain=-5:5, samples=11]
+      ({pi/\wpT*x-\ds},{sin(deg(\wmT*(pi/\wpT*x-\ds)))*cos(deg(pi*x))});
+    \addplot[only marks, mark=*, mark size=2.8pt, mark options={fill=white, draw=ambar, line width=1pt}]
+      coordinates {(0,0)};
+    \draw[ambar, line width=0.45pt] (axis cs:-0.2,0.08) -- (axis cs:-3.2,1.12)
+      node[anchor=east, inner sep=2pt, font=\scriptsize] {nodo verdadero};
+    \draw[grispizarra, line width=0.45pt, |<->|]
+      (axis cs:{-\ds},-0.75) -- (axis cs:{2*pi/\wpT-\ds},-0.75)
+      node[midway, below=1pt, text=azulprof, font=\scriptsize] {$T_+\approx\SI{2}{\second}$};
+  \end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.38\textwidth}
+\small
+La envolvente \alert{no se registra}: solo la vemos a través de los máximos de la portadora.
+El nodo puede caer en cualquier punto entre dos de ellos.
+
+\vspace{8pt}
+\tarjeta[4.45cm]{Cambio de escala}{%
+  \linea{picos}{$u(t_i)=\SI{4}{\milli\second}$}
+  \linea{nodos}{$u(t_{\text{nodo}})\approx T_+\approx\SI{2}{\second}$}
+  \vspace{2pt}{\color{grisclaro}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}
+  \[u(T_{\mathrm b})=\frac{\sqrt2}{n}\,T_+\]
+  {\scriptsize\color{grispizarra}Unas quinientas veces mayor. $n$: intervalos entre nodos.}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Más acoplamiento, más precisión}{Por qué el modo pulsante mejora al aumentar $\ell$}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.6\textwidth}\centering
+\begin{tikzpicture}
+  \begin{axis}[datos, width=8.4cm, height=5.3cm, xmin=0, xmax=110, ymin=-2.35, ymax=1.5,
+               xlabel={$t$ (\si{\second})}, ytick=\empty, grid=none,
+               axis y line=none, clip=false]
+    \draw[grispizarra!40, line width=0.4pt] (axis cs:0,0.25) -- (axis cs:110,0.25);
+    \draw[grispizarra!40, line width=0.4pt] (axis cs:0,-1.45) -- (axis cs:110,-1.45);
+    \addplot[azulacero!50, line width=0.35pt, domain=0:110, samples=2200]
+      {0.25+0.5*sin(deg(0.02989*x))*sin(deg(3.1836*x))};
+    \addplot[azulprof, line width=0.9pt, dash pattern=on 4pt off 2pt, domain=0:110, samples=150]
+      {0.25+0.5*abs(sin(deg(0.02989*x)))};
+    \addplot[turquesa!50, line width=0.35pt, domain=0:110, samples=2200]
+      {-1.45+0.5*sin(deg(0.17651*x))*sin(deg(3.2931*x))};
+    \addplot[turquesa!60!azulprof, line width=0.9pt, dash pattern=on 4pt off 2pt, domain=0:110, samples=250]
+      {-1.45+0.5*abs(sin(deg(0.17651*x)))};
+    \addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=azulprof, line width=0.7pt}]
+      coordinates {(0,0.25) (105.1,0.25)};
+    \addplot[only marks, mark=*, mark size=1.9pt, mark options={fill=white, draw=turquesa!60!azulprof, line width=0.7pt}]
+      coordinates {(0,-1.45) (17.8,-1.45) (35.6,-1.45) (53.4,-1.45) (71.2,-1.45) (89.0,-1.45) (106.8,-1.45)};
+    \node[anchor=south west, text=azulprof, font=\scriptsize, inner sep=1pt] at (axis cs:0,0.85)
+      {$\ell_1=\SI{25}{\centi\meter}$: 2 nodos};
+    \node[anchor=south west, text=turquesa!60!azulprof, font=\scriptsize, inner sep=1pt] at (axis cs:0,-0.85)
+      {$\ell_5=\SI{65}{\centi\meter}$: 7 nodos};
+  \end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{itemize}\setlength{\itemsep}{7pt}\small
+  \item \textbf{Más nodos en el registro}: el error de los extremos se reparte entre más intervalos.
+  \item \textbf{Nodos mejor definidos}: la ventana en la que la amplitud no se distingue de cero,
+        \[\Delta t_{\text{nodo}}\simeq\frac{2\varepsilon}{A\,\omega_-},\]
+        se estrecha al crecer $\omega_-$.
+  \item En un máximo la ventana sería unas \alert{siete veces mayor}: por eso medimos nodos.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tratamiento de incertidumbres (II)}{Periodos y frecuencias angulares}
+\vspace{0.25cm}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\begin{columns}[t, totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+\tarjeta[5.95cm]{Periodos intermedios}{%
+  \textbf{Picos consecutivos} ($N=6$, $N-1=5$ intervalos):
+  \[u(T)=\frac{\sqrt2}{5}\,u(t_i)\approx\SI{1,1}{\milli\second}\]
+  \textbf{Periodo de pulsación} ($n$ intervalos entre nodos):
+  \[u(T_{\mathrm b})=\frac{\sqrt2}{n}\,u(t_{\mathrm{nodo}})\approx\frac{\sqrt2}{n}\,T_{+}\]
+  \textbf{Periodo medio en fase} (4 medidas, tipos A + B):
+  \[u(\overline{T}_0)=\sqrt{\left(\frac{s}{\sqrt4}\right)^{2}+u^{2}(T_0)}\]}
+\end{column}
+\begin{column}{0.49\textwidth}
+\tarjeta[5.95cm]{Frecuencias angulares}{%
+  \textbf{Frecuencia natural y en contrafase:}
+  \[u(\omega_0)=\frac{2\pi}{\overline{T}_0^{2}}\,u(\overline{T}_0),\qquad
+    u(\omega_1)=\frac{2\pi}{T_1^{2}}\,u(T_1)\]
+  \textbf{Cuadrado de $\omega_1$:}
+  \[u(\omega_1^{2})=2\omega_1\,u(\omega_1)=\frac{8\pi^{2}}{T_1^{3}}\,u(T_1)\]
+  \textbf{Pulsación y portadora:}
+  \[u(\omega_-)=\frac{\pi}{T_{\mathrm b}^{2}}\,u(T_{\mathrm b}),\qquad
+    u(\omega_+)=\frac{2\pi}{T_+^{2}}\,u(T_+)\]}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tratamiento de incertidumbres (III)}{Momento de inercia $I$ y constante elástica $k$}
+\vspace{0.1cm}\footnotesize
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\centering
+\tarjeta[12.9cm]{1. Momento de inercia ($I=mgL/\omega_0^{2}$)}{%
+  \begin{minipage}[c]{0.3\linewidth}\raggedright
+    Despreciando incertidumbres en $m$, $g$ y $L$ frente a la de $\omega_0$:
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.68\linewidth}\centering
+    $\displaystyle u(I)=\frac{2mgL}{\omega_0^{3}}\,u(\omega_0)\quad\Longrightarrow\quad
+    \frac{u(I)}{I}=2\,\frac{u(\omega_0)}{\omega_0}=2\,\frac{u(\overline{T}_0)}{\overline{T}_0}$
+  \end{minipage}}
+
+\vspace{4pt}
+\tarjeta[12.9cm]{2. Constante elástica ($k$) a partir de ajustes lineales $y=a\,\ell^{2}+b$}{%
+  \begin{minipage}[t]{0.46\linewidth}
+    \textbf{Método 1} ($\omega_1^{2}$ frente a $\ell^{2}$, con $k_1=I\,a_1/2$):
+    \[u(k_1)=\sqrt{\left(\frac{I}{2}\right)^{2}u^{2}(a_1)+\left(\frac{a_1}{2}\right)^{2}u^{2}(I)}\]
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.5\linewidth}
+    \textbf{Métodos 2 y 3} ($\omega_-$ o $\omega_+$ frente a $\ell^{2}$, \mbox{$k=2mgLa/\omega_0$}):
+    \[u(k)=\frac{2mgL}{\omega_0}\sqrt{u^{2}(a)+\left(\frac{a}{\omega_0}\right)^{2}u^{2}(\omega_0)}\]
+  \end{minipage}\par\vspace{2pt}
+  {\centering\scriptsize\color{grispizarra}Con $u(a)$ dada por el ajuste por mínimos cuadrados y
+   $u(\ell)=\SI{1}{\milli\meter}$.\par}}
+\end{frame}
+
+% =============================================================================
+\seccion{Análisis de resultados}{Lo que dicen las medidas}
+% =============================================================================
+\begin{frame}{Modo en fase: frecuencia natural y momento de inercia}{Cuatro medidas del periodo, una por péndulo y longitud}
+\vspace{0.45cm}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.5\textwidth}\centering
+\begin{tikzpicture}
+  \begin{axis}[datos, width=6.6cm, height=4.9cm, xmin=0.5, xmax=4.5, ymin=1.984, ymax=2.012,
+      xtick={1,2,3,4}, xticklabels={{P1, $\ell_1$},{P2, $\ell_1$},{P1, $\ell_2$},{P2, $\ell_2$}},
+      ylabel={$T_0$ (\si{\second})}, grid=none, ymajorgrids,
+      yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3,
+                        /pgf/number format/fixed zerofill}]
+    \fill[azulfondo] (axis cs:0.5,1.9923) rectangle (axis cs:4.5,1.9997);
+    \draw[turquesa!80!azulprof, line width=0.9pt] (axis cs:0.5,1.9960) -- (axis cs:4.5,1.9960)
+      node[pos=0.97, above, font=\scriptsize] {$\overline{T}_0$};
+    \draw[grispizarra, densely dashed, line width=0.6pt] (axis cs:0.5,2.006) -- (axis cs:4.5,2.006)
+      node[pos=0.5, anchor=south, font=\scriptsize, text=grispizarra, fill=white, inner sep=1pt, yshift=1pt] {péndulo simple de \SI{1}{\meter}};
+    \addplot[puntoA, error bars/.cd, y dir=both, y explicit,
+             error bar style={line width=0.6pt, azulprof}, error mark options={rotate=90, mark size=2pt, azulprof}]
+      coordinates {(1,2.0056) +- (0,0.0011) (2,1.9904) +- (0,0.0011) (3,1.9912) +- (0,0.0011) (4,1.9968) +- (0,0.0011)};
+  \end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.46\textwidth}
+\cifra{frecuencia natural}{$\omega_0=\SI{3,148 \pm 0,018}{\radian\per\second}$}
+\par\vspace{12pt}
+\cifra{momento de inercia, $I=mgL/\omega_0^{2}$}{$I=\SI{0,990 \pm 0,012}{\kilogram\meter\squared}$}
+\par\vspace{12pt}
+{\footnotesize\color{grispizarra}Intervalos al \SI{95}{\percent}. Las cuatro medidas coinciden
+dentro de un \SI{0,8}{\percent}, y $I\approx mL^{2}$: \alert{un péndulo casi simple}.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Modo en contrafase}{$\omega_1^{2}=\omega_0^{2}+\dfrac{2k}{I}\,\ell^{2}$}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.59\textwidth}\centering
+\begin{tikzpicture}
+  \pgfplotstableread[row sep=\\]{
+    x y uy r \\
+    0.0625 10.255616 0.008363 -0.114674 \\
+    0.1225 10.611709 0.008803 0.031808 \\
+    0.2025 11.037858 0.009338 0.178474 \\
+    0.3025 11.146037 0.009476 -0.062701 \\
+    0.4225 11.595056 0.010054 -0.032907 \\
+  }\datosUno
+  \begin{groupplot}[group style={group size=1 by 2, vertical sep=6pt,
+      xlabels at=edge bottom, xticklabels at=edge bottom}, ajuste, enlarge y limits=0.15]
+  \nextgroupplot[height=4.3cm, ylabel={$\omega_1^{2}$ (\si{\radian\squared\per\second\squared})},
+                 yticklabel style={/pgf/number format/precision=1}]
+    \addplot[recta, domain=0.035:0.455, samples=2] {3.493539*x+10.151943};
+    \addplot[puntoA, barras] table[x=x, y=y, y error=uy] {\datosUno};
+  \nextgroupplot[height=2.9cm, ylabel={residuo}, ymin=-0.3, ymax=0.3,
+                 ytick={-0.2,0.2}, yticklabel style={/pgf/number format/precision=1}]
+    \draw[grispizarra, line width=0.5pt, densely dashed] (axis cs:0.03,0) -- (axis cs:0.46,0);
+    \addplot[puntoA] table[x=x, y=r] {\datosUno};
+  \end{groupplot}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.37\textwidth}
+\tarjeta[4.5cm]{Ajuste lineal}{%
+  \linea{$a$}{$\SI{3,5 \pm 0,5}{\radian\squared\per\second\squared\per\meter\squared}$}
+  \linea{$b$}{$\SI{10,15 \pm 0,12}{\radian\squared\per\second\squared}$}
+  \linea{$R^{2}$}{$\num{0,952}$}
+  \vspace{3pt}{\color{azulclaro}\rule{\linewidth}{0.4pt}}\par\vspace{4pt}
+  \linea{$k_{1}$}{$\SI{1,7 \pm 0,7}{\newton\per\meter}$}
+  {\scriptsize\color{grispizarra}$k_{1}=I a/2$ · intervalo al \SI{95}{\percent}}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Modo pulsante: frecuencia de modulación}{$\omega_{-}=\dfrac{\omega_1-\omega_0}{2}\simeq\dfrac{k}{2mgL}\,\omega_0\,\ell^{2}$}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.59\textwidth}\centering
+\begin{tikzpicture}
+  \pgfplotstableread[row sep=\\]{
+    x y uy r \\
+    0.0625 0.029895 0.000794 -0.000736 \\
+    0.1225 0.056008 0.002762 0.001517 \\
+    0.2025 0.088605 0.006825 0.002301 \\
+    0.3025 0.120266 0.006261 -0.005805 \\
+    0.4225 0.176514 0.013380 0.002722 \\
+  }\datosMenos
+  \begin{groupplot}[group style={group size=1 by 2, vertical sep=6pt,
+      xlabels at=edge bottom, xticklabels at=edge bottom}, ajuste, enlarge y limits=0.12]
+  \nextgroupplot[height=4.3cm, ylabel={$\omega_{-}$ (\si{\radian\per\second})},
+                 yticklabel style={/pgf/number format/precision=2, /pgf/number format/fixed zerofill}]
+    \addplot[recta, domain=0.035:0.455, samples=2] {0.397670*x+0.005776};
+    \addplot[puntoA, barras] table[x=x, y=y, y error=uy] {\datosMenos};
+  \nextgroupplot[height=2.9cm, ylabel={residuo}, ymin=-0.01, ymax=0.01,
+                 ytick={-0.005,0.005}, yticklabel style={/pgf/number format/precision=3}]
+    \draw[grispizarra, line width=0.5pt, densely dashed] (axis cs:0.03,0) -- (axis cs:0.46,0);
+    \addplot[puntoA] table[x=x, y=r] {\datosMenos};
+  \end{groupplot}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.37\textwidth}
+\tarjeta[4.5cm]{Ajuste lineal}{%
+  \linea{$a$}{$\SI{0,398 \pm 0,014}{\radian\per\second\per\meter\squared}$}
+  \linea{$b$}{$\SI{0,006 \pm 0,004}{\radian\per\second}$}
+  \linea{$R^{2}$}{$\num{0,996}$}
+  \vspace{3pt}{\color{azulclaro}\rule{\linewidth}{0.4pt}}\par\vspace{4pt}
+  \linea{$k_{-}$}{$\SI{2,5 \pm 0,3}{\newton\per\meter}$}
+  {\scriptsize\color{grispizarra}$k_{-}=2mgL\,a/\omega_0$ · intervalo al \SI{95}{\percent}}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Modo pulsante: frecuencia portadora}{$\omega_{+}=\dfrac{\omega_1+\omega_0}{2}\simeq\omega_0+\dfrac{k}{2mgL}\,\omega_0\,\ell^{2}$}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.59\textwidth}\centering
+\begin{tikzpicture}
+  \pgfplotstableread[row sep=\\]{
+    x y uy r \\
+    0.0625 3.183616 0.001825 -0.011095 \\
+    0.1225 3.212262 0.001858 -0.000146 \\
+    0.2025 3.253514 0.001906 0.017510 \\
+    0.3025 3.267047 0.001922 0.001549 \\
+    0.4225 3.293074 0.001953 -0.007818 \\
+  }\datosMas
+  \begin{groupplot}[group style={group size=1 by 2, vertical sep=6pt,
+      xlabels at=edge bottom, xticklabels at=edge bottom}, ajuste, enlarge y limits=0.15]
+  \nextgroupplot[height=4.3cm, ylabel={$\omega_{+}$ (\si{\radian\per\second})},
+                 yticklabel style={/pgf/number format/precision=2, /pgf/number format/fixed zerofill}]
+    \addplot[recta, domain=0.035:0.455, samples=2] {0.294945*x+3.176277};
+    \addplot[puntoA, barras] table[x=x, y=y, y error=uy] {\datosMas};
+  \nextgroupplot[height=2.9cm, ylabel={residuo}, ymin=-0.03, ymax=0.03,
+                 ytick={-0.02,0.02}, yticklabel style={/pgf/number format/precision=2}]
+    \draw[grispizarra, line width=0.5pt, densely dashed] (axis cs:0.03,0) -- (axis cs:0.46,0);
+    \addplot[puntoA] table[x=x, y=r] {\datosMas};
+  \end{groupplot}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.37\textwidth}
+\tarjeta[4.5cm]{Ajuste lineal}{%
+  \linea{$a$}{$\SI{0,29 \pm 0,04}{\radian\per\second\per\meter\squared}$}
+  \linea{$b$}{$\SI{3,176 \pm 0,011}{\radian\per\second}$}
+  \linea{$R^{2}$}{$\num{0,936}$}
+  \vspace{3pt}{\color{azulclaro}\rule{\linewidth}{0.4pt}}\par\vspace{4pt}
+  \linea{$k_{+}$}{$\SI{1,8 \pm 0,9}{\newton\per\meter}$}
+  {\scriptsize\color{grispizarra}$b$ frente a $\omega_0=\SI{3,148}{\radian\per\second}$ · intervalo al \SI{95}{\percent}}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Constante del muelle}{Tres caminos hacia el mismo $k$}
+\vspace{0.3cm}
+\begin{columns}[c, totalwidth=\textwidth]
+\begin{column}{0.58\textwidth}\centering
+\begin{tikzpicture}
+  \begin{axis}[datos, width=7.8cm, height=5.5cm, grid=none,
+      xmin=0.6, xmax=3.9, ymin=0.4, ymax=4.6,
+      xlabel={$k$ (\si{\newton\per\meter})}, xtick={1,1.5,...,3.5},
+      xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1},
+      axis y line=none, clip=false]
+    \fill[azulfondo] (axis cs:2.19,0.4) rectangle (axis cs:2.77,4.6);
+    \draw[turquesa!80!azulprof, densely dashed, line width=0.6pt] (axis cs:2.48,0.4) -- (axis cs:2.48,4.6);
+    \addplot[puntoA, error bars/.cd, x dir=both, x explicit,
+             error bar style={line width=0.9pt, azulprof},
+             error mark options={rotate=90, mark size=3pt, azulprof, line width=0.9pt}]
+      coordinates {(1.73,4) +- (0.72,0) (2.48,3) +- (0.29,0) (1.84,2) +- (0.88,0)};
+    \addplot[only marks, mark=*, mark size=2.2pt, mark options={fill=white, draw=ambar, line width=0.8pt},
+             error bars/.cd, x dir=both, x explicit,
+             error bar style={line width=0.9pt, ambar},
+             error mark options={rotate=90, mark size=3pt, ambar, line width=0.9pt}]
+      coordinates {(2.76,1) +- (1.1,0)};
+    \node[anchor=east, font=\small, text=azulprof] at (axis cs:0.6,4) {$\omega_1^{2}$};
+    \node[anchor=east, font=\small, text=azulprof] at (axis cs:0.6,3) {$\omega_{-}$};
+    \node[anchor=east, font=\small, text=azulprof] at (axis cs:0.6,2) {$\omega_{+}$};
+    \node[anchor=east, font=\small, text=ambar, align=right] at (axis cs:0.6,1)
+      {$\omega_1^{2}$\\[-2pt]{\tiny sin $\ell_4$, $\ell_5$}};
+  \end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.4\textwidth}
+\tarjeta[4.9cm]{Al 95 \%}{%
+  \linea{$k_{1}$}{$\SI{1,7 \pm 0,7}{\newton\per\meter}$}
+  \linea{$k_{-}$}{$\SI{2,5 \pm 0,3}{\newton\per\meter}$}
+  \linea{$k_{+}$}{$\SI{1,8 \pm 0,9}{\newton\per\meter}$}
+  \vspace{3pt}{\color{azulclaro}\rule{\linewidth}{0.4pt}}\par\vspace{4pt}
+  {\scriptsize\color{grispizarra}\raggedright Compatibles los tres; $k_{1}$ y $k_{-}$, al
+   límite. Sin $\ell_4$ y $\ell_5$, $\omega_1^{2}$ da
+   \mbox{$\SI{2,8 \pm 1,1}{\newton\per\meter}$}, en línea con $k_{-}$, el método
+   más preciso.\par}}
+\par\vspace{8pt}
+{\footnotesize\color{grispizarra}Incertidumbre relativa: \alert{\SI{4}{\percent}} con $\omega_-$,
+frente al \SI{13}{\percent} ($\omega_1^{2}$) y el \SI{15}{\percent} ($\omega_+$).}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Coherencia entre modos}{El modo pulsante frente a la superposición de los modos normales}
+\vspace{0.1cm}
+\centering
+\begin{tikzpicture}
+  \pgfplotstableread[row sep=\\]{
+    x wm uwm tm utm wp uwp tp \\
+    0.0625 0.029895 0.000794 0.027275 0.002975 3.183616 0.001825 3.175164 \\
+    0.1225 0.056008 0.002762 0.054837 0.002980 3.212262 0.001858 3.202725 \\
+    0.2025 0.088605 0.006825 0.087219 0.002986 3.253514 0.001906 3.235108 \\
+    0.3025 0.120266 0.006261 0.095340 0.002988 3.267047 0.001922 3.243228 \\
+    0.4225 0.176514 0.013380 0.128631 0.002995 3.293074 0.001953 3.276520 \\
+  }\datoscoh
+  \begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.7cm},
+      datos, width=6.6cm, height=4.6cm, xmin=0.03, xmax=0.46,
+      xlabel={$\ell^{2}$ (\si{\meter\squared})}, xtick={0.1,0.2,0.3,0.4},
+      xticklabel style={/pgf/number format/fixed},
+      yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill},
+      legend columns=2,
+      legend style={/tikz/every even column/.append style={column sep=14pt}}]
+  \nextgroupplot[legend to name=leycoh,
+                 ylabel={$\omega_{-}$ (\si{\radian\per\second})}, ymin=0, ymax=0.2,
+                 yticklabel style={/pgf/number format/precision=2},
+                 title={\scriptsize\scshape frecuencia de modulación}, title style={text=grispizarra}]
+    \fill[ambar!10] (axis cs:0.25,0) rectangle (axis cs:0.46,0.2);
+    \addplot[puntoA, error bars/.cd, y dir=both, y explicit, error bar style={azulprof}]
+      table[x=x, y=wm, y error=uwm] {\datoscoh};
+    \addlegendentry{modo pulsante}
+    \addplot[puntoB, error bars/.cd, y dir=both, y explicit, error bar style={azulacero}]
+      table[x=x, y=tm, y error=utm] {\datoscoh};
+    \addlegendentry{a partir de los modos en fase y contrafase}
+    \node[anchor=south, font=\scriptsize, text=ambar] at (axis cs:0.355,0.005) {$\ell_4$ y $\ell_5$};
+  \nextgroupplot[ylabel={$\omega_{+}$ (\si{\radian\per\second})}, ymin=3.16, ymax=3.32,
+                 yticklabel style={/pgf/number format/precision=2},
+                 title={\scriptsize\scshape frecuencia portadora}, title style={text=grispizarra}]
+    \fill[ambar!10] (axis cs:0.25,3.16) rectangle (axis cs:0.46,3.32);
+    \addplot[puntoA, error bars/.cd, y dir=both, y explicit, error bar style={azulprof}]
+      table[x=x, y=wp, y error=uwp] {\datoscoh};
+    \addplot[puntoB, error bars/.cd, y dir=both, y explicit, error bar style={azulacero}]
+      table[x=x, y=tp, y error=utm] {\datoscoh};
+  \end{groupplot}
+\end{tikzpicture}\\[2pt]
+\pgfplotslegendfromname{leycoh}\\[5pt]
+\parbox{0.8\textwidth}{\centering\footnotesize\color{grispizarra}Hasta $\ell_3$ ambos caminos
+coinciden; en $\ell_4$ y $\ell_5$ el modo pulsante indica una separación entre modos mayor que la
+medida en contrafase.}
+\end{frame}
+
+% =============================================================================
+\seccion{Conclusiones y aspectos a mejorar}{Lo que aprendemos}
+% =============================================================================
+\begin{frame}{Conclusiones}
+\vspace{0.15cm}
+\centering
+\begin{tikzpicture}[
+    caja/.style={fill=azulfondo, text width=3.95cm, align=left,
+                 inner sep=8pt, font=\footnotesize, anchor=north}]
+  \foreach \i/\t/\c in {
+      1/{Modo en fase}/{\item $\omega_0=\SI{3,148 \pm 0,018}{\radian\per\second}$ e $I=\SI{0,990 \pm 0,012}{\kilogram\meter\squared}$.
+                        \item Coincidencia de las cuatro medidas del periodo dentro de un \SI{0,8}{\percent}.
+                        \item Los péndulos se comportan casi como péndulos simples de un metro.},
+      2/{Ajustes lineales}/{\item Crecimiento lineal de las frecuencias con $\ell^{2}$.
+                        \item Compatibilidad al \SI{95}{\percent} de las ordenadas en el origen con los valores teóricos.},
+      3/{Comparación de los tres métodos}/{\item Compatibilidad al \SI{95}{\percent} entre los tres valores de $k$.
+                        \item El método de $\omega_-$ es el más preciso y fiable.
+                        \item Origen de la discrepancia en los otros dos métodos: registros $\ell_4$ y $\ell_5$, sobre todo en contrafase.}}{
+    \node[caja, visible on=<\i->] (c\i) at ({(\i-1)*4.6},0) {%
+      \parbox[t][3.75cm][t]{\linewidth}{\vspace{4pt}{\scriptsize\bfseries\color{azulacero}\MakeUppercase{\t}}\par\vspace{1pt}
+      \setlength{\leftmargini}{9pt}\raggedright
+      \begin{itemize}\setlength{\itemsep}{3pt}\c\end{itemize}}};
+    \fill[turquesa, visible on=<\i->] (c\i.north west) rectangle ($(c\i.north east)+(0,-2pt)$);
+    \node[circle, fill=turquesa, text=white, font=\scriptsize\bfseries, inner sep=1.2pt,
+          minimum size=13pt, visible on=<\i->] at (c\i.north west) {\i};}
+\end{tikzpicture}
+
+\vspace{6pt}
+\visible<4->{%
+\begin{tikzpicture}
+  \node[draw=grisclaro, line width=0.6pt, text width=13.4cm, inner sep=6pt, font=\footnotesize, align=left] {%
+    {\bfseries\color{azulacero}Aspectos a mejorar:} registrar los tres modos sin mover las pinzas, repetir la contrafase en
+    $\ell_4$ y $\ell_5$, usar amplitudes menores y alargar los registros pulsantes para capturar más nodos.};
+\end{tikzpicture}}
+\end{frame}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[azulprof] (current page.south west) rectangle (current page.north east);
+  \begin{scope}[shift={($(current page.center)+(0,1.75cm)$)}, scale=0.75]
+    \colorlet{azulprof}{azulclaro}\colorlet{grispizarra}{azulclaro}
+    \colorlet{azulacero}{turquesa}\colorlet{azulfondo}{azulprof!80!black}
+    \parpendulos{-5}{13}{1.35}{2.75}{2.3}{0.72}
+  \end{scope}
+  \node[text=white, font=\LARGE\bfseries] at ($(current page.center)+(0,-1.2cm)$) {Gracias};
+  \node[text=azulclaro, font=\small] at ($(current page.center)+(0,-1.9cm)$)
+    {David Gómez García \ \textperiodcentered\ \ Daniel Martín Guerrero};
+  \draw[turquesa, line width=1.2pt] ($(current page.center)+(-0.8cm,-2.4cm)$) -- ++(1.6cm,0);
+\end{tikzpicture}
+\end{frame}}
+
+\end{document}
