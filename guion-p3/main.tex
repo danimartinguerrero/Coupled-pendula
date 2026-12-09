@@ -1,0 +1,487 @@
+% =============================================================================
+%  GUION DE EXPOSICIÓN · PRÁCTICA 3 · PÉNDULOS ACOPLADOS
+%  Parte de Daniel Martín Guerrero
+% =============================================================================
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[spanish, es-nodecimaldot, es-noshorthands]{babel}
+\usepackage[sfdefault, scaled=0.96]{FiraSans}
+\usepackage[cmintegrals]{newtxsf}
+\usepackage[final, expansion=false]{microtype}
+\usepackage[a4paper, top=1.9cm, bottom=2.0cm, left=1.9cm, right=1.9cm,
+            headheight=14pt, footskip=1.0cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\sisetup{output-decimal-marker={,}, per-mode=symbol, separate-uncertainty=true,
+         group-minimum-digits=5, range-phrase={ a }, list-final-separator={ y }}
+
+% ---------------------------------------------------------------- paleta ----
+\definecolor{azulprof}{HTML}{0B2545}
+\definecolor{azulacero}{HTML}{1D5C7A}
+\definecolor{turquesa}{HTML}{1E9E9B}
+\definecolor{azulclaro}{HTML}{A8D5E2}
+\definecolor{grispizarra}{HTML}{4B5B6B}
+\definecolor{grisclaro}{HTML}{E2EAEF}
+\definecolor{azulfondo}{HTML}{F1F8FA}
+\definecolor{ambar}{HTML}{C2821A}
+\colorlet{texto}{azulprof!85!black}
+\color{texto}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+
+\hypersetup{pdftitle={Guion de exposición: Práctica 3, péndulos acoplados},
+            pdfauthor={Daniel Martín Guerrero}}
+
+% --------------------------------------------------------- cabecera/pie ----
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{grispizarra}\textsc{Guion de exposición}\ \textperiodcentered\ Péndulos acoplados}
+\fancyhead[R]{\footnotesize\color{grispizarra}Daniel Martín Guerrero}
+\fancyfoot[R]{\footnotesize\color{azulacero}\thepage}
+\fancyfoot[L]{\footnotesize\color{grispizarra}Laboratorio de Mecánica y Ondas \textperiodcentered\ Práctica 3}
+
+% ----------------------------------------------------------- utilidades ----
+\newcommand{\senala}[1]{{\color{turquesa!80!azulprof}\small\itshape\,[\faHandPointRight[regular]\ #1]\,}}
+\newcommand{\pausa}{{\color{turquesa!80!azulprof}\small\,[\faPause]\,}}
+\newcommand{\clave}[1]{\textbf{\color{azulprof}#1}}
+\newcommand{\rotulo}[1]{{\scriptsize\bfseries\color{azulacero}\MakeUppercase{#1}}}
+
+% Título de parte
+\newcommand{\parte}[3]{%
+  \par\vspace{10pt}
+  \begin{tikzpicture}
+    \node[anchor=west, inner sep=0, font=\fontsize{30}{30}\selectfont\bfseries, text=turquesa] (n) at (0,0) {#1};
+    \node[anchor=south west, inner sep=0, font=\Large\bfseries, text=azulprof] at ($(n.east)+(0.35,0.02)$) {#2};
+    \node[anchor=north west, inner sep=0, font=\small\itshape, text=grispizarra] at ($(n.east)+(0.35,-0.08)$) {#3};
+  \end{tikzpicture}\par\vspace{2pt}
+  {\color{grisclaro}\rule{\linewidth}{0.6pt}}\par\vspace{4pt}}
+
+% Bloque de diapositiva:
+% \diapo{página pdf}{n.º diapositiva}{título}{tiempo}{texto hablado}{nota}
+\newtcolorbox{bloque}[1]{enhanced, breakable=false, colback=white, colframe=white,
+  boxrule=0pt, left=0pt, right=0pt, top=2pt, bottom=4pt, sharp corners,
+  borderline west={2pt}{0pt}{turquesa}, before skip=10pt, after skip=6pt,
+  sidebyside, sidebyside align=top seam, lefthand width=4.55cm, sidebyside gap=12pt,
+  segmentation hidden, #1}
+\newcommand{\diapo}[6]{%
+  \begin{bloque}{}
+    \hspace*{8pt}\begin{tikzpicture}
+      \node[inner sep=0, draw=grisclaro, line width=0.6pt] (m)
+        {\includegraphics[page=#1, width=4.2cm]{figuras/presentacion.pdf}};
+      \node[anchor=north west, inner sep=2.5pt, fill=azulprof, text=white,
+            font=\scriptsize\bfseries] at (m.north west) {#2};
+    \end{tikzpicture}\par\vspace{4pt}
+    \hspace*{8pt}{\scriptsize\color{grispizarra}\faClock[regular]\ #4}
+    \tcblower
+    {\large\bfseries\color{azulprof}#3}\par\vspace{3pt}
+    {\fontsize{11.5}{16}\selectfont #5\par}
+    \if\relax\detokenize{#6}\relax\else
+      \vspace{4pt}{\footnotesize\color{grispizarra}\faStickyNote[regular]\ \ #6\par}
+    \fi
+  \end{bloque}}
+
+% Transición entre ponentes
+\newcommand{\relevo}[2]{%
+  \par\vspace{6pt}
+  \begin{tcolorbox}[enhanced, colback=azulfondo, colframe=azulfondo, boxrule=0pt,
+    sharp corners, left=10pt, right=10pt, top=5pt, bottom=5pt]
+    {\small\bfseries\color{azulacero}\faExchange*\ \ #1}\par\vspace{2pt}
+    {\small\itshape #2}
+  \end{tcolorbox}}
+
+% Tarjeta de pregunta
+\newcounter{pregunta}
+\newtcolorbox{tpregunta}[1]{enhanced, breakable, colback=azulfondo, colframe=azulfondo,
+  boxrule=0pt, sharp corners, left=10pt, right=10pt, top=6pt, bottom=6pt,
+  borderline west={2pt}{0pt}{azulacero}, before skip=7pt, after skip=3pt,
+  fontupper=\small, title={#1}, attach title to upper, coltitle=azulprof,
+  fonttitle=\bfseries}
+\newcommand{\pregunta}[2]{\stepcounter{pregunta}%
+  \begin{tpregunta}{\textcolor{turquesa}{P\arabic{pregunta}.}\ #1\par\vspace{3pt}}#2\end{tpregunta}}
+\newcommand{\insisten}{\par\vspace{2pt}{\color{azulacero}\bfseries\footnotesize Si insisten:}\ }
+
+% Caja de aviso
+\newtcolorbox{aviso}[1]{enhanced, colback=ambar!7, colframe=ambar!7, boxrule=0pt,
+  sharp corners, left=10pt, right=10pt, top=6pt, bottom=6pt,
+  borderline west={2pt}{0pt}{ambar}, fontupper=\small,
+  title={#1}, attach title to upper, coltitle=ambar!80!black, fonttitle=\bfseries,
+  after title={\par\vspace{2pt}}}
+
+\begin{document}
+
+% =============================================================================
+%  PORTADA COMPACTA
+% =============================================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[azulprof] (current page.north west) rectangle ($(current page.north east)+(0,-5.1cm)$);
+  \fill[turquesa] ($(current page.north west)+(0,-5.1cm)$) rectangle ($(current page.north east)+(0,-5.22cm)$);
+  \node[anchor=north west, inner sep=0, text=azulclaro, font=\footnotesize\scshape]
+    at ($(current page.north west)+(1.9cm,-1.25cm)$)
+    {Laboratorio de Mecánica y Ondas\ \textbar\ Práctica 3\ \textbar\ Guion de exposición};
+  \node[anchor=north west, inner sep=0, text=white, font=\fontsize{28}{30}\selectfont\bfseries]
+    at ($(current page.north west)+(1.9cm,-1.85cm)$) {Péndulos acoplados};
+  \node[anchor=north west, inner sep=0, text=azulclaro, font=\large\itshape]
+    at ($(current page.north west)+(1.9cm,-3.05cm)$)
+    {Mi parte: procedimiento, fundamentos y análisis de resultados};
+  \node[anchor=north east, inner sep=0, text=white, font=\small, align=right]
+    at ($(current page.north east)+(-1.9cm,-3.95cm)$)
+    {Daniel Martín Guerrero\ \ \textperiodcentered\ \ unos 5 minutos};
+\end{tikzpicture}
+\vspace*{3.75cm}
+
+% ---------------------------------------------------- línea de tiempo ----
+\rotulo{Reparto de la exposición}\par\vspace{2pt}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % escala: 10 min = 17.2 cm
+  \def\esc{1.66}
+  \foreach \a/\b/\c/\q/\d in {0/1.6/grisclaro/David/{Intro y montaje},
+                              1.6/3.85/turquesa/Daniel/{Señal, teoría},
+                              3.85/5.2/grisclaro/David/{Incertidumbres},
+                              5.2/7.95/turquesa/Daniel/{Resultados},
+                              7.95/10/grisclaro/David/{Conclusiones}}{
+    \fill[\c] (\a*\esc,0) rectangle (\b*\esc-0.04,0.62);
+    \node[font=\scriptsize\bfseries, text=azulprof, anchor=south] at ({(\a+\b)/2*\esc},0.64) {\q};
+    \node[font=\scriptsize, text=grispizarra, anchor=north] at ({(\a+\b)/2*\esc},-0.06) {\d};}
+  \foreach \t in {0,...,10}{\draw[grispizarra, line width=0.3pt] (\t*\esc,-0.52) -- (\t*\esc,-0.6)
+    node[below=-1pt, font=\tiny, text=grispizarra] {\t'};}
+  \node[font=\scriptsize\bfseries, text=white] at ({(1.6+3.85)/2*\esc},0.31) {diap.\ 5--9\ \ \textperiodcentered\ \ 2'15''};
+  \node[font=\scriptsize\bfseries, text=white] at ({(5.2+7.95)/2*\esc},0.31) {diap.\ 15--20\ \ \textperiodcentered\ \ 2'45''};
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tcolorbox}[enhanced, colback=white, colframe=grisclaro, boxrule=0.6pt, sharp corners,
+                  left=10pt, right=10pt, top=6pt, bottom=6pt]
+\small
+\rotulo{Cómo leer este guion}\par\vspace{3pt}
+\begin{tabular}{@{}l@{\ \ }l@{\qquad}l@{\ \ }l@{}}
+  {\color{turquesa!80!azulprof}[\faHandPointRight[regular]]} & señalar en la diapositiva &
+  \clave{negrita} & palabra que conviene enfatizar \\
+  {\color{turquesa!80!azulprof}[\faPause]} & pausa breve, dejar que se lea &
+  {\color{grispizarra}\faClock[regular]} & minuto acumulado de mi parte \\
+\end{tabular}\par\vspace{3pt}
+{\footnotesize\color{grispizarra}El texto está pensado para decirse, no para leerse: unas 130 palabras por
+minuto. Las notas grises son para nosotros. Al final, las preguntas que pueden caer y los comentarios del profesor.}
+\end{tcolorbox}
+
+% =============================================================================
+\parte{I}{De la señal a la teoría}{Diapositivas 5 a 9 \textperiodcentered\ unos 2'15''}
+% =============================================================================
+
+\relevo{Entro tras el montaje}{David termina con la cadena de medida: sensores, Cobra-3 y PHYWE Measure.}
+
+\diapo{7}{5}{De la señal al periodo}{0'00'' -- 0'35''}{%
+Gracias, David. Antes de meternos en la física, veamos cómo convertimos un registro en un número.
+Para cada modo y cada longitud seguimos siempre los mismos \clave{cuatro pasos}: excitamos el modo,
+registramos, suavizamos la señal para quitarle el ruido sin mover los máximos y, por último, el
+análisis de picos nos da el instante de cada máximo. \senala{la onda} Aquí, un registro real en
+contrafase. En vez de fiarnos de un solo periodo, tomamos el primer y el último máximo y dividimos
+entre los intervalos: como cronometrar diez largos de piscina en lugar de uno.}{%
+Los seis instantes de la gráfica son los reales de la contrafase en $\ell_1$; dan
+$T_1\approx\SI{1,959}{\second}$ (tabla del informe: \SI{1,962}{\second}).}
+
+\diapo{9}{6}{Ecuaciones del movimiento y modos normales}{0'35'' -- 1'05''}{%
+La teoría tiene más historia de lo que parece. En 1665, Huygens, enfermo en cama, se dio cuenta de
+que dos de sus relojes de péndulo, colgados de la misma viga, acababan siempre sincronizados: la
+viga los \clave{acoplaba}. Nuestro muelle hace ese papel: mete a $\varphi_2$ en la ecuación de
+$\varphi_1$, y viceversa. Pero basta \clave{sumarlas y restarlas} para obtener las coordenadas
+normales, $q_0$ y $q_1$, que oscilan cada una a su aire. Dos osciladores acoplados son, en el fondo,
+dos osciladores independientes disfrazados.}{%
+No leer la matriz. Si preguntan por qué $\ell^{2}$: el muelle se estira $\ell(\varphi_2-\varphi_1)$
+y su fuerza actúa con brazo $\ell$ (P14).}
+
+\diapo{10}{7}{Los tres modos fundamentales}{1'05'' -- 1'25''}{%
+Y son las condiciones iniciales las que eligen el modo. Si soltamos ambos hacia el mismo lado, el
+muelle ni se entera: modo \clave{en fase}, con $\omega_0$. Hacia lados opuestos, el muelle trabaja al
+máximo y el sistema se vuelve más rígido: \clave{contrafase}, con $\omega_1$, algo mayor. Y si
+soltamos uno con el otro en reposo, excitamos los dos a la vez: el modo \clave{pulsante}.}{}
+
+\diapo{11}{8}{El modo pulsante}{1'25'' -- 1'50''}{%
+En él, cada péndulo oscila con una portadora rápida, $\omega_+$, la media de las dos frecuencias,
+dentro de una envolvente lenta, $\omega_-$, la mitad de su diferencia. \senala{el nodo} Cuando un
+péndulo se para, toda la energía está en el otro. Es el batido con el que se afina una guitarra:
+cuanto más lento el «guau-guau», más cerca están las cuerdas. Medimos $T_+$ entre máximos y
+$T_{\mathrm b}$ entre nodos.}{%
+$T_{\mathrm b}=\pi/\omega_-$ y no $2\pi/\omega_-$: la envolvente es $|\sin\omega_-t|$ (P8).}
+
+\diapo{12}{9}{Tres caminos hacia \texorpdfstring{$k$}{k}}{1'50'' -- 2'15''}{%
+Y aquí está la clave del análisis: las tres frecuencias dependen \clave{linealmente de $\ell^{2}$}.
+Tres rectas, tres pendientes y, por tanto, \clave{tres caminos} hacia la misma constante del muelle;
+las ordenadas en el origen, que deben valer $\omega_0^{2}$, cero y $\omega_0$, nos sirven de control
+de calidad. Pero un camino vale lo que valen sus incertidumbres, y de eso os habla David.}{%
+$\omega_1^{2}$ es exacta; $\omega_\pm$, en acoplamiento débil (error de segundo orden $\lesssim\SI{4}{\percent}$, P9).}
+
+\relevo{Paso a David}{«…de eso os habla David.» \ Él cubre las diapositivas 10 a 14 y me devuelve
+la palabra en los resultados.}
+
+% =============================================================================
+\clearpage
+\parte{II}{Análisis de resultados}{Diapositivas 15 a 20 \textperiodcentered\ unos 2'45''}
+% =============================================================================
+
+\relevo{Retomo tras las incertidumbres}{David cierra con «más acoplamiento, más precisión».}
+
+\diapo{19}{15}{Modo en fase}{2'15'' -- 2'45''}{%
+Empezamos por el modo que no depende del muelle. Las cuatro medidas del periodo coinciden dentro de
+un \SI{0,8}{\percent}, como debe ser si $\omega_0$ es propia de cada péndulo. Obtenemos
+$\omega_0=\SI{3,148 \pm 0,018}{\radian\per\second}$ y, con ella,
+$I=\SI{0,990 \pm 0,012}{\kilogram\meter\squared}$, compatible con $mL^{2}$: nuestros péndulos son,
+\clave{casi, péndulos simples de un metro}.}{%
+$|I-mL^{2}|=\num{0,010}<\num{0,012}$: compatibles al \SI{95}{\percent} (P10).}
+
+\diapo{20}{16}{Modo en contrafase}{2'45'' -- 3'15''}{%
+En contrafase, $\omega_1^{2}$ crece con $\ell^{2}$ y la ordenada es compatible con $\omega_0^{2}$.
+Pero lo que más dice de un ajuste no es la recta, sino los \clave{residuos}. \senala{panel inferior}
+No se reparten al azar: $\ell_3$ se escapa hacia arriba, y $\ell_4$ y $\ell_5$ quedan por debajo.
+Además, los puntos se apartan de la recta unas \clave{catorce veces} más de lo que permiten sus
+barras. Aun así, $k_1=\SI{1,7 \pm 0,7}{\newton\per\meter}$.}{%
+«Catorce veces» $=\sqrt{\chi^{2}/\nu}=\sqrt{621/3}$. Es justo lo que señaló el profesor (P1, P2, P4).}
+
+\diapo{21}{17}{Frecuencia de modulación}{3'15'' -- 3'45''}{%
+Y ahora, nuestra favorita. \pausa{} $\omega_-$ frente a $\ell^{2}$: $R^{2}=\num{0,996}$ y, fijaos,
+\clave{todos los residuos tocan el cero} con sus barras. El ajuste ponderado da un $\chi^{2}$ mínimo
+de \num{1,6} con tres grados de libertad: la recta y las incertidumbres que asignamos a los nodos
+cuentan la misma historia. Resultado: $k_-=\SI{2,5 \pm 0,3}{\newton\per\meter}$, con solo un
+\SI{4}{\percent} de incertidumbre relativa.}{%
+El profesor lo destacó: «la que mejor sale, por una elección de errores muy buena» (P3).}
+
+\diapo{22}{18}{Frecuencia portadora}{3'45'' -- 4'00''}{%
+La portadora también da una recta y una ordenada compatible con $\omega_0$, pero sus residuos
+repiten el patrón de la contrafase: $\ell_3$ arriba, $\ell_4$ y $\ell_5$ abajo. Es el método
+menos preciso: $k_+=\SI{1,8 \pm 0,9}{\newton\per\meter}$.}{}
+
+\diapo{23}{19}{Constante del muelle}{4'00'' -- 4'30''}{%
+Juntos, los tres valores son \clave{compatibles al \SI{95}{\percent}}, aunque $k_1$ y $k_-$ por los
+pelos. ¿Por qué gana $\omega_-$? Pensad en cómo pesar un gato: subirse a la báscula con él en
+brazos y restar el propio peso, o pesarlo directamente. $\omega_1^{2}$ y $\omega_+$ son lo primero:
+miden péndulo más muelle, y $\omega_+$ apenas cambia un \SI{3}{\percent} de $\ell_1$ a $\ell_5$.
+$\omega_-$ es lo segundo: \clave{sin muelle valdría cero}, todo es acoplamiento.}{%
+$\omega_+=\omega_0+\omega_-$ exactamente (P11). Incertidumbres relativas típicas:
+\SIlist{13;4;15}{\percent}.}
+
+\diapo{24}{20}{Coherencia entre modos}{4'30'' -- 5'00''}{%
+¿Y por qué no coinciden del todo? Lo comprobamos cruzando modos: la $\omega_-$ del pulsante debe
+ser la semidiferencia de $\omega_1$ y $\omega_0$. Hasta $\ell_3$, encaja; \senala{zona ámbar} en
+$\ell_4$ y $\ell_5$, no. Los sospechosos son esos registros, sobre todo en contrafase: sin ellos,
+$\omega_1^{2}$ da \SI{2,8}{\newton\per\meter}, en línea con $k_-$. Por eso nos quedamos con
+\clave{$k=\SI{2,5 \pm 0,3}{\newton\per\meter}$}. Y para cerrar, David.}{%
+Sin $\ell_4$ y $\ell_5$: $R^{2}=\num{0,9991}$, $k=\SI{2,76 \pm 1,1}{\newton\per\meter}$ (un grado de libertad, P5).}
+
+\relevo{Paso a David}{«…Y para cerrar, David.» \ Él presenta las conclusiones y los aspectos a mejorar.}
+
+% =============================================================================
+\clearpage
+\parte{III}{Preguntas del tribunal}{Respuestas cortas para decir; «si insisten», para profundizar}
+% =============================================================================
+
+\begin{tcolorbox}[enhanced, colback=white, colframe=grisclaro, boxrule=0.6pt, sharp corners,
+                  left=10pt, right=10pt, top=7pt, bottom=7pt]
+\rotulo{Lo que nos comentó el profesor en el informe}\par\vspace{4pt}
+\small
+\begin{tabular}{@{}p{0.27\linewidth}@{\quad}p{0.67\linewidth}@{}}
+  \textbf{Ajuste de $\omega_-$} & El mejor en términos de $\chi^{2}$, «porque habéis hecho una
+  elección de errores muy buena»; los residuos tocan todos el cero. \\[3pt]
+  \textbf{Ajuste de $\omega_1^{2}$} & Bien por pintar los residuos; hay un punto que se escapa. En
+  $\chi^{2}$ reducido, los puntos están lejos de la recta: aunque suavicemos, la posición del pico
+  tiene más incertidumbre que la de la curva suavizada. \\[3pt]
+  \textbf{Fuentes de error} & Discutir los \SI{4}{\milli\second} es muy acertado; hemos
+  identificado y discutido bien los problemas de la práctica.
+\end{tabular}\par\vspace{3pt}
+{\footnotesize\color{grispizarra}Lo incorporamos en la exposición (residuos, $\chi^{2}$, «catorce veces») y
+lo desarrollamos en P1 a P4. Si sale el tema, es un punto a nuestro favor: ya lo hemos pensado.}
+\end{tcolorbox}
+
+\subsection*{\color{azulprof}Ajustes, residuos y \texorpdfstring{$\chi^{2}$}{chi2}}
+
+\pregunta{¿Qué es el $\chi^{2}$ reducido y qué valores os salen?}{%
+Es $\chi^{2}/\nu$, con $\chi^{2}=\sum_i(y_i-a\,x_i-b)^{2}/u_i^{2}$ y $\nu=N-2=3$. Mide cuánto se
+apartan los puntos de la recta \emph{en unidades de su propia barra}: si las incertidumbres son
+realistas, vale del orden de 1.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l c c c@{}}
+  \toprule
+   & $\chi^{2}$ & $\chi^{2}/\nu$ & dispersión $\approx\sqrt{\chi^{2}/\nu}$ \\
+  \midrule
+  $\omega_-$ (ponderado) & \num{1,6} & \num{0,5} & $<1$: barras honestas \\
+  $\omega_1^{2}$          & \num{621} & \num{207} & unas 14 veces la barra \\
+  $\omega_+$              & \num{138} & \num{46}  & unas 7 veces la barra \\
+  \bottomrule
+\end{tabular}
+\insisten un $\chi^{2}/\nu$ grande no invalida la recta ($R^{2}$ alto, ordenadas compatibles):
+dice que las barras de $\omega_1^{2}$ y $\omega_+$, que solo recogen la resolución temporal, se
+quedan cortas frente a errores que cambian de un registro a otro.}
+
+\pregunta{Si la resolución es de \SI{4}{\milli\second}, ¿por qué la posición del pico tiene más incertidumbre?}{%
+Porque un máximo es \clave{plano}: cerca de él,
+$\varphi\approx A\bigl(1-\tfrac12\omega^{2}\Delta t^{2}\bigr)$, así que un error $\varepsilon$ en la
+tensión desplaza el pico aparente
+\[\Delta t\approx\frac{1}{\omega}\sqrt{\frac{2\varepsilon}{A}} .\]
+Es el mismo razonamiento que usamos para los nodos, pero en la cresta.
+\insisten como orden de magnitud, si el ruido que sobrevive al suavizado fuese un \SI{1}{\percent}
+de la amplitud, con $\omega\approx\SI{3,2}{\radian\per\second}$ saldría
+$\Delta t\approx\SI{44}{\milli\second}$, diez veces más que \SI{4}{\milli\second}, y
+$u(T)\approx\sqrt2\,\Delta t/5\approx\SI{12}{\milli\second}$ en lugar de \SI{1,1}{\milli\second}.
+Eso encaja con el factor 7--14 del $\chi^{2}$. (Es una estimación: no medimos $\varepsilon$.)}
+
+\pregunta{¿Por qué el ajuste de $\omega_-$ sale tan bien?}{%
+Porque sus barras son \clave{realistas}: la incertidumbre de cada nodo es del orden de $T_+$, unos
+\SI{2}{\second}, y no la resolución del aparato. Esas barras ya incluyen la ambigüedad real de la
+medida, por eso $\chi^{2}/\nu\approx\num{0,5}$.
+\insisten como las barras van de \num{0,0008} a \SI{0,013}{\radian\per\second}, hicimos además el
+ajuste ponderado por $1/u_i^{2}$: la pendiente no cambia,
+$a=\SI{0,398 \pm 0,019}{\radian\per\second\per\meter\squared}$, y
+$k_-=\SI{2,5 \pm 0,4}{\newton\per\meter}$.}
+
+\pregunta{¿Qué punto se escapa en $\omega_1^{2}$, y por qué?}{%
+Visualmente, $\ell_3$, que queda por encima. Pero el verdadero problema son $\ell_4$ y $\ell_5$:
+quedan bajos y tiran de la recta hacia abajo, y por eso $\ell_3$ parece alto. Ajustando solo
+$\ell_1$ a $\ell_3$, $R^{2}=\num{0,9991}$ y $k\approx\SI{2,8}{\newton\per\meter}$.
+\insisten el periodo $T_1$ cambia solo \SI{0,009}{\second} de $\ell_3$ a $\ell_4$, frente a unos
+\SI{0,03}{\second} en los pasos anteriores. Prolongando la recta, esperaríamos
+\SIlist{1,845;1,794}{\second} para $\ell_4$ y $\ell_5$, y medimos \SIlist{1,882;1,845}{\second}.}
+
+\pregunta{¿Por qué $\ell_4$ y $\ell_5$ fallan?}{%
+No podemos asegurarlo. Candidatos: una colocación del muelle algo distinta entre registros (las
+pinzas se movían entre modos), amplitudes no tan pequeñas justo cuando el muelle trabaja más, o el
+muelle, que tiene masa y cuelga combado. La aproximación de acoplamiento débil, por sí sola, no
+basta para explicarlo.
+\insisten al quitar longitudes, $k_-$ apenas se mueve (\SIrange{2,35}{2,61}{\newton\per\meter}),
+mientras que $k_1$ y $k_+$ suben a unos \SIlist{2,8;3,1}{\newton\per\meter}: el problema está en
+los registros, no en el método de $\omega_-$.}
+
+\pregunta{En la diapositiva $b=\SI{10,15 \pm 0,12}{}$ y $\omega_0^{2}=\num{9,91}$. ¿Cómo que son compatibles?}{%
+En las tarjetas de ajuste, $a$ y $b$ llevan la incertidumbre \clave{típica}; la compatibilidad se
+juzga con la \clave{ampliada al \SI{95}{\percent}}, $U=t_{95,3}\,u$ con $t_{95,3}=\num{3,182}$:
+\[b=\SI{10,2 \pm 0,4}{}\ \text{vs}\ \num{9,91},\qquad
+  b=\SI{0,006 \pm 0,012}{}\ \text{vs}\ 0,\qquad
+  b=\SI{3,18 \pm 0,04}{}\ \text{vs}\ \num{3,148}.\]
+Las tres diferencias quedan dentro del intervalo.}
+
+\pregunta{¿Por qué $t$ de Student con tres grados de libertad?}{%
+Cinco puntos y dos parámetros: $\nu=N-2=3$. Como $k$ es proporcional a la pendiente, hereda su
+distribución, y Welch--Satterthwaite da $\nu_{\text{eff}}\approx3$ en los tres casos, porque la
+incertidumbre de $a$ domina sobre la de $I$ o $\omega_0$. Para $\omega_0$ (cuatro medidas) también
+$\nu=3$.}
+
+\subsection*{\color{azulprof}Teoría}
+
+\pregunta{¿Por qué $T_{\mathrm b}=\pi/\omega_-$ y no $2\pi/\omega_-$?}{%
+La amplitud es $\varphi_0|\sin\omega_-t|$: el valor absoluto se repite cada $\pi/\omega_-$. Entre dos
+nodos consecutivos hay un solo «lóbulo» de energía. Usar $2\pi/T_{\mathrm b}$ daría el doble de
+$\omega_-$.}
+
+\pregunta{¿Qué es la aproximación de acoplamiento débil y cuánto pesa?}{%
+$\omega_\pm$ son lineales en $\ell^{2}$ solo si $2k\ell^{2}/(mgL)\ll1$, lo que permite desarrollar la
+raíz de $\omega_1$. En nuestros datos ese cociente va de \num{0,035} ($\ell_1$) a \num{0,17}
+($\ell_5$), y el término despreciado en $\omega_-$ llega como mucho a un \SI{4}{\percent}: menor que
+la discrepancia de $\ell_4$ y $\ell_5$.}
+
+\pregunta{¿Por qué $I$ sale un poco menor que $mL^{2}$?}{%
+$I=mgL/\omega_0^{2}=\SI{0,990 \pm 0,012}{\kilogram\meter\squared}$ frente a
+\SI{1}{\kilogram\meter\squared}: la diferencia, \num{0,010}, es menor que la incertidumbre, así que
+son \clave{compatibles}. Lo coherente es que $T_0=\SI{1,996}{\second}$ sea un \SI{0,5}{\percent}
+menor que el del péndulo simple, \SI{2,006}{\second}.
+\insisten lo que medimos de verdad es $\omega_0^{2}=mgL/I$; al tomar $L=\SI{1}{\meter}$ nominal,
+cualquier pequeña diferencia en la posición real del centro de masas (la varilla también tiene
+masa) se traslada a $I$. Es una posible explicación, no algo que hayamos medido.}
+
+\pregunta{¿De verdad $\omega_+=\omega_0+\omega_-$?}{%
+Sí, exactamente, por definición: $\omega_\pm=(\omega_1\pm\omega_0)/2$, así que
+$\omega_+-\omega_-=\omega_0$. Por eso $\omega_+$ lleva el mismo efecto del muelle que $\omega_-$, pero
+\clave{sumado} a una frecuencia que no depende de $\ell$. Es el ejemplo del gato.}
+
+\pregunta{¿Por qué la contrafase es más rápida?}{%
+Porque el muelle suma su par recuperador al de la gravedad: el sistema es más rígido.
+$\omega_1^{2}=\omega_0^{2}+2k\ell^{2}/I$; el 2 aparece porque cada péndulo ve el muelle estirado por
+los dos.}
+
+\pregunta{¿Por qué depende de $\ell^{2}$ y no de $\ell$?}{%
+Un $\ell$ por el estiramiento del muelle, $\ell(\varphi_2-\varphi_1)$, y otro por el brazo de la
+fuerza al calcular el par: $\tau=k\ell^{2}(\varphi_2-\varphi_1)$.}
+
+\subsection*{\color{azulprof}Medida}
+
+\pregunta{¿De dónde salen los \SI{4}{\milli\second}?}{%
+Del muestreo: tras el suavizado, los instantes de los picos son múltiplos de \SI{4}{\milli\second}.
+Con seis máximos y cinco intervalos, $u(T)=\sqrt2\cdot\SI{4}{\milli\second}/5\approx\SI{1,1}{\milli\second}$.
+Como hemos visto (P2), es un \clave{límite inferior} de la incertidumbre real.}
+
+\pregunta{¿Y la incertidumbre de $\ell$? ¿Y el rozamiento?}{%
+La de $\ell$ (\SI{1}{\milli\meter}) es despreciable: $a_1\,u(\ell^{2})\lesssim
+\SI{0,005}{\radian\squared\per\second\squared}$, muy por debajo de la dispersión. El rozamiento no
+entra en el modelo: amortigua la pulsación y hace que los nodos no lleguen a cero, lo que complica
+localizarlos.}
+
+\pregunta{¿Qué mejoraríais?}{%
+Registrar los tres modos de cada longitud sin mover las pinzas, repetir la contrafase en $\ell_4$ y
+$\ell_5$, usar amplitudes menores y alargar los registros pulsantes para capturar más nodos. Y,
+siguiendo al profesor, asignar a cada pico una incertidumbre realista, no solo la resolución.}
+
+% =============================================================================
+\clearpage
+\parte{IV}{Chuleta de cifras}{Para tener a mano durante las preguntas}
+% =============================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l@{}}
+  \toprule
+  \textbf{Magnitud} & \textbf{Valor} & \textbf{Comentario} \\
+  \midrule
+  $\overline{T}_0$ & \SI{1,9960}{\second} & 4 medidas: \SIlist{2,0056;1,9904;1,9912;1,9968}{\second} \\
+  $\omega_0$ & \SI{3,148 \pm 0,018}{\radian\per\second} & al \SI{95}{\percent} \\
+  $I$ & \SI{0,990 \pm 0,012}{\kilogram\meter\squared} & compatible con $mL^{2}=\SI{1}{\kilogram\meter\squared}$ \\
+  $\ell$ & \SIrange{25}{65}{\centi\meter} & cinco valores, cada \SI{10}{\centi\meter} \\
+  \midrule
+  $\omega_1^{2}$: $a$, $b$, $R^{2}$ & \num{3,5 \pm 0,5}, \num{10,15 \pm 0,12}, \num{0,952} & $u$ típica; $\chi^{2}=621$ \\
+  $\omega_-$: $a$, $b$, $R^{2}$ & \num{0,398 \pm 0,014}, \num{0,006 \pm 0,004}, \num{0,996} & ponderado: $\chi^{2}=\num{1,6}$ \\
+  $\omega_+$: $a$, $b$, $R^{2}$ & \num{0,29 \pm 0,04}, \num{3,176 \pm 0,011}, \num{0,936} & $\chi^{2}=138$ \\
+  \midrule
+  $k_1=I a_1/2$ & \SI{1,7 \pm 0,7}{\newton\per\meter} & \SI{13}{\percent} relativa (típica) \\
+  $k_-=2mgL\,a_-/\omega_0$ & \SI{2,5 \pm 0,3}{\newton\per\meter} & \SI{4}{\percent}; \textbf{mejor estimación} \\
+  $k_+=2mgL\,a_+/\omega_0$ & \SI{1,8 \pm 0,9}{\newton\per\meter} & \SI{15}{\percent} \\
+  $k_1$ sin $\ell_4$, $\ell_5$ & \SI{2,76 \pm 1,1}{\newton\per\meter} & $R^{2}=\num{0,9991}$, un grado de libertad \\
+  \midrule
+  Compatibilidad & $k_1$--$k_+$: \num{0,3}$\sigma$ & $k_+$--$k_-$: \num{2,2}$\sigma$;\ \ $k_1$--$k_-$: \num{3,1}$\sigma$ (al límite) \\
+  $t_{95,3}$ & \num{3,182} & $\nu=N-2=3$ \\
+  $T_{\mathrm b}$ en $\ell_1$ & $\approx\SI{105}{\second}$ & por eso solo cabe una pulsación \\
+  $u(t_{\text{pico}})$ / $u(t_{\text{nodo}})$ & \SI{4}{\milli\second} / $\approx T_+\approx\SI{2}{\second}$ & unas 500 veces mayor \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\begin{aviso}{\faExclamationTriangle\ \ Dos detalles para no pillarnos los dedos}
+\begin{itemize}[leftmargin=12pt, itemsep=3pt, topsep=2pt]
+  \item En el informe (Observación de fuentes de error) decimos que la dispersión es «entre diez y
+        veinte veces» mayor de lo que explica la resolución. Con el $\chi^{2}$, sale unas
+        \textbf{14 veces} para $\omega_1^{2}$ y unas \textbf{7} para $\omega_+$. En el oral, mejor
+        «hasta unas catorce veces».
+  \item En las diapositivas de ajuste, $a$ y $b$ van con incertidumbre típica y $k$ con la
+        ampliada al \SI{95}{\percent}. Si nos preguntan por las ordenadas, contestar con los
+        intervalos al \SI{95}{\percent} (P6).
+\end{itemize}
+\end{aviso}
+
+\vspace{6pt}
+\begin{center}
+{\color{turquesa}\rule{1.6cm}{1.2pt}}\par\vspace{4pt}
+{\small\itshape\color{grispizarra}Respirar, mirar al tribunal y señalar la gráfica: los números ya están en la diapositiva.}
+\end{center}
+
+\end{document}
