@@ -389,6 +389,7 @@
 % =========================================================================
 % Valores calculados (scripts/analisis/gen.py)
 \input{tablas/valores}
+\input{tablas/ajustes}
 
 \begin{document}
 % --- PORTADA ----------------------------------------------------------------
@@ -399,7 +400,25 @@
 \setcounter{page}{1}
 
 \begin{abstract}
-\pend{Resumen pendiente de redactar.}
+Hemos estudiado el giróscopo de laboratorio, una rueda de radios de
+\SI{3}{\kilogram} apoyada en un único punto, y hemos medido su momento de inercia
+$I$ por dos caminos independientes. En el primero, medimos simultáneamente las
+velocidades angulares de rotación, $\omega$, y de precesión, $\Omega$, para dos
+posiciones del centro de masas por encima del punto de apoyo y dos por debajo.
+El producto $\Omega\omega$ crece linealmente con la distancia $d$ entre ambos
+puntos, con ordenada nula y el mismo comportamiento para los dos signos de $d$,
+como predice la aproximación giroscópica $\Omega=Mgd/(I\omega)$. De la
+pendiente obtenemos $I=(\vIUno\pm\vUIUno)\ \si{\kilogram\meter\squared}$ al
+\SI{95}{\percent}. En el segundo, hacemos oscilar la rueda como un péndulo
+físico con once masas añadidas en la llanta: el ajuste lineal de $T^{2}$ frente
+a $1/m$ da $I=(\vIDosR\pm\vUIDos)\ \si{\kilogram\meter\squared}$, un
+\SI{\vdifRel}{\percent} menor e incompatible con el anterior. Su ordenada en el
+origen, más del doble de la esperada, y la curvatura sistemática de los residuos
+apuntan a un leve desequilibrio de la propia rueda. Al incluirlo en el modelo,
+el péndulo da $I=(\vIMod\pm\vUIMod)\ \si{\kilogram\meter\squared}$, compatible
+con la precesión. Completamos el estudio con una simulación numérica de la
+nutación que ilustra por qué conviene hacer girar la rueda deprisa y ladearla
+con suavidad.
 \end{abstract}
 
 \maketitle
@@ -456,11 +475,33 @@ La barrera de luz, colocada sobre la llanta, cuenta las interrupciones del haz
 mientras la rueda gira y permite obtener la velocidad angular de rotación con
 el contador digital (\cref{fig:auxiliar}).
 
-\begin{pendientebox}[Montaje]
-Completar con los detalles de nuestra sesión: posición de la barrera de luz,
-cómo se modifica la distancia $d$ entre el punto de apoyo y el centro de masas,
-y montaje del giróscopo como péndulo.
-\end{pendientebox}
+El montaje admite tres configuraciones, una para cada parte de la práctica:
+\begin{itemize}
+  \item \textbf{Posición del centro de masas.} La horquilla, con la rueda, va
+        unida al rodamiento, que puede desplazarse a lo largo del eje y fijarse
+        con el anillo de cierre. Así cambiamos la distancia $s$ entre el extremo
+        superior del eje y el anillo y, con ella, la posición del centro de masas
+        respecto de la ranura del eje que descansa sobre la varilla, a
+        $s_0=\SI{3.760}{\centi\meter}$ del extremo. Ambas distancias se miden con
+        el calibre y $d=s-s_0$ puede ser positiva (centro de masas por encima del
+        punto de apoyo) o negativa (por debajo). Elegimos dos valores de cada
+        signo.
+  \item \textbf{Rotación y precesión.} Con la rueda casi horizontal, le
+        imprimimos un giro enérgico con la mano y ladeamos el eje con suavidad. La
+        barrera de luz, sostenida a mano junto a la llanta, se coloca de modo que
+        los radios atraviesen el haz, y el contador, en modo de frecuencia, indica
+        el número $N$ de interrupciones por segundo; como la rueda tiene
+        $n_r=18$ radios, $\omega=2\pi N/n_r$. Anotamos la lectura al empezar y al
+        terminar cada medida, y con el cronómetro medimos el tiempo que tarda el
+        eje en dar una o varias vueltas completas alrededor de la vertical.
+  \item \textbf{El giróscopo como péndulo.} Fijamos el eje de simetría en
+        horizontal sobre el soporte, de forma que la rueda pueda girar libremente
+        a su alrededor como un péndulo, y colocamos de una en una hasta once pesas
+        de \SI{49.8}{\gram} en el punto más bajo de la llanta, a una distancia
+        $R=D/2$ del eje. Para cada masa, desviamos ligeramente la rueda y
+        cronometramos dos veces tres oscilaciones completas. El diámetro $D$ se
+        mide con la regla milimetrada y las pesas, con la balanza.
+\end{itemize}
 
 % --- Fotografía rotulada del montaje ---------------------------------------------
 \begin{figure}[!htbp]
@@ -573,45 +614,6 @@ motivos para la esperanza: en el caso en el que la velocidad de rotación es
 mucho mayor que la de precesión y la de nutación, podemos establecer una
 simple relación entre ellas.
 
-\subsection{Sistema de coordenadas y ecuación del movimiento}\label{sec:ecuacion}
-Podemos comenzar primero, como buenos estudiantes de segundo año, estableciendo
-el sistema de coordenadas más adecuado para este caso. Elegimos obviamente,
-debido a la geometría de nuestro problema, un sistema de coordenadas
-esféricas, de tal modo que podemos definir vectores en función de los vectores
-de la base $\{\er,\et,\ep\}$. Por ejemplo, como muy bien sabemos, el vector de
-posición para un punto de referencia dado del giróscopo será
-\begin{equation}\label{eq:posicion}
-  \bm{r}=r\,\er
-  =r\sin\theta\left(\cos\phi\,\hat{\bm{\imath}}+\sin\phi\,\hat{\bm{\jmath}}\right)
-   +r\cos\theta\,\hat{\bm{k}} .
-\end{equation}
-
-En particular, si nos centramos en el giróscopo, podemos partir de la ecuación
-dinámica del sólido rígido:
-\begin{equation}\label{eq:dinamica}
-  \bm{\tau}=\frac{\dif\bm{J}}{\dif t},
-\end{equation}
-siendo $\bm{\tau}$ el momento de las fuerzas externas y $\bm{J}$ el momento
-angular del cuerpo que se estudia. Si consideramos el punto de apoyo del sólido
-como nuestro origen, la única fuerza que genera un momento de fuerzas externo
-es el peso. Con lo cual, tal y como se aprecia en la
-\figpanel{fig:movimientos}{b}, el momento de fuerzas externas será
-\begin{equation}\label{eq:momento}
-  \bm{\tau}=Mgd\sin\theta\,\ep ,
-\end{equation}
-donde definimos $d$ como la distancia desde el punto de apoyo del giróscopo de
-masa $M$ a su centro de masas, y $g$ como la aceleración debida a la gravedad.
-
-Además, como el giróscopo rota más rápidamente que precesiona, y con velocidad
-angular $\omega$ alrededor de su eje de simetría, podemos aproximar el momento
-angular $\bm{J}$ como:
-
-\begin{pendientebox}[Fundamentos teóricos]
-Continuar: expresión de $\bm{J}$, su derivada, comparación de componentes con
-la \cref{eq:momento} y relación entre $\Omega$ y $\omega$. Péndulo físico:
-periodo de las pequeñas oscilaciones y expresión de $I$.
-\end{pendientebox}
-
 \begin{figure}[!htbp]
 \centering
 \begin{subfigure}[b]{0.49\textwidth}\centering
@@ -712,6 +714,345 @@ $(\theta,\phi)$, con la base local $\{\er,\et,\ep\}$; el
 peso $M\bm{g}$ actúa en él.}
 \label{fig:movimientos}
 \end{figure}
+
+\subsection{Sistema de coordenadas y ecuación del movimiento}\label{sec:ecuacion}
+Podemos comenzar primero, como buenos estudiantes de segundo año, estableciendo
+el sistema de coordenadas más adecuado para este caso. Elegimos obviamente,
+debido a la geometría de nuestro problema, un sistema de coordenadas
+esféricas, de tal modo que podemos definir vectores en función de los vectores
+de la base $\{\er,\et,\ep\}$. Por ejemplo, como muy bien sabemos, el vector de
+posición para un punto de referencia dado del giróscopo será
+\begin{equation}\label{eq:posicion}
+  \bm{r}=r\,\er
+  =r\sin\theta\left(\cos\phi\,\hat{\bm{\imath}}+\sin\phi\,\hat{\bm{\jmath}}\right)
+   +r\cos\theta\,\hat{\bm{k}} .
+\end{equation}
+
+En particular, si nos centramos en el giróscopo, podemos partir de la ecuación
+dinámica del sólido rígido:
+\begin{equation}\label{eq:dinamica}
+  \bm{\tau}=\frac{\dif\bm{J}}{\dif t},
+\end{equation}
+siendo $\bm{\tau}$ el momento de las fuerzas externas y $\bm{J}$ el momento
+angular del cuerpo que se estudia. Si consideramos el punto de apoyo del sólido
+como nuestro origen, la única fuerza que genera un momento de fuerzas externo
+es el peso. Con lo cual, tal y como se aprecia en la
+\figpanel{fig:movimientos}{b}, el momento de fuerzas externas será
+\begin{equation}\label{eq:momento}
+  \bm{\tau}=Mgd\sin\theta\,\ep ,
+\end{equation}
+donde definimos $d$ como la distancia desde el punto de apoyo del giróscopo de
+masa $M$ a su centro de masas, y $g$ como la aceleración debida a la gravedad.
+
+Además, como el giróscopo rota más rápidamente que precesiona, y con velocidad
+angular $\omega$ alrededor de su eje de simetría, podemos aproximar el momento
+angular $\bm{J}$ como:
+
+\begin{equation}\label{eq:J}
+  \bm{J}\simeq I\omega\,\er ,
+\end{equation}
+siendo $I$ el momento de inercia de la rueda respecto de su eje de simetría
+$z'$. Dicho de otro modo: todo el momento angular «vive» en el eje, y
+despreciamos la pequeña contribución que aporta la propia precesión (volveremos
+sobre esta letra pequeña en la \cref{obs:validez}).
+
+Ahora bien, en esféricas los vectores de la base no están quietos: viajan con
+el eje. Derivando la \cref{eq:J} y usando que
+$\dot{\hat{\bm e}}_r=\dot\theta\,\et+\dot\phi\sin\theta\,\ep$, obtenemos
+\begin{equation}\label{eq:dJ}
+  \frac{\dif\bm{J}}{\dif t}=I\dot\omega\,\er
+  +I\omega\left(\dot\theta\,\et+\dot\phi\sin\theta\,\ep\right).
+\end{equation}
+Basta igualar componente a componente con la \cref{eq:momento} para que la
+física caiga por su propio peso (nunca mejor dicho):
+\begin{itemize}
+  \item según $\er$: $I\dot\omega=0$. La rotación es uniforme; el peso no frena
+        la rueda;
+  \item según $\et$: $I\omega\dot\theta=0$. El ángulo $\theta$ no cambia: no hay
+        nutación y, por sorprendente que parezca, el eje \emph{no cae};
+  \item según $\ep$: $I\omega\,\dot\phi\sin\theta=Mgd\sin\theta$, que es la
+        relación que buscábamos.
+\end{itemize}
+
+\begin{resultado}[precesión giroscópica]\label{res:precesion}
+Si la rueda gira suficientemente rápido, su eje precesiona alrededor de la
+vertical con velocidad angular
+\begin{equation}\label{eq:precesion}
+  \Omega\equiv\dot\phi=\frac{Mgd}{I\omega}
+  \qquad\Longleftrightarrow\qquad
+  \Omega\,\omega=\frac{Mg}{I}\,d .
+\end{equation}
+\end{resultado}
+
+Tres detalles de esta expresión merecen una pausa:
+\begin{enumerate}
+  \item \textbf{No depende de $\theta$.} El $\sin\theta$ se cancela: la rueda
+        precesiona al mismo ritmo esté casi vertical o muy inclinada.
+  \item \textbf{$\Omega\propto1/\omega$.} Cuanto más rápido gira la rueda, más
+        despacio precesiona. Un giróscopo veloz es, literalmente, más
+        «terco».
+  \item \textbf{El signo lo pone $d$.} Si el centro de masas queda por debajo del
+        punto de apoyo ($d<0$), el momento del peso se invierte y la precesión
+        cambia de sentido.
+\end{enumerate}
+En consecuencia, si representamos $\Omega\omega$ frente a $d$ con ambos signos,
+debemos obtener una única recta que pasa por el origen y cuya pendiente es
+$Mg/I$: es justo la gráfica de la \cref{sec:res-precesion}.
+
+\paragraph{La intuición: el par empuja al momento angular de lado.}
+La \cref{fig:par} ofrece una lectura sin componentes de la
+\cref{eq:precesion}. En un intervalo $\dif t$ el momento angular cambia en
+$\dif\bm{J}=\bm{\tau}\,\dif t$, un vector \emph{horizontal y perpendicular} a
+$\bm J$. El peso no consigue tumbar el eje: lo único que logra es hacer girar
+$\bm J$ alrededor de la vertical, sin cambiar su módulo, un ángulo
+\begin{equation}\label{eq:dphi}
+  \dif\phi=\frac{\lvert\dif\bm J\rvert}{J\sin\theta}
+  =\frac{Mgd\sin\theta\,\dif t}{I\omega\sin\theta}
+  \quad\Longrightarrow\quad
+  \Omega=\frac{\dif\phi}{\dif t}=\frac{Mgd}{I\omega}.
+\end{equation}
+El momento angular persigue al par, y este, que gira con él, nunca se deja
+alcanzar.
+
+\begin{figure}[!htbp]
+\centering
+\vista{68}{118}%
+\begin{tikzpicture}[tdplot_main_coords, scale=1.1, >={Stealth[length=5.5pt]},
+    vec/.style={line width=1.2pt, ->}]
+  % J(t) en azimut \ph (delante, a la izquierda) y J(t+dt) en \ph+\dph (delante, a la derecha)
+  \def\th{40}\def\ph{-5}\def\dphi{55}\def\Lj{3.5}
+  \basegiro{\th}{\ph}
+  \coordinate (O) at (0,0,0);
+  \pgfmathsetmacro{\hc}{\Lj*cos(\th)}\pgfmathsetmacro{\rc}{\Lj*sin(\th)}
+  \coordinate (Hc) at (0,0,\hc);
+  \coordinate (J1) at ({\rc*cos(\ph)},{\rc*sin(\ph)},{\hc});
+  \coordinate (J2) at ({\rc*cos(\ph+\dphi)},{\rc*sin(\ph+\dphi)},{\hc});
+  % superficie del cono barrida entre t y t+dt
+  \fill[azulfondo] (O) -- plot[domain=\ph:\ph+\dphi, samples=24, variable=\t] ({\rc*cos(\t)},{\rc*sin(\t)},{\hc}) -- cycle;
+  % circunferencia de precesión: detrás discontinua, delante continua
+  \circh{\hc}{\rc}{grispizarra!75, line width=0.5pt}{grispizarra!35, densely dashed, line width=0.45pt}
+  % generatrices del cono (contorno aparente)
+  \draw[grispizarra!40, line width=0.35pt] (O) -- ({\rc*cos(\vP)},{\rc*sin(\vP)},{\hc});
+  \draw[grispizarra!40, line width=0.35pt] (O) -- ({\rc*cos(\vP+180)},{\rc*sin(\vP+180)},{\hc});
+  % eje vertical
+  \draw[grispizarra, densely dashed, line width=0.5pt] (0,0,-0.45) -- (0,0,4.1)
+    node[anchor=south, text=grispizarra, inner sep=2pt] {$z$};
+  % radios horizontales y ángulo dphi
+  \draw[grispizarra!70, line width=0.35pt] (Hc) -- (J1);
+  \draw[grispizarra!70, line width=0.35pt] (Hc) -- (J2);
+  \draw[azulpetroleo, line width=0.6pt, ->] plot[domain=\ph+4:\ph+\dphi-4, samples=20, variable=\t] ({0.9*cos(\t)},{0.9*sin(\t)},{\hc});
+  \node[text=azulpetroleo, font=\small, anchor=south, inner sep=2pt] at ({0.9*cos(\ph+\dphi/2)},{0.9*sin(\ph+\dphi/2)},{\hc}) {$\dif\phi$};
+  % theta
+  \tdplotsetthetaplanecoords{\ph}
+  \tdplotdrawarc[tdplot_rotated_coords, azulprof, line width=0.5pt]{(0,0,0)}{0.85}{0}{\th}{}{}
+  \node[text=azulprof] at ({1.12*sin(\th/2)*cos(\ph)},{1.12*sin(\th/2)*sin(\ph)},{1.12*cos(\th/2)}) {$\theta$};
+  % peso en el centro de masas
+  \coordinate (C) at ({1.6*\erx},{1.6*\ery},{1.6*\erz});
+  \draw[vec, grispizarra, line width=1.0pt] (C) -- ++(0,0,-0.9) node[anchor=east, inner sep=2pt, text=grispizarra] {$M\bm g$};
+  % J(t) y J(t+dt)
+  \draw[vec, azulprof!40] (O) -- (J2);
+  \draw[vec, azulprof] (O) -- (J1);
+  \fill[azulprof] (C) circle (1.6pt);
+  \node[anchor=east, text=grispizarra, font=\footnotesize, inner sep=3pt] at (C) {CM};
+  \node[anchor=east, text=azulprof, inner sep=3pt] at (J1) {$\bm J(t)$};
+  \node[anchor=west, text=azulprof!60, inner sep=3pt, fill=white, fill opacity=0.8, text opacity=1] at (J2) {$\bm J(t+\dif t)$};
+  % dJ = tau dt
+  \draw[vec, acento, line width=1.05pt, shorten >=1pt] (J1) -- (J2);
+  \node[text=acento, font=\small, anchor=north, inner sep=4pt, fill=white, fill opacity=0.8, text opacity=1, rounded corners=1pt] at ($(J1)!0.3!(J2)$) {$\dif\bm J=\bm\tau\,\dif t$};
+  % momento del peso en O, paralelo a dJ
+  \draw[vec, acento!85, line width=1.0pt] (O) -- ++({-1.25*sin(\ph+\dphi/2)},{1.25*cos(\ph+\dphi/2)},0)
+    node[anchor=south west, inner sep=1pt, text=acento] {$\bm\tau$};
+  % precesión
+  \tdplotdrawarc[azulprof, line width=0.85pt, ->]{(0,0,3.85)}{0.38}{-40}{250}{}{}
+  \node[text=azulprof] at ($(0,0,3.85)+({0.72*\hx},{0.72*\hy},0)$) {$\Omega$};
+  \fill[white] (O) circle (1.8pt); \draw[azulprof, line width=0.6pt] (O) circle (1.8pt);
+  \node[anchor=north, text=azulprof, inner sep=4pt] at (O) {$O$};
+\end{tikzpicture}
+\caption{Por qué el giróscopo no cae. El momento del peso, $\bm\tau$, es
+horizontal y perpendicular a $\bm J$; en un tiempo $\dif t$ añade a
+$\bm J$ el incremento $\dif\bm J=\bm\tau\,\dif t$, que lo hace girar un ángulo
+$\dif\phi$ alrededor de la vertical sin cambiar su módulo ni su inclinación
+$\theta$. El extremo de $\bm J$ recorre así la circunferencia del cono de
+precesión con velocidad angular $\Omega=Mgd/(I\omega)$.}
+\label{fig:par}
+\end{figure}
+
+\begin{observacion}[validez de la aproximación]\label{obs:validez}
+La \cref{eq:J} ignora el momento angular asociado a la propia precesión. El
+tratamiento exacto de la precesión estacionaria de un sólido simétrico con un
+punto fijo~\cite{GOLDSTEIN,TAYLOR-CM} conduce a
+\begin{equation}\label{eq:exacta}
+  Mgd=\Omega\,I\omega_3-I_\perp\,\Omega^{2}\cos\theta ,
+\end{equation}
+donde $\omega_3$ es la componente total de la velocidad angular según $z'$ e
+$I_\perp$ el momento de inercia del conjunto respecto de un eje horizontal que
+pasa por $O$. El segundo término es el que hemos despreciado; frente al primero
+pesa del orden de $(I_\perp/I)(\Omega/\omega)\cos\theta$. En nuestras medidas
+$\lvert\Omega\rvert/\omega\leq\SI{\vmaxOw}{\percent}$, de modo que la
+\cref{eq:precesion} es una buena aproximación, aunque no un dogma.
+\end{observacion}
+
+\subsection{La nutación: el temblor que intentamos evitar}\label{sec:nutacion}
+La precesión pura de la \cref{eq:precesion} exige unas condiciones iniciales
+muy concretas: que el eje arranque ya precesionando a la velocidad adecuada. Si,
+por ejemplo, lo soltamos en reposo, el peso empieza a tumbarlo; al caer, el
+eje gana velocidad de precesión, se pasa de frenada y remonta, y así una y otra
+vez. El resultado es un cabeceo del eje superpuesto a la precesión: la
+\emph{nutación}. Para un giróscopo rápido, la teoría del sólido
+rígido~\cite{GOLDSTEIN} predice que
+\begin{equation}\label{eq:nutacion}
+  \omega_{\mathrm{nut}}\simeq\frac{I\omega}{I_\perp},\qquad
+  \Delta\theta\simeq\frac{2MgdI_\perp\sin\theta_0}{(I\omega)^{2}},\qquad
+  \overline{\Omega}\simeq\frac{Mgd}{I\omega},
+\end{equation}
+es decir, la nutación es tanto más rápida y \emph{tanto más pequeña} (como
+$1/\omega^{2}$) cuanto más deprisa gira la rueda, mientras que la precesión
+media es la de la \cref{eq:precesion}. De ahí el procedimiento del
+guion~\cite{GUION-P5}: imprimir a la rueda una rotación enérgica y ladear el
+eje con suavidad, acompañándolo, para que el temblor sea imperceptible.
+
+La \cref{fig:nutacion} muestra el abanico de posibilidades. La hemos obtenido
+integrando numéricamente las ecuaciones de Euler--Lagrange del sólido simétrico
+con un punto fijo para cuatro condiciones iniciales distintas; la rotación es
+deliberadamente lenta ($\omega=\SI{\vsimW}{\radian\per\second}$) para que la
+nutación se vea a simple vista.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=4 by 1, horizontal sep=0.25cm},
+  width=0.305\textwidth, height=0.305\textwidth, axis equal image,
+  xmin=-0.98, xmax=0.98, ymin=-0.98, ymax=0.98,
+  hide axis, clip=false]
+\nextgroupplot[title={\footnotesize Soltado en reposo}, title style={yshift=-3pt, text=azulprof}]
+  \addplot[grispizarra!35, line width=0.4pt, domain=0:360, samples=90] ({sin(50)*cos(x)},{sin(50)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(30)*cos(x)},{sin(30)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(70)*cos(x)},{sin(70)*sin(x)});
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(-0.06,0) (0.06,0)};
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(0,-0.06) (0,0.06)};
+  \addplot[azulpetroleo, line width=0.7pt, line join=round] table[x=x, y=y] {datos/nut-reposo.dat};
+  \addplot[only marks, mark=*, mark size=1.5pt, azulprof, mark options={fill=white, line width=0.6pt}] coordinates {({sin(50)},0)};
+\nextgroupplot[title={\footnotesize Empujón hacia atrás}, title style={yshift=-3pt, text=azulprof}]
+  \addplot[grispizarra!35, line width=0.4pt, domain=0:360, samples=90] ({sin(50)*cos(x)},{sin(50)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(30)*cos(x)},{sin(30)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(70)*cos(x)},{sin(70)*sin(x)});
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(-0.06,0) (0.06,0)};
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(0,-0.06) (0,0.06)};
+  \addplot[azulpetroleo, line width=0.7pt, line join=round] table[x=x, y=y] {datos/nut-bucles.dat};
+  \addplot[only marks, mark=*, mark size=1.5pt, azulprof, mark options={fill=white, line width=0.6pt}] coordinates {({sin(50)},0)};
+\nextgroupplot[title={\footnotesize Empujón hacia delante}, title style={yshift=-3pt, text=azulprof}]
+  \addplot[grispizarra!35, line width=0.4pt, domain=0:360, samples=90] ({sin(50)*cos(x)},{sin(50)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(30)*cos(x)},{sin(30)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(70)*cos(x)},{sin(70)*sin(x)});
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(-0.06,0) (0.06,0)};
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(0,-0.06) (0,0.06)};
+  \addplot[azulpetroleo, line width=0.7pt, line join=round] table[x=x, y=y] {datos/nut-ondas.dat};
+  \addplot[only marks, mark=*, mark size=1.5pt, azulprof, mark options={fill=white, line width=0.6pt}] coordinates {({sin(50)},0)};
+\nextgroupplot[title={\footnotesize Precesión pura}, title style={yshift=-3pt, text=azulprof}]
+  \addplot[grispizarra!35, line width=0.4pt, domain=0:360, samples=90] ({sin(50)*cos(x)},{sin(50)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(30)*cos(x)},{sin(30)*sin(x)});
+  \addplot[grispizarra!30, line width=0.35pt, densely dotted, domain=0:360, samples=90] ({sin(70)*cos(x)},{sin(70)*sin(x)});
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(-0.06,0) (0.06,0)};
+  \addplot[grispizarra!50, line width=0.3pt] coordinates {(0,-0.06) (0,0.06)};
+  \addplot[azulpetroleo, line width=0.7pt, line join=round] table[x=x, y=y] {datos/nut-pura.dat};
+  \addplot[only marks, mark=*, mark size=1.5pt, azulprof, mark options={fill=white, line width=0.6pt}] coordinates {({sin(50)},0)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Traza del extremo del eje de simetría vista desde arriba (proyección
+horizontal de $\er$) durante una vuelta de precesión, obtenida por integración
+numérica de las ecuaciones del movimiento con $I=\SI{0.15}{\kilogram\meter\squared}$,
+$I_\perp=\SI{0.09}{\kilogram\meter\squared}$, $Mgd=\SI{1.0}{\newton\meter}$,
+$\omega=\SI{\vsimW}{\radian\per\second}$ y $\theta_0=\SI{\vsimTh}{\degree}$
+(círculo blanco: posición inicial; circunferencias grises:
+$\theta=\SIlist{30;50;70}{\degree}$). Según el empujón inicial, la nutación
+dibuja cúspides, bucles u ondas; solo con la velocidad de precesión exacta el
+eje recorre una circunferencia limpia.}
+\label{fig:nutacion}
+\end{figure}
+
+\subsection{El giróscopo como péndulo físico}\label{sec:pendulo-teoria}
+Para tener un segundo valor de $I$ con el que contrastar el primero, cambiamos
+de papel a la rueda: con su eje de simetría horizontal y fijo, añadimos una
+masa $m$ en la llanta, a una distancia $R$ del eje (\cref{fig:pendulo-esquema}).
+Si la rueda está bien equilibrada, el único momento recuperador es el del peso
+de esa masa, $-mgR\sin\varphi$, y la segunda ley de Newton para la rotación
+alrededor del eje da
+\begin{equation}\label{eq:pendulo-ec}
+  \left(I+mR^{2}\right)\ddot\varphi=-mgR\sin\varphi
+  \;\simeq\;-mgR\,\varphi ,
+\end{equation}
+donde la última igualdad vale para pequeñas oscilaciones. Es un oscilador
+armónico de periodo
+\begin{equation}\label{eq:periodo}
+  T=2\pi\sqrt{\frac{I+mR^{2}}{mgR}}
+  \qquad\Longrightarrow\qquad
+  T^{2}=\frac{4\pi^{2}I}{gR}\,\frac{1}{m}+\frac{4\pi^{2}R}{g}.
+\end{equation}
+
+\begin{resultado}[péndulo]\label{res:pendulo}
+$T^{2}$ es lineal en $1/m$: la pendiente, $4\pi^{2}I/(gR)$, da el momento de
+inercia, y la ordenada en el origen debe valer $4\pi^{2}R/g$, lo que permite
+comprobar el modelo. Para una sola masa,
+$I=mR\left(gT^{2}/4\pi^{2}-R\right)$~\cite{GUION-P5}.
+\end{resultado}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>={Stealth[length=5pt]}, scale=1.0]
+  \def\Rr{2.1}\def\ang{24}
+  % posición de equilibrio (atenuada)
+  \draw[grispizarra!45, densely dashed, line width=0.45pt] (0,0) -- (0,-\Rr-0.5);
+  % rueda girada un ángulo phi
+  \begin{scope}[rotate=\ang]
+    \foreach \k in {0,20,...,340}{\draw[grispizarra!50, line width=0.3pt] (\k:0.32) -- (\k+8:\Rr-0.06);}
+    \draw[azulprof, line width=1.6pt] (0,0) circle (\Rr);
+    \draw[azulclaro, line width=0.45pt] (0,0) circle (\Rr-0.1);
+    \draw[azulacero, line width=0.9pt] (0,0) circle (0.32);
+    \draw[azulprof, line width=0.7pt] (0,-0.32) -- (0,-\Rr);
+    \coordinate (m) at (0,-\Rr);
+    \coordinate (Rlab) at (0.0,-0.68*\Rr);
+  \end{scope}
+  \node[text=azulprof, anchor=west, inner sep=4pt] at (Rlab) {$R$};
+  % ángulo phi entre la vertical y el radio de la masa
+  \draw[azulpetroleo, line width=0.6pt, ->] (-90:1.05) arc[start angle=-90, end angle=-90+\ang, radius=1.05];
+  \node[text=azulpetroleo] at (-90+\ang/2:1.35) {$\varphi$};
+  % masa y su peso
+  \fill[acento] (m) circle (3.3pt);
+  \node[anchor=north west, text=acento, inner sep=4pt] at (m) {$m$};
+  \draw[->, line width=1.1pt, grispizarra] (m) -- ++(0,-1.0) node[anchor=north, inner sep=1.5pt] {$m\bm g$};
+  % oscilación
+  \draw[azulacero, line width=0.7pt, <->] (-140:\Rr+0.35) arc[start angle=-140, end angle=-105, radius=\Rr+0.35];
+  % eje horizontal, perpendicular al papel
+  \fill[white] (0,0) circle (2.2pt); \draw[azulprof, line width=0.6pt] (0,0) circle (2.2pt);
+  \fill[azulprof] (0,0) circle (0.8pt);
+  \draw[grispizarra!70, line width=0.35pt] (0.08,0.08) -- (1.0,1.0) -- (\Rr+0.25,1.0);
+  \node[anchor=south west, text=grispizarra, font=\footnotesize, inner sep=2pt, align=left] at (\Rr+0.25,1.0)
+    {eje $z'$, horizontal\\[-1pt] y perpendicular al papel};
+\end{tikzpicture}
+\caption{El giróscopo como péndulo físico, separado un ángulo $\varphi$ del
+equilibrio (trazo discontinuo). Con el eje de simetría horizontal, una masa $m$
+fijada en la llanta, a una distancia $R$ del eje, desplaza el
+centro de masas del conjunto y convierte la rueda en un péndulo que oscila
+alrededor de $z'$ con momento de inercia $I+mR^{2}$.}
+\label{fig:pendulo-esquema}
+\end{figure}
+
+\begin{observacion}[una rueda imperfecta]\label{obs:desequilibrio}
+La \cref{eq:periodo} supone que el centro de masas de la propia rueda está
+exactamente sobre el eje. Si está desplazado una pequeña distancia $e$ (una
+rueda real nunca está perfectamente equilibrada), su peso añade un momento
+recuperador y el periodo pasa a ser
+\begin{equation}\label{eq:periodo-eps}
+  T^{2}=\frac{4\pi^{2}\left(I+mR^{2}\right)}{g\left(mR+\varepsilon\right)},
+  \qquad \varepsilon\equiv M_{\mathrm{r}}\,e ,
+\end{equation}
+con $M_{\mathrm{r}}$ la masa de la rueda. Para masas grandes ($mR\gg\varepsilon$)
+se recupera la \cref{eq:periodo}, pero con las masas pequeñas $T^{2}$ crece más
+despacio de lo previsto y la relación con $1/m$ deja de ser una recta.
+\end{observacion}
+
+
 
 \ornamento
 
@@ -892,37 +1233,273 @@ $u(T)=\valuT\ \si{\second}$.}
 \end{table}
 
 \subsection{Momento de inercia a partir de la precesión}\label{sec:res-precesion}
-\begin{pendientebox}[Cuestión 1]
-Representación de $\Omega\omega$ frente a $d$ (con $d>0$ y $d<0$), ajuste
-lineal con sus parámetros e incertidumbres, pendiente $Mg/I$ y momento de
-inercia con su intervalo de confianza al \SI{95}{\percent}.
-\end{pendientebox}
+La \cref{fig:precesion} representa $\Omega\omega$ frente a $d$ para las ocho
+medidas de la \cref{tab:precesion}, junto con la recta de mínimos cuadrados
+(\cref{eq:uajuste}) y su banda de confianza al \SI{95}{\percent}. Debajo, los
+residuos $r_i=y_i-(a\,d_i+b)$ con sus barras.
 
 \begin{figure}[!htbp]
 \centering
-\huecofigura{Gráfica: $\Omega\omega$ frente a $d$, con la recta de ajuste.}
-\caption{\pendiente{Pie de figura.}}
+\begin{tikzpicture}
+\begin{groupplot}[datos,
+  group style={group size=1 by 2, vertical sep=0.32cm, x descriptions at=edge bottom},
+  width=0.86\textwidth, xmin=-3.2, xmax=5.6, xtick={-3,-2,...,5},
+  xlabel={Distancia del centro de masas al punto de apoyo, $d$ (\si{\centi\meter})},
+  error bars/error bar style={line width=0.5pt},
+  error bars/error mark options={rotate=90, mark size=1.7pt, line width=0.5pt}]
+\nextgroupplot[height=0.56\textwidth, ymin=-6.5, ymax=11.5, ytick={-6,-4,...,10},
+  ylabel={$\Omega\omega$ (\si{\radian\squared\per\second\squared})},
+  legend to name=leyprec, legend columns=4,
+  legend style={/tikz/every even column/.append style={column sep=10pt}}]
+  % ejes que pasan por el origen
+  \addplot[grispizarra!50, line width=0.4pt, forget plot] coordinates {(-3.2,0) (5.6,0)};
+  \addplot[grispizarra!50, line width=0.4pt, forget plot] coordinates {(0,-6.5) (0,11.5)};
+  % banda de confianza y recta
+  \addplot[name path=lo, draw=none, forget plot] table[x=d, y=lo] {datos/prec-recta.dat};
+  \addplot[name path=hi, draw=none, forget plot] table[x=d, y=hi] {datos/prec-recta.dat};
+  \addplot[azulclaro!55, forget plot] fill between[of=lo and hi];
+  \addplot[area legend, fill=azulclaro!55, draw=azulclaro] coordinates {(0,0)};
+  \addplot[azulacero, line width=0.9pt] table[x=d, y=y] {datos/prec-recta.dat};
+  % datos
+  \addplot[puntoA, error bars/.cd, y dir=both, y explicit] table[x=dj, y=P, y error=uP] {datos/prec-pos.dat};
+  \addplot[puntoB, error bars/.cd, y dir=both, y explicit] table[x=dj, y=P, y error=uP] {datos/prec-neg.dat};
+  \legend{Banda al \SI{95}{\percent}, Ajuste lineal, {$d>0$: precesión en un sentido}, {$d<0$: sentido opuesto}}
+  % rótulos en las zonas vacías
+  \node[anchor=north west, align=left, font=\footnotesize, text=azulprof, inner sep=2pt]
+    at (axis cs:-3.0,11.0) {$\Omega\omega=a\,d+b$\\[1pt]
+      $a=(\vaUno\pm\vuaUno)\ \si{\radian\squared\per\second\squared\per\meter}$\\[1pt]
+      $b=(\vbUno\pm\vubUno)\ \si{\radian\squared\per\second\squared}$};
+  \node[anchor=south east, align=right, font=\footnotesize\itshape, text=grispizarra, inner sep=2pt]
+    at (axis cs:5.4,-6.0) {una sola recta para ambos signos de $d$:\\la precesión invierte su sentido};
+\nextgroupplot[height=0.25\textwidth, ymin=-1.0, ymax=1.0, ytick={-0.8,-0.4,0,0.4,0.8},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+  ylabel={$r_i$ (\si{\radian\squared\per\second\squared})}]
+  \addplot[azulacero, line width=0.6pt] coordinates {(-3.2,0) (5.6,0)};
+  \addplot[puntoA, error bars/.cd, y dir=both, y explicit] table[x=dj, y=res, y error=uP] {datos/prec-pos.dat};
+  \addplot[puntoB, error bars/.cd, y dir=both, y explicit] table[x=dj, y=res, y error=uP] {datos/prec-neg.dat};
+\end{groupplot}
+\end{tikzpicture}\\[3pt]
+\pgfplotslegendfromname{leyprec}
+\caption{Producto $\Omega\omega$ frente a $d$, con la recta de ajuste, su banda
+de confianza al \SI{95}{\percent} y, debajo, los residuos. Las barras son las
+incertidumbres típicas de $\Omega\omega$ (\cref{eq:uprod}); las de $d$
+($u(d)=\valud\ \si{\centi\meter}$) son invisibles a esta escala. Cada pareja de
+puntos con el mismo $d$ corresponde a dos rotaciones distintas de la rueda; para
+que sus barras no se solapen, se dibujan separados \SI{0.06}{\centi\meter} a
+cada lado de su valor.}
 \label{fig:precesion}
 \end{figure}
 
+\paragraph{Lo que dice la gráfica.}
+\begin{itemize}
+  \item \textbf{Una sola recta para ambos signos de $d$.} Los puntos con $d>0$ y
+        $d<0$ caen sobre la misma recta: el cambio de sentido de la precesión al
+        pasar el centro de masas por debajo del punto de apoyo es exactamente
+        el que predice la \cref{eq:precesion}.
+  \item \textbf{Pasa por el origen.} $b=(\vbUno\pm\vubUno)\ \si{\radian\squared\per\second\squared}$,
+        es decir, $b=\vbUno\pm\vUbUno$ al \SI{95}{\percent}, compatible con cero, como
+        exige la teoría.
+  \item \textbf{Residuos sin estructura.} Se reparten a ambos lados del cero,
+        sin tendencia con $d$, y casi todos tocan el cero con su barra
+        ($\chi^{2}=\vchiUno$ para $\nu=6$). La dispersión dentro de cada pareja
+        refleja la incertidumbre de $\omega$, que domina la de $\Omega\omega$.
+  \item \textbf{Comprobación ponderada.} Con pesos $1/u_i^{2}$ se obtiene
+        $a=(\vaPond\pm\vuaPond)\ \si{\radian\squared\per\second\squared\per\meter}$
+        y $\chi^{2}/\nu=\vchinuPond$: las barras son coherentes con la
+        dispersión, y el momento de inercia no cambia
+        ($I=\vIPond\pm\vUIPond\ \si{\kilogram\meter\squared}$ al \SI{95}{\percent}).
+\end{itemize}
+
+\begin{destacado}[Cuestión 1 · momento de inercia por precesión]
+Pendiente $a=Mg/I=(\vaUno\pm\vuaUno)\ \si{\radian\squared\per\second\squared\per\meter}$
+y, con la \cref{eq:uI1} ($\nu=6$, $\Tcoef=\vtUno$),
+\[
+  I=(\vIUno\pm\vUIUno)\ \si{\kilogram\meter\squared}\quad\text{(\SI{95}{\percent})}.
+\]
+\end{destacado}
+
 \subsection{Momento de inercia a partir del péndulo}\label{sec:res-pendulo}
-\begin{pendientebox}[Cuestión 2]
-Ajuste lineal de $T^{2}$ frente a $m^{-1}$ y momento de inercia con su
-incertidumbre.
-\end{pendientebox}
+La \cref{fig:pendulo} representa $T^{2}$ frente a $1/m$ (\cref{tab:pendulo})
+con la recta de ajuste, su banda al \SI{95}{\percent} y, a trazos, el modelo
+con desequilibrio de la \cref{obs:desequilibrio}. El recuadro amplía la zona
+donde se apiñan los ocho puntos de mayor masa.
 
 \begin{figure}[!htbp]
 \centering
-\huecofigura{Gráfica: $T^{2}$ frente a $m^{-1}$, con la recta de ajuste.}
-\caption{\pendiente{Pie de figura.}}
+\begin{tikzpicture}
+\begin{groupplot}[datos,
+  group style={group size=1 by 2, vertical sep=0.32cm, x descriptions at=edge bottom},
+  width=0.86\textwidth, xmin=0, xmax=21.5, xtick={0,2,...,20},
+  xlabel={Inversa de la masa añadida, $1/m$ (\si[per-mode=power]{\per\kilogram})},
+  error bars/error bar style={line width=0.5pt},
+  error bars/error mark options={rotate=90, mark size=1.7pt, line width=0.5pt}]
+\nextgroupplot[height=0.6\textwidth, ymin=0, ymax=45, ytick={0,5,...,40},
+  ylabel={$T^{2}$ (\si{\second\squared})},
+  legend to name=leypend, legend columns=3,
+  legend style={/tikz/every even column/.append style={column sep=10pt}}]
+  \addplot[name path=lo, draw=none, forget plot] table[x=x, y=lo] {datos/pend-recta.dat};
+  \addplot[name path=hi, draw=none, forget plot] table[x=x, y=hi] {datos/pend-recta.dat};
+  \addplot[azulclaro!55, forget plot] fill between[of=lo and hi];
+  \addplot[area legend, fill=azulclaro!55, draw=azulclaro] coordinates {(0,0)};
+  \addplot[azulacero, line width=0.9pt] table[x=x, y=y] {datos/pend-recta.dat};
+  \addplot[teorica] table[x=x, y=y] {datos/pend-modelo.dat};
+  \addplot[puntoA, error bars/.cd, y dir=both, y explicit] table[x=x, y=T2, y error=uT2] {datos/pend-datos.dat};
+  % ordenadas en el origen: ajustada y esperada
+  \addplot[only marks, mark=diamond*, mark size=3pt, acento, mark options={fill=white, line width=0.8pt}]
+    coordinates {(0,\vbEsp)};
+  \legend{Banda al \SI{95}{\percent}, Ajuste lineal, Modelo con desequilibrio,
+          Datos, {Ordenada esperada, $4\pi^{2}R/g$}}
+  \node[anchor=west, font=\footnotesize, text=acento, inner sep=3pt] at (axis cs:0.25,\vbEsp) {$4\pi^{2}R/g=\vbEsp\ \si{\second\squared}$};
+  \node[anchor=north west, align=left, font=\footnotesize, text=azulprof, inner sep=2pt]
+    at (axis cs:12.3,15.5) {$T^{2}=a\,(1/m)+b$\\[1pt]
+      $a=(\vaDos\pm\vuaDos)\ \si{\second\squared\kilogram}$\\[1pt]
+      $b=(\vbDos\pm\vubDos)\ \si{\second\squared}$};
+  % recuadro de la zona ampliada
+  \draw[grispizarra!70, line width=0.4pt] (axis cs:1.5,4.3) rectangle (axis cs:7.0,15.6);
+  \coordinate (zA) at (axis cs:1.5,15.6); \coordinate (zB) at (axis cs:7.0,15.6);
+  \coordinate (insetpos) at (axis cs:2.3,44.3);
+\nextgroupplot[height=0.25\textwidth, ymin=-1.0, ymax=1.0, ytick={-0.8,-0.4,0,0.4,0.8},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+  ylabel={$r_i$ (\si{\second\squared})},
+  legend to name=leypendres, legend columns=2,
+  legend style={/tikz/every even column/.append style={column sep=10pt}}]
+  \addplot[azulacero, line width=0.6pt, forget plot] coordinates {(0,0) (21.5,0)};
+  \addplot[puntoA, error bars/.cd, y dir=both, y explicit] table[x=x, y=res, y error=uT2] {datos/pend-datos.dat};
+  \addplot[only marks, mark=o, mark size=2.1pt, acento, line width=0.6pt] table[x expr=\thisrow{x}+0.28, y=resm] {datos/pend-datos.dat};
+  \legend{Residuos del ajuste lineal, Residuos del modelo con desequilibrio}
+\end{groupplot}
+% ampliación de la zona de masas grandes
+\begin{axis}[datos, at={(insetpos)}, anchor=north west, width=0.37\textwidth, height=0.27\textwidth,
+  xmin=1.5, xmax=7.0, ymin=4.3, ymax=15.6, xtick={2,3,...,7}, ytick={5,7.5,...,15},
+  tick label style={font=\tiny}, axis background/.style={fill=white},
+  axis lines=box, axis line style={grispizarra!70},
+  error bars/error bar style={line width=0.45pt},
+  error bars/error mark options={rotate=90, mark size=1.4pt, line width=0.45pt}]
+  \addplot[name path=lo2, draw=none] table[x=x, y=lo] {datos/pend-recta.dat};
+  \addplot[name path=hi2, draw=none] table[x=x, y=hi] {datos/pend-recta.dat};
+  \addplot[azulclaro!55] fill between[of=lo2 and hi2];
+  \addplot[azulacero, line width=0.8pt] table[x=x, y=y] {datos/pend-recta.dat};
+  \addplot[teorica] table[x=x, y=y] {datos/pend-modelo.dat};
+  \addplot[puntoA, error bars/.cd, y dir=both, y explicit] table[x=x, y=T2, y error=uT2] {datos/pend-datos.dat};
+\end{axis}
+\end{tikzpicture}\\[3pt]
+\pgfplotslegendfromname{leypend}\\[2pt]
+\pgfplotslegendfromname{leypendres}
+\caption{Cuadrado del periodo frente a la inversa de la masa añadida, con la
+recta de ajuste (\cref{eq:periodo}), su banda de confianza al
+\SI{95}{\percent}, el modelo con desequilibrio (\cref{eq:periodo-eps}) y la
+ordenada en el origen que predice la teoría (rombo). El recuadro superior
+amplía la zona enmarcada. Debajo, los residuos de ambos modelos (los del modelo
+con desequilibrio, ligeramente desplazados a la derecha para que no se
+solapen).}
 \label{fig:pendulo}
 \end{figure}
 
+\paragraph{Lo que dice la gráfica.}
+\begin{itemize}
+  \item \textbf{A simple vista, una recta excelente}
+        ($R^{2}=\num{0.9987}$), con pendiente
+        $a=(\vaDos\pm\vuaDos)\ \si{\second\squared\kilogram}$, de la que
+        $I=(\vIDos\pm\vuIDos)\ \si{\kilogram\meter\squared}$.
+  \item \textbf{Pero la ordenada no cuadra.} $b=(\vbDos\pm\vubDos)\ \si{\second\squared}$,
+        más del doble de los $4\pi^{2}R/g=\vbEsp\ \si{\second\squared}$ esperados e
+        incompatible con ellos (\SI{95}{\percent}: $\pm\vUbDos$).
+  \item \textbf{Los residuos delatan el problema.} No se reparten al azar:
+        dibujan un arco, negativos en los extremos y positivos en el centro, y
+        llegan a cuatro veces su barra ($\chi^{2}/\nu=\vchinuDos$). Es la firma
+        de una relación curva que estamos forzando a ser recta.
+  \item \textbf{El desequilibrio de la rueda lo explica.} El ajuste de la
+        \cref{eq:periodo-eps} da $I=\vIMod\pm\vUIMod\ \si{\kilogram\meter\squared}$
+        (\SI{95}{\percent}) y $\varepsilon=(\vepsMod\pm\vuepsMod)\ \si{\gram\meter}$,
+        que corresponde a un centro de masas desplazado del eje del orden de un
+        milímetro ($e\approx\varepsilon/M\approx\SI{\veMod}{\milli\meter}$). Sus
+        residuos son menores y sin arco ($\chi^{2}/\nu=\vchinuMod$).
+\end{itemize}
+
+\begin{destacado}[Cuestión 2 · momento de inercia como péndulo]
+Con la \cref{eq:uI2} ($\nu=9$, $\Tcoef=\vtDos$), el ajuste lineal da
+\[
+  I=(\vIDosR\pm\vUIDos)\ \si{\kilogram\meter\squared}\quad\text{(\SI{95}{\percent})},
+\]
+y el modelo con desequilibrio,
+$I=(\vIMod\pm\vUIMod)\ \si{\kilogram\meter\squared}$ (incertidumbre escalada
+por $\sqrt{\chi^{2}/\nu}$).
+\end{destacado}
+
 \subsection{Comparación}\label{sec:comparacion}
-\begin{pendientebox}
-Compatibilidad entre los dos valores de $I$ y discusión de las fuentes de
-error.
-\end{pendientebox}
+La \cref{fig:comparacion} reúne los resultados. A la izquierda, el momento de
+inercia calculado punto a punto con la \cref{res:pendulo},
+$I_k=m_kR\,(gT_k^{2}/4\pi^{2}-R)$: si el modelo ideal fuera exacto, todos
+valdrían lo mismo; en cambio, crecen con la masa y se estabilizan en torno a
+\SI{0.144}{\kilogram\meter\squared}, dentro de la banda de la precesión. A la
+derecha, los cuatro valores de $I$ con sus intervalos al \SI{95}{\percent}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.52\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[datos, width=\linewidth, height=0.78\linewidth,
+  xmin=0, xmax=580, ymin=0.105, ymax=0.165, xtick={0,100,...,500},
+  ytick={0.11,0.12,...,0.16},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+  xlabel={Masa añadida, $m$ (\si{\gram})},
+  ylabel={$I_k$ (\si{\kilogram\meter\squared})},
+  error bars/error bar style={line width=0.5pt},
+  error bars/error mark options={rotate=90, mark size=1.5pt, line width=0.5pt}]
+  \fill[azulclaro!45] (axis cs:0,\vIUno-\vUIUno) rectangle (axis cs:580,\vIUno+\vUIUno);
+  \addplot[azulacero, line width=0.7pt] coordinates {(0,\vIUno) (580,\vIUno)};
+  \addplot[grispizarra, densely dotted, line width=0.8pt] coordinates {(0,\vIDos) (580,\vIDos)};
+  \addplot[teorica] table[x=m, y=Ik] {datos/pend-Ik-modelo.dat};
+  \addplot[puntoA, error bars/.cd, y dir=both, y explicit] table[x=m, y=Ik, y error=uIk] {datos/pend-datos.dat};
+  \node[anchor=south east, font=\scriptsize, text=azulacero, inner sep=2pt] at (axis cs:570,\vIUno+\vUIUno) {precesión ($\pm U$)};
+  \node[anchor=north east, font=\scriptsize, text=grispizarra, inner sep=2pt] at (axis cs:570,\vIDos) {ajuste lineal del péndulo};
+  \node[anchor=north east, font=\scriptsize, text=acento, inner sep=2pt] at (axis cs:570,0.1375) {modelo con desequilibrio};
+\end{axis}
+\end{tikzpicture}
+\caption{Momento de inercia punto a punto.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.46\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[datos, width=0.92\linewidth, height=0.88\linewidth,
+  xmin=0.104, xmax=0.162, ymin=0.4, ymax=4.6, ytick={1,2,3,4},
+  xtick={0.11,0.13,0.15}, minor xtick={0.12,0.14,0.16},
+  xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+  yticklabels={{Péndulo,\\desequilibrio}, {Péndulo,\\lineal}, {Precesión,\\ponderado}, {Precesión}},
+  yticklabel style={align=right, font=\scriptsize}, ymajorgrids=false,
+  xlabel={$I$ (\si{\kilogram\meter\squared})},
+  error bars/error bar style={line width=0.7pt},
+  error bars/error mark options={rotate=90, mark size=2.5pt, line width=0.7pt}]
+  \fill[azulclaro!45] (axis cs:\vIUno-\vUIUno,0.4) rectangle (axis cs:\vIUno+\vUIUno,4.6);
+  \addplot[azulacero, densely dashed, line width=0.5pt] coordinates {(\vIUno,0.4) (\vIUno,4.6)};
+  \addplot[puntoA, error bars/.cd, x dir=both, x explicit] table[x=I, y=y, x error=U] {datos/comparacion.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Resultados al \SI{95}{\percent}.}
+\end{subfigure}
+\caption{(a)~Momento de inercia obtenido con cada masa por separado, con la
+banda $I\pm U$ de la precesión, el valor del ajuste lineal del péndulo
+(punteado) y la predicción del modelo con desequilibrio (a trazos). (b)~Los
+cuatro valores de $I$ con su intervalo al \SI{95}{\percent}; la banda es la de
+la precesión.}
+\label{fig:comparacion}
+\end{figure}
+
+\paragraph{En síntesis.}
+\begin{itemize}
+  \item Precesión y péndulo ideal son \textbf{incompatibles}:
+        $\lvert I_1-I_2\rvert/\sqrt{U_1^{2}+U_2^{2}}=\vcompLin>1$, con el
+        péndulo un \SI{\vdifRel}{\percent} por debajo.
+  \item El fallo no está en la precesión (residuos aleatorios, ordenada nula,
+        $\chi^{2}/\nu\simeq1$), sino en el modelo ideal del péndulo, como
+        señalan la ordenada en el origen y el arco de los residuos.
+  \item Admitiendo un leve desequilibrio de la rueda, el péndulo da
+        $I=\vIMod\pm\vUIMod\ \si{\kilogram\meter\squared}$,
+        \textbf{compatible} con la precesión (cociente \vcompMod).
+  \item Otras fuentes de error, menores: el tiempo de reacción al cronometrar
+        (que fija $u(t)$), la nutación residual y el término despreciado en la
+        \cref{obs:validez}, que solo podría pesar unos puntos porcentuales en
+        las medidas con mayor $\Omega/\omega$ (hasta un \SI{\vmaxOw}{\percent}).
+\end{itemize}
 
 \ornamento
 
