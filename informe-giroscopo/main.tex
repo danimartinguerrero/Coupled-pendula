@@ -2,11 +2,15 @@
 
 % --- IDIOMA Y CODIFICACIÓN ------------------------------------------------
 \usepackage[utf8]{inputenc}
+\usepackage{titlesec}
+\raggedbottom
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 
 % --- TIPOGRAFÍA (Charter: texto y matemáticas a juego, sobria y técnica) -------
 \usepackage{XCharter}
+\usepackage[export]{adjustbox}
+\usepackage{needspace}
 \usepackage[xcharter,vvarbb]{newtxmath}
 \linespread{1.08}
 \usepackage[final]{microtype}
@@ -400,8 +404,8 @@
 \setcounter{page}{1}
 
 \begin{abstract}
-Hemos estudiado el giróscopo de laboratorio, una rueda de radios de
-\SI{3}{\kilogram} apoyada en un único punto, y hemos medido su momento de inercia
+Hemos estudiado el denominado giróscopo de laboratorio, una rueda de radios de
+\SI{3}{\kilogram} apoyada en un único punto, midiendo su momento de inercia
 $I$ por dos caminos independientes. En el primero, medimos simultáneamente las
 velocidades angulares de rotación, $\omega$, y de precesión, $\Omega$, para dos
 posiciones del centro de masas por encima del punto de apoyo y dos por debajo.
@@ -471,30 +475,28 @@ La \cref{fig:montaje} muestra el giróscopo en el laboratorio. La rueda cuelga
 de una horquilla unida al eje del giróscopo, que descansa sobre el extremo de
 una varilla vertical anclada a la base: ese extremo es el punto de apoyo,
 alrededor del cual el conjunto puede girar libremente en cualquier dirección.
-La barrera de luz, colocada sobre la llanta, cuenta las interrupciones del haz
-mientras la rueda gira y permite obtener la velocidad angular de rotación con
-el contador digital (\cref{fig:auxiliar}).
+La barrera de luz, sostenida a mano junto a la llanta pero algo más hacia el interior de la rueda, de modo que el haz lo interrumpan los radios y no el aro, cuenta esas interrupciones mientras la rueda gira y permite obtener la velocidad angular de rotación con el contador digital (\cref{fig:auxiliar}).
 
-El montaje admite tres configuraciones, una para cada parte de la práctica:
+El montaje admite tres configuraciones (la primera correspondería, más bien, al desacoplamiento de cara a la medición y cambio de posición del CM), una para cada parte de la práctica:
 \begin{itemize}
-  \item \textbf{Posición del centro de masas.} La horquilla, con la rueda, va
+  \item \textbf{Posición del centro de masas.} La horquilla con la rueda se encuentra
         unida al rodamiento, que puede desplazarse a lo largo del eje y fijarse
         con el anillo de cierre. Así cambiamos la distancia $s$ entre el extremo
         superior del eje y el anillo y, con ella, la posición del centro de masas
         respecto de la ranura del eje que descansa sobre la varilla, a
-        $s_0=\SI{3.760}{\centi\meter}$ del extremo. Ambas distancias se miden con
-        el calibre y $d=s-s_0$ puede ser positiva (centro de masas por encima del
+        $s_0=\SI{3.760\pm 0.002}{\centi\meter}$ del extremo. Ambas distancias se miden con
+        el calibre (también conocido como pie de rey) y $d=s-s_0$ puede ser positiva (centro de masas por encima del
         punto de apoyo) o negativa (por debajo). Elegimos dos valores de cada
         signo.
   \item \textbf{Rotación y precesión.} Con la rueda casi horizontal, le
-        imprimimos un giro enérgico con la mano y ladeamos el eje con suavidad. La
+        imprimimos cuidadosamente un giro enérgico con la mano y ladeamos el eje con la mayor suavidad posible. La
         barrera de luz, sostenida a mano junto a la llanta, se coloca de modo que
         los radios atraviesen el haz, y el contador, en modo de frecuencia, indica
         el número $N$ de interrupciones por segundo; como la rueda tiene
         $n_r=18$ radios, $\omega=2\pi N/n_r$. Anotamos la lectura al empezar y al
         terminar cada medida, y con el cronómetro medimos el tiempo que tarda el
         eje en dar una o varias vueltas completas alrededor de la vertical.
-  \item \textbf{El giróscopo como péndulo.} Fijamos el eje de simetría en
+  \item \textbf{El giróscopo como péndulo.} Con ayuda del profesor, fijamos el eje de simetría en
         horizontal sobre el soporte, de forma que la rueda pueda girar libremente
         a su alrededor como un péndulo, y colocamos de una en una hasta once pesas
         de \SI{49.8}{\gram} en el punto más bajo de la llanta, a una distancia
@@ -576,7 +578,7 @@ apoyo; abajo a la derecha, el cronómetro.}
 \ornamento
 
 % =========================================================================
-\clearpage
+\needspace{0.3\textheight}
 \seccion{Fundamentos teóricos}{Rotación, precesión y nutación}\label{sec:fundamentos}
 % =========================================================================
 \subsection{El giróscopo y sus tres movimientos}\label{sec:giroscopio}
@@ -716,7 +718,7 @@ peso $M\bm{g}$ actúa en él.}
 \end{figure}
 
 \subsection{Sistema de coordenadas y ecuación del movimiento}\label{sec:ecuacion}
-Podemos comenzar primero, como buenos estudiantes de segundo año, estableciendo
+Podemos comenzar primero, como buenos estudiantes de segundo año de física, estableciendo
 el sistema de coordenadas más adecuado para este caso. Elegimos obviamente,
 debido a la geometría de nuestro problema, un sistema de coordenadas
 esféricas, de tal modo que podemos definir vectores en función de los vectores
@@ -756,7 +758,7 @@ $z'$. Dicho de otro modo: todo el momento angular «vive» en el eje, y
 despreciamos la pequeña contribución que aporta la propia precesión (volveremos
 sobre esta letra pequeña en la \cref{obs:validez}).
 
-Ahora bien, en esféricas los vectores de la base no están quietos: viajan con
+Ahora bien, en coordenadas esféricas los vectores de la base no son estáticos: viajan con
 el eje. Derivando la \cref{eq:J} y usando que
 $\dot{\hat{\bm e}}_r=\dot\theta\,\et+\dot\phi\sin\theta\,\ep$, obtenemos
 \begin{equation}\label{eq:dJ}
@@ -766,16 +768,16 @@ $\dot{\hat{\bm e}}_r=\dot\theta\,\et+\dot\phi\sin\theta\,\ep$, obtenemos
 Basta igualar componente a componente con la \cref{eq:momento} para que la
 física caiga por su propio peso (nunca mejor dicho):
 \begin{itemize}
-  \item según $\er$: $I\dot\omega=0$. La rotación es uniforme; el peso no frena
+  \item Para la componente $\er$: $I\dot\omega=0$. La rotación es uniforme; el peso no frena
         la rueda;
-  \item según $\et$: $I\omega\dot\theta=0$. El ángulo $\theta$ no cambia: no hay
+  \item Para la componente $\et$: $I\omega\dot\theta=0$. El ángulo $\theta$ no cambia: no hay
         nutación y, por sorprendente que parezca, el eje \emph{no cae};
-  \item según $\ep$: $I\omega\,\dot\phi\sin\theta=Mgd\sin\theta$, que es la
+  \item Para la componente $\ep$: $I\omega\,\dot\phi\sin\theta=Mgd\sin\theta$, que es la
         relación que buscábamos.
 \end{itemize}
 
 \begin{resultado}[precesión giroscópica]\label{res:precesion}
-Si la rueda gira suficientemente rápido, su eje precesiona alrededor de la
+Entonces, si la rueda gira suficientemente rápido, su eje precesiona alrededor de la
 vertical con velocidad angular
 \begin{equation}\label{eq:precesion}
   \Omega\equiv\dot\phi=\frac{Mgd}{I\omega}
@@ -786,12 +788,12 @@ vertical con velocidad angular
 
 Tres detalles de esta expresión merecen una pausa:
 \begin{enumerate}
-  \item \textbf{No depende de $\theta$.} El $\sin\theta$ se cancela: la rueda
+  \item \textbf{No depende de $\theta$.} El $\sin\theta$ aparece a ambos lados de la igualdad y se cancela, con lo cual, la rueda
         precesiona al mismo ritmo esté casi vertical o muy inclinada.
   \item \textbf{$\Omega\propto1/\omega$.} Cuanto más rápido gira la rueda, más
         despacio precesiona. Un giróscopo veloz es, literalmente, más
         «terco».
-  \item \textbf{El signo lo pone $d$.} Si el centro de masas queda por debajo del
+  \item \textbf{El signo lo determina $d$.} Si el centro de masas queda por debajo del
         punto de apoyo ($d<0$), el momento del peso se invierte y la precesión
         cambia de sentido.
 \end{enumerate}
@@ -886,7 +888,7 @@ punto fijo~\cite{GOLDSTEIN,TAYLOR-CM} conduce a
 \end{equation}
 donde $\omega_3$ es la componente total de la velocidad angular según $z'$ e
 $I_\perp$ el momento de inercia del conjunto respecto de un eje horizontal que
-pasa por $O$. El segundo término es el que hemos despreciado; frente al primero
+pasa por el origen, $O$. El segundo término es el que hemos despreciado; frente al primero
 pesa del orden de $(I_\perp/I)(\Omega/\omega)\cos\theta$. En nuestras medidas
 $\lvert\Omega\rvert/\omega\leq\SI{\vmaxOw}{\percent}$, de modo que la
 \cref{eq:precesion} es una buena aproximación, aunque no un dogma.
@@ -972,17 +974,18 @@ eje recorre una circunferencia limpia.}
 \end{figure}
 
 \subsection{El giróscopo como péndulo físico}\label{sec:pendulo-teoria}
-Para tener un segundo valor de $I$ con el que contrastar el primero, cambiamos
-de papel a la rueda: con su eje de simetría horizontal y fijo, añadimos una
+Esta no sería una práctica del Laboratorio de Mecánica y Ondas si los fenómenos estudiados no vinieran de la mano de nuestro querido movimiento armónico, a través de un péndulo. 
+
+Y es que para obtener un segundo valor de $I$ con el que contrastar el primero, hemos de cambiar el papel de la rueda: con su eje de simetría horizontal y fijo, añadimos una
 masa $m$ en la llanta, a una distancia $R$ del eje (\cref{fig:pendulo-esquema}).
 Si la rueda está bien equilibrada, el único momento recuperador es el del peso
 de esa masa, $-mgR\sin\varphi$, y la segunda ley de Newton para la rotación
-alrededor del eje da
+alrededor del eje proporciona
 \begin{equation}\label{eq:pendulo-ec}
   \left(I+mR^{2}\right)\ddot\varphi=-mgR\sin\varphi
   \;\simeq\;-mgR\,\varphi ,
 \end{equation}
-donde la última igualdad vale para pequeñas oscilaciones. Es un oscilador
+donde la última igualdad es la más que conocida aproximación de ángulos u oscilaciones pequeñas. Exacto, estamos ante un oscilador
 armónico de periodo
 \begin{equation}\label{eq:periodo}
   T=2\pi\sqrt{\frac{I+mR^{2}}{mgR}}
@@ -1057,28 +1060,72 @@ despacio de lo previsto y la relación con $1/m$ deja de ser una recta.
 \ornamento
 
 % =========================================================================
-\clearpage
+\needspace{0.3\textheight}
 \seccion{Procedimiento experimental}{Cómo medimos}\label{sec:procedimiento}
 % =========================================================================
+Una vez descifrada la naturaleza y las matemáticas detrás de los fenómenos descritos, es hora de observarlos y medirlos en el laboratorio.
 \subsection{Posición del centro de masas}\label{sec:proc-d}
-\begin{pendientebox}
-Medida de $s_0$ y $s$ con el calibre y obtención de $d=s-s_0$; valores de $d$
-elegidos (dos positivos y dos negativos).
-\end{pendientebox}
+Como se mencionó en la \cref{sec:montaje}, el sistema permite tres configuraciones. Partimos de la más sencilla de todas, en la que el giróscopo se encuentra desmontado. 
+Para cada medida que realicemos, es preciso emplear una medida de $d$ u otra. Sabido que $d = s-s_0$, donde $s$ denota la distancia entre el extremo
+superior del giróscopo y el anillo de cierre superior
+del rodamiento del giróscopo; y $s_0$ la distancia entre
+el extremo superior del giróscopo y la ranura angular
+situada en su eje (se mide una única vez al comienzo de la práctica: $s_0=\SI{3.760\pm0.002}{\centi\meter}$).
+
+La distancia que precisamos emplear en nuestro estudio es la denotada por $d$, y que hace referencia a la distancia entre el punto de apoyo y el
+centro de masas.
+
+A lo largo de la práctica, realizamos un par de medidas para cada valor $d$, tomando a su vez dos valores positivos y dos negativos de ella.
+
+Todas estas distancias se miden por supuesto con el calibre o pie de rey.
 
 \subsection{Rotación y precesión}\label{sec:proc-precesion}
-\begin{pendientebox}
-Cómo se imprime la rotación y se inclina el eje para minimizar la nutación;
-medida de $\omega$ con la barrera de luz y el contador ($\omega=2\pi N/18$) y de
-$\Omega$ con el cronómetro; diferencia observada entre $d>0$ y $d<0$.
-\end{pendientebox}
+Ahora nos adentramos en la parte experimental que más errores puede acumular si no se tiene atención y cuidado al detalle.
+
+Una vez asegurada bien la distancia $d$ desde el punto de apoyo al centro de masas por medio del tornillo de la ranura (\figpanel{fig:procedimiento}{a}; y esto es importante, porque para más de una medida se ha precisado restablecer la distancia tras haber deslizado la varilla una vez apoyada), situamos la varilla sobre el soporte, y le imprimimos al giróscopo una rotación con su eje de giro situado lo más vertical posible. Para obtener una buena velocidad de rotación, aceleramos sucesivamente mediante impulsos la rueda del giróscopo.
+
+Una vez nos aseguremos de que dicho movimiento se produce lo más verticalmente posible, inclinamos el eje con suavidad para minimizar la nutación. Mientras uno de los componentes del equipo mide el periodo correspondiente al movimiento de precesión gracias al cronómetro (para después hallar la frecuencia $\Omega$) una vez se ha inclinado y soltado el eje, el otro compañero se encarga de medir la frecuencia de rotación del giróscopo, $\omega$, por medio de la barrera de luz conectada al contador en modo de frecuencia.
+
+Este último nos proporciona el número de interrupciones registradas por segundo. Para obtener una buena medida, es preciso colocar la barrera de luz para que los radios de la rueda atraviesen el haz (\figpanel{fig:procedimiento}{b}).
+
+Repetiremos este proceso para cada valor de $d$, asegurándonos de que el sentido de movimiento será el opuesto para las distancias $d<0$ respecto del de las distancias $d>0$.
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.255\textwidth}\centering
+  \foto{figuras/tornillo.jpeg}
+  \caption{Tornillo de la ranura.}\label{fig:tornillo}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.455\textwidth}\centering
+  \foto{figuras/movimiento.jpeg}
+  \caption{Medida de $\omega$.}\label{fig:movimiento}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.255\textwidth}\centering
+  \foto{figuras/pendulo.jpeg}
+  \caption{Masas en el radio.}\label{fig:mi-imagen}
+\end{subfigure}
+\caption{(a)~Debemos asegurarnos de que el tornillo esté bien apretado o de lo
+contrario nos veremos obligados a desmontar el giróscopo y volver a ajustarlo a
+la distancia correcta. (b)~A la hora de medir la frecuencia de rotación
+$\omega$ debemos asegurarnos de que el haz es atravesado por los radios de la
+rueda a fin de evitar posibles errores en la medida debidos a imperfecciones en
+el radio interior de la rueda que puedan ser atravesadas por el haz. (c)~Es
+importante colocar las masas lo más simétricamente posible y asegurarse de que
+sus ganchos permanezcan unidos al radio de la rueda.}
+\label{fig:procedimiento}
+\end{figure}
 
 \subsection{El giróscopo como péndulo}\label{sec:proc-pendulo}
-\begin{pendientebox}
-Montaje con el eje horizontal, masas añadidas en el extremo inferior de la
-rueda, número de oscilaciones cronometradas, medida del diámetro de la rueda y
-de las masas.
-\end{pendientebox}
+Una vez realizada esta primera parte de la práctica, ponemos el sistema a punto para estudiar a un viejo amigo: el péndulo y el movimiento armónico.
+En este caso fijamos el eje en horizontal sobre un segundo soporte (atornillándolo con firmeza) para permitir un giro libre de la rueda alrededor de su eje. 
+Tras medir todas y cada una de las 11 masas, con $m=\SI{49.8\pm0.1}{\gram}$, situamos una primera masa en uno de los radios situado en la posición de equilibrio. Desplazamos nuestro péndulo de dicha posición con un ángulo pequeño, y lo dejamos oscilar para registrar el periodo tras tres oscilaciones, y reducir así el error cometido en nuestras lecturas del periodo.
+
+Para cada una de las masas que colgamos del radio elegido, realizamos dos medidas, tal y como se recoge en la \cref{tab:pendulo} a fin de obtener nuestras lecturas con mayor certeza y poder descartar aquellas que difieran mucho y repetir la medición. 
+
+Es importante en este punto, a la hora de ir añadiendo las masas, situarlas de la forma más simétrica posible aunque cada vez sea más complicado, para así evitar un sesgo en el error (\figpanel{fig:procedimiento}{c}).
+
+Por último, medimos por medio de la regla milimetrada el diámetro de la rueda, obteniendo una lectura de $D=\SI{51.85\pm0.05}{\centi\meter}$.
+
 
 \subsection{Tratamiento de incertidumbres}\label{sec:incertidumbres}
 Seguimos la \emph{Guide to the expression of uncertainty in
@@ -1192,7 +1239,7 @@ comprobación del modelo.
 \ornamento
 
 % =========================================================================
-\clearpage
+\needspace{0.3\textheight}
 \seccion{Análisis de datos y resultados}{Lo que dicen las medidas}\label{sec:analisis}
 % =========================================================================
 \subsection{Datos experimentales}\label{sec:datos}
@@ -1205,8 +1252,8 @@ las magnitudes que se derivan de ellas con sus incertidumbres típicas
 
 \begin{table}[!htbp]
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
 \caption{Rotación y precesión. La incertidumbre de $d$ es $u(d)=\valud\
 \si{\centi\meter}$ y la de cada tiempo, $u(t)=\valut\ \si{\second}$. $\Omega$ y
 $\Omega\omega$ llevan el signo de $d$, porque la precesión invierte su sentido
@@ -1397,11 +1444,11 @@ solapen).}
 
 \paragraph{Lo que dice la gráfica.}
 \begin{itemize}
-  \item \textbf{A simple vista, una recta excelente}
+  \item \textbf{A simple vista, un ajuste muy satisfactorio}
         ($R^{2}=\num{0.9987}$), con pendiente
         $a=(\vaDos\pm\vuaDos)\ \si{\second\squared\kilogram}$, de la que
         $I=(\vIDos\pm\vuIDos)\ \si{\kilogram\meter\squared}$.
-  \item \textbf{Pero la ordenada no cuadra.} $b=(\vbDos\pm\vubDos)\ \si{\second\squared}$,
+  \item \textbf{Pero la ordenada en el origen delata un error.} $b=(\vbDos\pm\vubDos)\ \si{\second\squared}$,
         más del doble de los $4\pi^{2}R/g=\vbEsp\ \si{\second\squared}$ esperados e
         incompatible con ellos (\SI{95}{\percent}: $\pm\vUbDos$).
   \item \textbf{Los residuos delatan el problema.} No se reparten al azar:
@@ -1484,6 +1531,7 @@ la precesión.}
 \label{fig:comparacion}
 \end{figure}
 
+\needspace{8\baselineskip}
 \paragraph{En síntesis.}
 \begin{itemize}
   \item Precesión y péndulo ideal son \textbf{incompatibles}:
@@ -1504,13 +1552,54 @@ la precesión.}
 \ornamento
 
 % =========================================================================
-\clearpage
+\needspace{0.3\textheight}
 \seccion{Discusión y conclusiones}{Lo que aprendemos}\label{sec:conclusiones}
 % =========================================================================
-\begin{pendientebox}[Conclusiones]
-Una conclusión por objetivo, con los valores finales y su incertidumbre
-ampliada, y un cierre.
-\end{pendientebox}
+Tras completar la práctica y analizar los resultados obtenidos, se ha de ser crítico con los mismos y proponer soluciones o aspectos que consideramos se pueden mejorar.
+
+\paragraph{Lo que hemos conseguido.}
+Es cierto que hemos conseguido observar los movimientos de rotación y de precesión, evitando que se diese en todo momento un movimiento de nutación aunque este no pueda desaparecer completamente. Se ha logrado medir de manera simultánea la velocidad angular de rotación $\omega$ y de precesión $\Omega$ para distintas medidas de $d$; y determinar el momento de inercia a partir de ellas así como haciendo oscilar el giróscopo de forma análoga a un péndulo físico.
+
+\paragraph{Precesión.}
+Se ha representado el producto $\Omega\omega$ frente a la distancia $d$, obteniendo un ajuste que muestra una compatibilidad entre nuestro modelo teórico y la fenomenología real. De hecho, se ha logrado obtener una ordenada en el origen con su incertidumbre ampliada al \SI{95}{\percent} que es compatible con el cero que nos exige la teoría. 
+De este modo, se ha calculado el momento de inercia $I$, y tras realizar una comprobación ponderada con pesos $1/ u_i^2$, se ha observado que $I$ no varía, obteniéndose $I=(\vIPond\pm\vUIPond)\ \si{\kilogram\meter\squared}$ e $I=(\vIUno\pm\vUIUno)\ \si{\kilogram\meter\squared}$ al \SI{95}{\percent}.
+
+\paragraph{Péndulo.}
+Al mismo tiempo, se ha representado el cuadrado del periodo frente a la inversa de la masa añadida en el caso del péndulo, mostrándose un comportamiento lineal con un ajuste muy bueno ($R^{2}=\num{0.9987}$) y con una pendiente $a=(\vaDos\pm\vuaDos)\ \si{\second\squared\kilogram}$, de la que $I=(\vIDos\pm\vuIDos)\ \si{\kilogram\meter\squared}$.
+
+\paragraph{Lo que no cuadra.}
+Sin embargo, no todo son buenas noticias. A pesar de todos estos puntos positivos, hay aspectos que requieren de un análisis con cierto detenimiento:
+\begin{itemize}
+    \item El ajuste lineal para el modelo del péndulo no proporciona una ordenada en el origen compatible con el valor esperado: $b=(\vbDos\pm\vubDos)\ \si{\second\squared}$,
+        frente a los $4\pi^{2}R/g=\vbEsp\ \si{\second\squared}$ esperados, incompatible con ellos (\SI{95}{\percent}: $\pm\vUbDos$).
+    \item Originalmente, no hemos logrado mostrar una compatibilidad entre ambos modelos: péndulo y giróscopo, pues los momentos de inercia son respectivamente $I=(\vIDosR\pm\vUIDos)\ \si{\kilogram\meter\squared}$ e $I=(\vIUno\pm\vUIUno)\ \si{\kilogram\meter\squared}$ (\SI{95}{\percent}).
+\end{itemize}
+
+\paragraph{Una explicación: el desequilibrio de la rueda.}
+Estas objeciones pueden explicarse de un plumazo por medio de un posible desequilibrio de la rueda a la hora de hacer oscilar el «péndulo». Si por medio del ajuste de la \cref{eq:periodo-eps} calculamos de nuevo el momento de inercia, obtenemos un valor de $I=\vIMod\pm\vUIMod\ \si{\kilogram\meter\squared}$ (\SI{95}{\percent}) con $\varepsilon=(\vepsMod\pm\vuepsMod)\ \si{\gram\meter}$,
+que se correspondería con un centro de masas desplazado del eje del orden de un milímetro ($e\approx\varepsilon/M\approx\SI{\veMod}{\milli\meter}$).
+
+\paragraph{Otras fuentes de error.}
+Asimismo, no debemos omitir posibles errores experimentales que pueden haber afectado también a nuestras medidas:
+\begin{itemize}
+    \item El tiempo de medición entre ambos modelos difiere notoriamente en algunos casos, de modo que suponiendo un error a la hora de medir el periodo, asociado al tiempo de reacción de una persona, este será mayor en proporción cuanto menor sea el tiempo de medición. 
+    Medidas más largas en el tiempo permiten que el error «se reparta más». 
+    \item Como siempre, podríamos haber medido oscilaciones todavía más pequeñas, pues nos encontramos en el régimen de ángulos pequeños.
+    \item Y, por supuesto, en nuestro estudio se ha omitido o despreciado el movimiento de nutación que, si bien es poco apreciable, este no desaparece por completo en nuestras observaciones.
+\end{itemize}
+
+\begin{destacado}[Resultados finales · momento de inercia de la rueda (\SI{95}{\percent})]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l c@{}}
+  Método & \multicolumn{1}{c}{$I$ (\si{\kilogram\meter\squared})} & Frente a la precesión\\
+  \midrule
+  Precesión, ajuste lineal      & $\vIUno\pm\vUIUno$   & ---\\
+  Precesión, ajuste ponderado   & $\vIPond\pm\vUIPond$ & compatible\\
+  Péndulo, ajuste lineal        & $\vIDosR\pm\vUIDos$  & incompatible ($\vcompLin>1$)\\
+  Péndulo, con desequilibrio    & $\vIMod\pm\vUIMod$   & compatible ($\vcompMod\leq1$)\\
+\end{tabular}
+\end{destacado}
 
 % =========================================================================
 \newpage
