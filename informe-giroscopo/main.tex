@@ -499,8 +499,8 @@ El montaje admite tres configuraciones (la primera correspondería, más bien, a
   \item \textbf{El giróscopo como péndulo.} Con ayuda del profesor, fijamos el eje de simetría en
         horizontal sobre el soporte, de forma que la rueda pueda girar libremente
         a su alrededor como un péndulo, y colocamos de una en una hasta once pesas
-        de \SI{49.8}{\gram} en el punto más bajo de la llanta, a una distancia
-        $R=D/2$ del eje. Para cada masa, desviamos ligeramente la rueda y
+        de \SI{49.8}{\gram} colgadas de uno de los radios, en el punto más bajo
+        de la rueda, y tomamos como distancia al eje $R=D/2$. Para cada masa, desviamos ligeramente la rueda y
         cronometramos dos veces tres oscilaciones completas. El diámetro $D$ se
         mide con la regla milimetrada y las pesas, con la balanza.
 \end{itemize}
@@ -1082,49 +1082,56 @@ Todas estas distancias se miden por supuesto con el calibre o pie de rey.
 \subsection{Rotación y precesión}\label{sec:proc-precesion}
 Ahora nos adentramos en la parte experimental que más errores puede acumular si no se tiene atención y cuidado al detalle.
 
-Una vez asegurada bien la distancia $d$ desde el punto de apoyo al centro de masas por medio del tornillo de la ranura (\figpanel{fig:procedimiento}{a}; y esto es importante, porque para más de una medida se ha precisado restablecer la distancia tras haber deslizado la varilla una vez apoyada), situamos la varilla sobre el soporte, y le imprimimos al giróscopo una rotación con su eje de giro situado lo más vertical posible. Para obtener una buena velocidad de rotación, aceleramos sucesivamente mediante impulsos la rueda del giróscopo.
+Una vez asegurada bien la distancia $d$ desde el punto de apoyo al centro de masas por medio del tornillo de la ranura (y esto es importante, porque para más de una medida se ha precisado restablecer la distancia tras haber deslizado la varilla una vez apoyada), situamos la varilla sobre el soporte, y le imprimimos al giróscopo una rotación con su eje de giro situado lo más vertical posible. Para obtener una buena velocidad de rotación, aceleramos sucesivamente mediante impulsos la rueda del giróscopo.
 
 Una vez nos aseguremos de que dicho movimiento se produce lo más verticalmente posible, inclinamos el eje con suavidad para minimizar la nutación. Mientras uno de los componentes del equipo mide el periodo correspondiente al movimiento de precesión gracias al cronómetro (para después hallar la frecuencia $\Omega$) una vez se ha inclinado y soltado el eje, el otro compañero se encarga de medir la frecuencia de rotación del giróscopo, $\omega$, por medio de la barrera de luz conectada al contador en modo de frecuencia.
 
-Este último nos proporciona el número de interrupciones registradas por segundo. Para obtener una buena medida, es preciso colocar la barrera de luz para que los radios de la rueda atraviesen el haz (\figpanel{fig:procedimiento}{b}).
+Este último nos proporciona el número de interrupciones registradas por segundo. Para obtener una buena medida, es preciso colocar la barrera de luz para que los radios de la rueda atraviesen el haz.
 
 Repetiremos este proceso para cada valor de $d$, asegurándonos de que el sentido de movimiento será el opuesto para las distancias $d<0$ respecto del de las distancias $d>0$.
 
-\begin{figure}[!htbp]
-\centering
-\begin{subfigure}[b]{0.255\textwidth}\centering
-  \foto{figuras/tornillo.jpeg}
-  \caption{Tornillo de la ranura.}\label{fig:tornillo}
-\end{subfigure}\hfill
-\begin{subfigure}[b]{0.455\textwidth}\centering
-  \foto{figuras/movimiento.jpeg}
-  \caption{Medida de $\omega$.}\label{fig:movimiento}
-\end{subfigure}\hfill
-\begin{subfigure}[b]{0.255\textwidth}\centering
-  \foto{figuras/pendulo.jpeg}
-  \caption{Masas en el radio.}\label{fig:mi-imagen}
-\end{subfigure}
-\caption{(a)~Debemos asegurarnos de que el tornillo esté bien apretado o de lo
-contrario nos veremos obligados a desmontar el giróscopo y volver a ajustarlo a
-la distancia correcta. (b)~A la hora de medir la frecuencia de rotación
-$\omega$ debemos asegurarnos de que el haz es atravesado por los radios de la
-rueda a fin de evitar posibles errores en la medida debidos a imperfecciones en
-el radio interior de la rueda que puedan ser atravesadas por el haz. (c)~Es
-importante colocar las masas lo más simétricamente posible y asegurarse de que
-sus ganchos permanezcan unidos al radio de la rueda.}
-\label{fig:procedimiento}
-\end{figure}
+\bigskip
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth, height=0.35\textheight, keepaspectratio]{figuras/tornillo.jpeg}
+    \captionof{figure}{Debemos asegurarnos de que el tornillo esté bien apretado o de lo contrario nos veremos obligados a desmontar el giróscopo y volver a ajustarlo a la distancia correcta.}
+    \label{fig:tornillo}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth, height=0.35\textheight, keepaspectratio]{figuras/movimiento.jpeg}
+    \captionof{figure}{A la hora de medir la frecuencia de rotación $\omega$ debemos asegurarnos de que el haz es atravesado por los radios de la rueda a fin de evitar posibles errores en la medida debidos a imperfecciones en el radio interior de la rueda que puedan ser atravesadas por el haz.}
+    \label{fig:movimiento}
+\end{minipage}
 
 \subsection{El giróscopo como péndulo}\label{sec:proc-pendulo}
-Una vez realizada esta primera parte de la práctica, ponemos el sistema a punto para estudiar a un viejo amigo: el péndulo y el movimiento armónico.
+\noindent
+\begin{minipage}[t]{0.62\textwidth}
+    \vspace{0pt}
+    Una vez realizada esta primera parte de la práctica, ponemos el sistema a punto para estudiar a un viejo amigo: el péndulo y el movimiento armónico.
 En este caso fijamos el eje en horizontal sobre un segundo soporte (atornillándolo con firmeza) para permitir un giro libre de la rueda alrededor de su eje. 
 Tras medir todas y cada una de las 11 masas, con $m=\SI{49.8\pm0.1}{\gram}$, situamos una primera masa en uno de los radios situado en la posición de equilibrio. Desplazamos nuestro péndulo de dicha posición con un ángulo pequeño, y lo dejamos oscilar para registrar el periodo tras tres oscilaciones, y reducir así el error cometido en nuestras lecturas del periodo.
 
 Para cada una de las masas que colgamos del radio elegido, realizamos dos medidas, tal y como se recoge en la \cref{tab:pendulo} a fin de obtener nuestras lecturas con mayor certeza y poder descartar aquellas que difieran mucho y repetir la medición. 
 
-Es importante en este punto, a la hora de ir añadiendo las masas, situarlas de la forma más simétrica posible aunque cada vez sea más complicado, para así evitar un sesgo en el error (\figpanel{fig:procedimiento}{c}).
+Es importante en este punto, a la hora de ir añadiendo las masas, situarlas de la forma más simétrica posible aunque cada vez sea más complicado, para así evitar un sesgo en el error.
 
-Por último, medimos por medio de la regla milimetrada el diámetro de la rueda, obteniendo una lectura de $D=\SI{51.85\pm0.05}{\centi\meter}$.
+Por último, medimos por medio de la regla milimetrada el diámetro de la rueda, obteniendo una lectura de $D=\SI{51.85\pm0.03}{\centi\meter}$.
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+    \vspace{0pt}
+    \centering
+    \raisebox{\dimexpr-\height+\ht\strutbox\relax}{%
+        \includegraphics[width=\linewidth, height=0.36\textheight, keepaspectratio]{figuras/pendulo.jpeg}%
+    }
+    \captionof{figure}{Es importante colocar las masas lo más simétricamente posible y asegurarse de que sus ganchos permanezcan unidos al radio de la rueda.}
+    \label{fig:mi-imagen}
+\end{minipage}
 
 
 \subsection{Tratamiento de incertidumbres}\label{sec:incertidumbres}
@@ -1208,7 +1215,8 @@ Las pesas, de \SI{49,8}{\gram} cada una, se pesan con una balanza de resolución
 \SI{0,1}{\gram}; la incertidumbre relativa de $m$, inferior al
 \SI{0,06}{\percent}, es despreciable frente a la de $T^{2}$. El radio de la
 rueda, $R=D/2$, se obtiene del diámetro medido con la regla milimetrada,
-$u(R)=\Delta/(2\sqrt{12})=\valuR\ \si{\centi\meter}$.
+$u(D)=\Delta/\sqrt{12}\simeq\SI{0.03}{\centi\meter}$ (con $\Delta=\SI{1}{\milli\meter}$), de modo que
+$u(R)=u(D)/2=\valuR\ \si{\centi\meter}$.
 
 \subsubsection{Ajustes lineales}
 Ajustamos por mínimos cuadrados $y=ax+b$ a los $n$ puntos de cada serie. Con
@@ -1558,7 +1566,7 @@ la precesión.}
 Tras completar la práctica y analizar los resultados obtenidos, se ha de ser crítico con los mismos y proponer soluciones o aspectos que consideramos se pueden mejorar.
 
 \paragraph{Lo que hemos conseguido.}
-Es cierto que hemos conseguido observar los movimientos de rotación y de precesión, evitando que se diese en todo momento un movimiento de nutación aunque este no pueda desaparecer completamente. Se ha logrado medir de manera simultánea la velocidad angular de rotación $\omega$ y de precesión $\Omega$ para distintas medidas de $d$; y determinar el momento de inercia a partir de ellas así como haciendo oscilar el giróscopo de forma análoga a un péndulo físico.
+Es cierto que hemos conseguido observar los movimientos de rotación y de precesión, procurando en todo momento que no se diese un movimiento de nutación, aunque este no pueda desaparecer completamente. Se ha logrado medir de manera simultánea la velocidad angular de rotación $\omega$ y de precesión $\Omega$ para distintas medidas de $d$; y determinar el momento de inercia a partir de ellas así como haciendo oscilar el giróscopo de forma análoga a un péndulo físico.
 
 \paragraph{Precesión.}
 Se ha representado el producto $\Omega\omega$ frente a la distancia $d$, obteniendo un ajuste que muestra una compatibilidad entre nuestro modelo teórico y la fenomenología real. De hecho, se ha logrado obtener una ordenada en el origen con su incertidumbre ampliada al \SI{95}{\percent} que es compatible con el cero que nos exige la teoría. 
@@ -1602,7 +1610,7 @@ Asimismo, no debemos omitir posibles errores experimentales que pueden haber afe
 \end{destacado}
 
 % =========================================================================
-\newpage
+\bigskip
 %                              BIBLIOGRAFÍA
 % =========================================================================
 \nocite{TIPLER,KLEPPNER,TAYLOR,ERR-MP}
