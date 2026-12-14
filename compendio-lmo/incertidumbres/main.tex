@@ -1,14 +1,11 @@
-\documentclass[a4paper,11pt]{amsart}
-\input{../comun/estilo}
+\documentclass[a4paper,11pt,twoside]{article}
+\input{../comun/estilo-apuntes}
 
 \hypersetup{pdftitle={Incertidumbres de medida: lo esencial, formalizado},
-            pdfauthor={Laboratorio de Mecánica y Ondas}}
+            pdfauthor={Daniel Martín Guerrero}}
 \numberwithin{equation}{section}
-
-% Enunciados sin número, como en los apuntes originales
-\theoremstyle{cienplano}
-\newtheorem*{teorema*}{Teorema}
-\newtheorem*{proposicion*}{Proposición}
+\newcommand{\CabeceraImpar}{Incertidumbres de medida}
+\newcommand{\CabeceraPar}{Laboratorio de Mecánica y Ondas}
 
 % Notación
 \newcommand{\E}{\mathrm{E}}
@@ -19,93 +16,51 @@
 \newcommand{\N}{\mathcal{N}}
 \newcommand{\R}{\mathbb{R}}
 
-% Datos de la portada
-\newcommand{\RotuloDoc}{Apuntes}
-\newcommand{\TituloDoc}{Incertidumbres de medida}
-\newcommand{\TipoDoc}{Guía de estudio}
-\renewcommand{\RotuloAutores}{Basada en}
-\newcommand{\AutoresDoc}{\emph{Notes on Uncertainty}\\ \emph{in Measurements} (USAL)\\ y la GUM}
-\newcommand{\FechaDoc}{2026}
-\renewcommand{\AlturaTitulo}{10.9cm}
-
-\title[Incertidumbres de medida: lo esencial, formalizado]{Incertidumbres de medida: lo esencial, formalizado}
-\author[Laboratorio de Mecánica y Ondas]{Guía de estudio para los laboratorios}
-\address{Grado en Física, Facultad de Ciencias, Universidad de Salamanca, Salamanca, España}
-\date{}
+% Datos de la portada (estilo sobrio, centrado)
+\input{../comun/portada-edo}
+\newcommand{\PRotulo}{Apuntes formalizados}
+\newcommand{\PLinea}{Laboratorio de Mecánica y Ondas\quad\textperiodcentered\quad Guía de estudio}
+\newcommand{\PTitulo}{Incertidumbres de medida}
+\newcommand{\PSubtitulo}{lo esencial, formalizado}
+\newcommand{\PTemas}{Marco probabilístico\enspace\textperiodcentered\enspace Distribuciones\enspace\textperiodcentered\enspace
+  Incertidumbre tipo A\enspace\textperiodcentered\enspace Propagación\\
+  Mínimos cuadrados\enspace\textperiodcentered\enspace Welch--Satterthwaite\enspace\textperiodcentered\enspace
+  Receta para los informes}
+\newcommand{\PFigura}{\familiat}
+\newcommand{\PPie}{Densidades $t_\nu$ ($\nu=1,\dots,30$) y su límite gaussiano; las marcas señalan $\pm1{,}96$.}
+\newcommand{\PFormula}{$\displaystyle u^2(y)=\sum_k c_k^2\,u^2(x_k)\qquad\Longrightarrow\qquad
+  U=t_{95,\,\nu_\mathrm{eff}}\,u(y)$}
+\newcommand{\PAutorEt}{Autor}
+\newcommand{\PAutor}{Daniel Martín Guerrero}
+\newcommand{\PProfEt}{Tutores}
+\newcommand{\PProf}{Mario Amado\\ Ivan de Martino\\ Manuel Pino}
+\newcommand{\PEdicion}{Salamanca, curso 2025/2026}
+\newcommand{\PEdicionNota}{Basados en las \emph{Notes on Uncertainty}\\ \emph{in Measurements} (USAL) y la GUM}
 
 \begin{document}
 
-% =========================================================================
-%                                PORTADA
-% =========================================================================
-\portada{%
-  % ---- Motivo: la gaussiana y las t de Student con pocos grados de
-  % libertad, con el intervalo central del 95 % de cada una.
-  \begin{axis}[at={($(O)+(2.2cm,14.3cm)$)}, anchor=south west,
-      width=16.9cm, height=10.4cm, scale only axis=false,
-      xmin=-5.2, xmax=5.2, ymin=0, ymax=0.43,
-      axis lines=none, clip=false, samples=241, domain=-5.2:5.2]
-    % rejilla tenue
-    \foreach \gx in {-4,-3,...,4}{\edef\tmp{\noexpand\draw[grisclaro, line width=0.3pt] (axis cs:\gx,0) -- (axis cs:\gx,0.42);}\tmp}
-    \draw[grispizarra!60, line width=0.5pt] (axis cs:-5.2,0) -- (axis cs:5.2,0);
-    % área central del 95 %
-    \addplot[draw=none, fill=azulclaro!60, domain=-1.96:1.96] {exp(-x^2/2)/sqrt(2*pi)} \closedcycle;
-    \addplot[draw=none, fill=aguamarina!35, domain=-3.18:-1.96] {2/(pi*sqrt(3))*(1+x^2/3)^(-2)} \closedcycle;
-    \addplot[draw=none, fill=aguamarina!35, domain=1.96:3.18] {2/(pi*sqrt(3))*(1+x^2/3)^(-2)} \closedcycle;
-    % curvas
-    \addplot[aguamarina!90!azulpetroleo, line width=1pt] {1/(pi*(1+x^2))};
-    \addplot[azulpetroleo, line width=1.1pt] {2/(pi*sqrt(3))*(1+x^2/3)^(-2)};
-    \addplot[azulprof, line width=1.6pt] {exp(-x^2/2)/sqrt(2*pi)};
-    % marcas de 1,96 y 3,18
-    \foreach \xm/\lb in {-1.96/{-1{,}96}, 1.96/{1{,}96}}{
-      \edef\tmp{\noexpand\draw[azulacero, line width=0.5pt] (axis cs:\xm,0) -- (axis cs:\xm,-0.012)
-        node[anchor=north, font=\noexpand\scriptsize, text=azulacero] {$\lb$};}\tmp}
-    \foreach \xm/\lb in {-3.18/{-3{,}18}, 3.18/{3{,}18}}{
-      \edef\tmp{\noexpand\draw[azulpetroleo, line width=0.5pt] (axis cs:\xm,0) -- (axis cs:\xm,-0.012)
-        node[anchor=north, font=\noexpand\scriptsize, text=azulpetroleo] {$\lb$};}\tmp}
-    % rótulos
-    \draw[grispizarra!70, line width=0.35pt] (axis cs:0.75,0.30) -- (axis cs:1.9,0.36)
-      node[anchor=west, text=azulprof, font=\itshape\small] {gaussiana, $\N(0,1)$};
-    \draw[grispizarra!70, line width=0.35pt] (axis cs:1.55,0.125) -- (axis cs:2.6,0.22)
-      node[anchor=west, text=azulpetroleo, font=\itshape\small] {$t$ de Student, $\nu=3$};
-    \draw[grispizarra!70, line width=0.35pt] (axis cs:-2.6,0.042) -- (axis cs:-3.5,0.15)
-      node[anchor=east, text=aguamarina!70!azulprof, font=\itshape\small] {$t_1$: colas pesadas};
-    \node[text=azulacero, font=\small] at (axis cs:0,0.14) {\SI{95}{\percent}};
-  \end{axis}
-  % ---- Franja: tres ideas de la guía
-  \begin{scope}[shift={($(O)+(2.2cm,12.75cm)$)}, x=1cm, y=1cm]
-    \fill[azulclaro!70] (0,-0.25) rectangle (1.3,0.35);
-    \draw[azulacero, line width=0.5pt] (0,-0.25) -- (0,0.35) (1.3,-0.25) -- (1.3,0.35);
-    \draw[azulacero, line width=0.4pt, {Stealth[length=3pt]}-{Stealth[length=3pt]}] (0,-0.42) -- (1.3,-0.42);
-    \node[anchor=north, font=\scriptsize, text=azulacero] at (0.65,-0.45) {$\Delta$};
-    \node[anchor=west, font=\small, text=grispizarra] at (1.5,0.05) {$\sigma=\Delta/\sqrt{12}$};
-    \fill[azulclaro] (4.75,0.05) circle (1.3pt);
-    \node[anchor=west, font=\small, text=grispizarra] at (5.2,0.05) {$u^2(y)=\mathbf{c}^{\mathsf T}\Sigma\,\mathbf{c}$};
-    \fill[azulclaro] (9.0,0.05) circle (1.3pt);
-    \node[anchor=west, font=\small, text=grispizarra] at (9.45,0.05)
-      {$\nu_\mathrm{eff}=u^4(y)\Big/\sum_i c_i^4u^4(x_i)/\nu_i$};
-    \node[anchor=north, text=grispizarra, font=\scshape\scriptsize] at (8.3,-0.75)
-      {\textls[160]{de la varianza al intervalo del 95 por ciento}};
-  \end{scope}
-}{{\itshape\color{azulpetroleo}Lo esencial, formalizado: probabilidad mínima, distribuciones,\\
-  propagación y fórmula de Welch--Satterthwaite}\\[10pt]
-  $\displaystyle u^2(y)=\sum_k c_k^2\,u^2(x_k),\qquad U=t_{95,\nu_\mathrm{eff}}\,u$}
+\portadaEDO
 
-% =========================================================================
-\begin{abstract}
-Guía de estudio para los laboratorios, basada en las \emph{Notes on
-Uncertainty in Measurements} de la Universidad de Salamanca y en la GUM. Reúne
-el marco probabilístico mínimo, las distribuciones que se necesitan, la
-estimación a partir de una muestra, la propagación de incertidumbres, el ajuste
-por mínimos cuadrados, la incertidumbre expandida con la fórmula de
-Welch--Satterthwaite, dos ejemplos resueltos y una receta para los informes.
-\end{abstract}
-
-\maketitle
+% ---- Presentación e índice ------------------------------------------------
 \thispagestyle{plain}
+\begin{center}
+  {\color{turquesa}\small\versal[180]{Presentación}}\\[8pt]
+  \begin{minipage}{0.86\linewidth}\small\color{grispizarra}
+  Guía de estudio para los laboratorios, basada en las \emph{Notes on
+  Uncertainty in Measurements} de la Universidad de Salamanca y en la GUM. Reúne
+  el marco probabilístico mínimo, las distribuciones que se necesitan, la
+  estimación a partir de una muestra, la propagación de incertidumbres, el ajuste
+  por mínimos cuadrados, la incertidumbre expandida con la fórmula de
+  Welch--Satterthwaite, dos ejemplos resueltos y una receta para los informes.
+  \end{minipage}
+\end{center}
+\vspace{14pt}
 
 \setcounter{tocdepth}{1}
-{\small\tableofcontents}
+\begin{center}{\color{turquesa}\small\versal[180]{Índice}}\end{center}
+\vspace{-4pt}
+\makeatletter\@starttoc{toc}\makeatother
+\vspace{10pt}
 
 \begin{destacado}[Cómo leer esto]
 La idea central cabe en una línea: \emph{una medida es una variable aleatoria;

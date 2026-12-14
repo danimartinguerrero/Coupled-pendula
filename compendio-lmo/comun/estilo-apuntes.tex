@@ -1,0 +1,160 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Estilo de los apuntes (sobrio, en la línea de los apuntes de EDO, en claro)
+% Latin Modern, cabeceras en versalitas con filete fino, secciones con el
+% número en azul y un filete debajo, cajas de marco fino con el título en
+% una pestaña y viñetas cuadradas.
+% Uso: \documentclass[a4paper,11pt,twoside]{article} + \input{../comun/estilo-apuntes}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- IDIOMA, TIPOGRAFÍA -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[final]{microtype}
+\linespread{1.04}
+
+% --- MATEMÁTICAS Y UNIDADES ------------------------------------------------
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{bm}
+\usepackage{siunitx}
+\sisetup{
+  output-decimal-marker = {,},
+  group-minimum-digits  = 4,
+  group-digits          = integer,
+  group-separator       = {\,},
+  per-mode              = symbol,
+  separate-uncertainty  = true,
+  detect-all            = false
+}
+
+% --- PÁGINA Y COLORES ---------------------------------------------------------
+\usepackage[a4paper,top=2.7cm,bottom=2.6cm,inner=2.5cm,outer=2.5cm,headheight=14pt,headsep=0.7cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{azulprof}{HTML}{0A1736}
+\definecolor{azulacero}{HTML}{173A82}
+\definecolor{azulpetroleo}{HTML}{2353A8}
+\definecolor{turquesa}{HTML}{3D74C7}
+\definecolor{aguamarina}{HTML}{93B4E2}
+\definecolor{azulclaro}{HTML}{C2D3EC}
+\definecolor{grispizarra}{HTML}{3E4859}
+\definecolor{grisclaro}{HTML}{E3E8F1}
+\definecolor{azulfondo}{HTML}{F5F7FB}
+\definecolor{ambar}{HTML}{B7791F}
+\usepackage{tikz}
+\usetikzlibrary{babel, arrows.meta, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{placeins}
+
+% --- CABECERAS: versalitas espaciadas y filete fino -------------------------
+\usepackage{fancyhdr}
+\newcommand{\cabecera}[1]{{\color{grispizarra}\footnotesize\scshape\textls[110]{#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\cabecera{\CabeceraImpar}}
+\fancyhead[RO]{\color{grispizarra}\footnotesize\thepage}
+\fancyhead[LE]{\color{grispizarra}\footnotesize\thepage}
+\fancyhead[RE]{\cabecera{\CabeceraPar}}
+\renewcommand{\headrule}{{\color{azulclaro}\hrule height 0.4pt}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}%
+  \fancyfoot[C]{\color{grispizarra}\footnotesize\thepage}}
+
+% --- SECCIONES -------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}{\needspace{8\baselineskip}\normalfont\Large\bfseries\color{azulprof}}
+  {\color{turquesa}\thesection}{0.75em}{}[\vspace{3pt}{\color{azulclaro}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 2pt}{10pt}
+\titleformat{\subsection}{\needspace{6\baselineskip}\normalfont\large\bfseries\color{azulprof}}
+  {\color{turquesa}\thesubsection}{0.75em}{}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+
+% Índice: secciones en negrita con la página en azul; apartados, más pequeños
+\usepackage{titletoc}
+\titlecontents{section}[1.8em]{\addvspace{7pt}\bfseries\color{azulprof}}
+  {\contentslabel[\color{turquesa}\thecontentslabel]{1.8em}}{}
+  {\hfill\color{turquesa}\contentspage}
+\titlecontents{subsection}[3.9em]{\addvspace{1pt}\small\color{grispizarra}}
+  {\contentslabel[\thecontentslabel]{2.1em}}{}
+  {\titlerule*[0.6pc]{.}\contentspage}
+
+% --- LISTAS: viñetas cuadradas azules ----------------------------------------
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, topsep=4pt,
+  label={\color{turquesa}\rule[0.22ex]{0.42em}{0.42em}}}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=2pt, topsep=4pt,
+  label={\color{turquesa}\bfseries\arabic*.}}
+
+% --- ENLACES ------------------------------------------------------------------
+\usepackage[colorlinks=true, linkcolor=azulacero, citecolor=azulacero,
+            urlcolor=azulacero, plainpages=false, pdfusetitle=false]{hyperref}
+\usepackage[spanish,nameinlink]{cleveref}
+
+% --- ENUNCIADOS ---------------------------------------------------------------
+\usepackage{amsthm}
+\newtheoremstyle{apuntes}{9pt}{9pt}{\itshape}{}%
+  {\bfseries\color{turquesa}}{.}{0.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\color{grispizarra}\ (#3)}}
+\newtheoremstyle{apuntesobs}{7pt}{7pt}{\normalfont}{}%
+  {\itshape\color{turquesa}}{.}{0.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\upshape\color{grispizarra}\ (#3)}}
+\theoremstyle{apuntes}
+\newtheorem*{teorema*}{Teorema}
+\newtheorem*{proposicion*}{Proposición}
+\theoremstyle{apuntesobs}
+\newtheorem{observacion}{Observación}[section]
+\renewcommand{\qedsymbol}{{\color{turquesa}\rule{0.5em}{0.5em}}}
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}%
+  \normalfont\topsep6pt\relax
+  \trivlist\item[\hskip\labelsep{\itshape\color{turquesa}#1.}]\ignorespaces}
+  {\popQED\endtrivlist\ignorespacesafterend}
+\renewcommand{\proofname}{Demostración}
+
+% --- CAJAS: marco fino y título en una pestaña ---------------------------------
+\tcbset{pestana/.style={enhanced, sharp corners, colback=white, colframe=turquesa!70,
+  boxrule=0.5pt, left=9pt, right=9pt, top=9pt, bottom=6pt,
+  before skip=16pt, after skip=12pt,
+  attach boxed title to top left={xshift=10pt, yshift*=-\tcboxedtitleheight/2},
+  boxed title style={colback=white, colframe=turquesa!70, boxrule=0.5pt, sharp corners,
+                     left=4pt, right=4pt, top=1.5pt, bottom=1.5pt},
+  coltitle=turquesa, fonttitle=\footnotesize\scshape}}
+% Método o resultado clave
+\newtcolorbox{metodo}[2][]{pestana, title={\textls[110]{#2}}, #1}
+% Ejemplo resuelto, numerado
+\newtcolorbox[auto counter]{ejemplo}[1]{pestana, breakable,
+  title={\textls[110]{Ejemplo \thetcbcounter}\ \textperiodcentered\ \upshape\normalsize #1}}
+% Nota destacada: filete ámbar a la izquierda, fondo tenue
+\newtcolorbox{destacado}[1][]{enhanced, sharp corners, frame hidden, colback=azulfondo,
+  borderline west={1.4pt}{0pt}{ambar}, left=10pt, right=9pt, top=7pt, bottom=7pt,
+  before skip=12pt, after skip=12pt,
+  before upper={\ifx\relax#1\relax\else{\color{ambar}\footnotesize\scshape\textls[110]{#1}.}\ \fi}}
+
+\crefname{section}{sección}{secciones}
+\Crefname{section}{Sección}{Secciones}
+\crefname{subsection}{apartado}{apartados}
+\crefname{table}{tabla}{tablas}
+\crefname{figure}{figura}{figuras}
+\crefname{equation}{ecuación}{ecuaciones}
+\crefformat{equation}{ecuación~(#2#1#3)}
+\Crefformat{equation}{Ecuación~(#2#1#3)}
+
+% --- GRÁFICAS Y PIES ---------------------------------------------------------
+\pgfplotsset{
+  datos/.style={
+    tick label style={font=\scriptsize}, label style={font=\small},
+    axis lines=left, axis line style={grispizarra!80},
+    every tick/.style={grispizarra}, grid=none,
+    legend style={font=\scriptsize, draw=none, fill=none, cells={anchor=west}},
+    legend cell align=left,
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    scaled ticks=false,
+  },
+}
+\usepackage[font={small,color=grispizarra}, labelfont={sc,color=turquesa}, labelsep=period,
+            margin=0.6cm, justification=justified]{caption}
+\renewcommand{\arraystretch}{1.15}

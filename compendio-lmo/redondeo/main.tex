@@ -4,15 +4,25 @@
 \hypersetup{pdftitle={Práctica 8 · Anexo: redondeo y ajuste ponderado},
             pdfauthor={Daniel Martín Guerrero}}
 
-% Datos de la portada
-\newcommand{\RotuloDoc}{Práctica 8 \textperiodcentered\ Anexo}
-\newcommand{\TituloDoc}{Redondeo y ajuste\\ por mínimos cuadrados\\ ponderados}
-\newcommand{\TipoDoc}{Anexo al informe}
-\renewcommand{\RotuloAutores}{Autor}
-\newcommand{\AutoresDoc}{Daniel Martín Guerrero}
-\newcommand{\FechaDoc}{2026}
-\renewcommand{\AlturaTitulo}{11.7cm}
-\renewcommand{\TamTitulo}{29}
+% Datos de la portada (estilo sobrio, centrado)
+\input{../comun/portada-edo}
+\newcommand{\PRotulo}{Anexo a la práctica 8}
+\newcommand{\PLinea}{Laboratorio de Mecánica y Ondas\quad\textperiodcentered\quad Efecto Doppler}
+\newcommand{\PTitulo}{Redondeo y ajuste}
+\newcommand{\PSubtitulo}{por mínimos cuadrados ponderados}
+\newcommand{\PTemas}{El criterio de redondeo\enspace\textperiodcentered\enspace La función \texttt{redondea}\enspace\textperiodcentered\enspace
+  Pesos y varianza efectiva\enspace\textperiodcentered\enspace Medias ponderadas\\ Iteración y convergencia\enspace\textperiodcentered\enspace
+  Bondad del ajuste: $\chi^2$\enspace\textperiodcentered\enspace La $t$ de Student\enspace\textperiodcentered\enspace Del código al resultado}
+\newcommand{\PFigura}{\elipseschi}
+\newcommand{\PPie}{Curvas de nivel de $\chi^2(a,b)$ en torno al mínimo; la elipse $\Delta\chi^2=1$ fija $u(a)$.}
+\newcommand{\PFormula}{$\displaystyle w_i=\frac{1}{u^2(y_i)+a^2u^2(x_i)}\qquad\Longrightarrow\qquad
+  a=\frac{\langle xy\rangle-\langle x\rangle\langle y\rangle}{\langle x^2\rangle-\langle x\rangle^2},\quad b=\langle y\rangle-a\langle x\rangle$}
+\newcommand{\PAutorEt}{Autor}
+\newcommand{\PAutor}{Daniel Martín Guerrero}
+\newcommand{\PProfEt}{Tutores}
+\newcommand{\PProf}{Mario Amado\\ Ivan de Martino\\ Manuel Pino}
+\newcommand{\PEdicion}{Salamanca, curso 2025/2026}
+\newcommand{\PEdicionNota}{Anexo al informe de la práctica 8}
 
 \title[Práctica 8, anexo: redondeo y ajuste ponderado]{Redondeo y ajuste por mínimos cuadrados ponderados}
 \author[Laboratorio de Mecánica y Ondas]{Daniel Martín Guerrero}
@@ -24,52 +34,7 @@
 % =========================================================================
 %                                PORTADA
 % =========================================================================
-\portada{%
-  % ---- Motivo: un ajuste ponderado. Cada punto se dibuja con un tamaño
-  % proporcional a su peso; el punto impreciso arrastra la recta sin pesos
-  % (discontinua) pero apenas mueve la ponderada (continua).
-  \begin{scope}[shift={($(O)+(2.2cm,14.55cm)$)}, x=1cm, y=0.86cm]
-    \draw[grisclaro, line width=0.4pt] (0,0) -- (16.6,0);
-    \foreach \gx in {2,4,...,16}{\draw[grisclaro, line width=0.3pt] (\gx,0) -- (\gx,10.2);}
-    \foreach \gy in {2,4,...,10}{\draw[grisclaro, line width=0.3pt] (0,\gy) -- (16.6,\gy);}
-    % recta sin pesos, arrastrada por el punto anómalo
-    \draw[grispizarra!70, densely dashed, line width=0.7pt] (0.6,4.7) -- (16.2,7.2);
-    % recta ponderada
-    \draw[azulacero, line width=1.4pt] (0.6,1.0) -- (16.2,9.9);
-    % valor teórico
-    \draw[ambar, densely dashed, line width=0.8pt] (0.6,0.2) -- (11.4,10.1);
-    % puntos: (x, y, barra, radio)
-    \foreach \px/\py/\ub/\rr in {2.0/1.82/0.25/0.20, 4.6/3.30/0.18/0.24, 7.0/4.66/0.12/0.30,
-                                 9.4/6.04/0.22/0.22, 11.9/7.45/0.35/0.17, 14.6/9.00/0.5/0.13}{
-      \draw[azulprof, line width=0.6pt] (\px,\py-\ub) -- (\px,\py+\ub);
-      \draw[azulprof, line width=0.6pt] (\px-0.12,\py-\ub) -- (\px+0.12,\py-\ub);
-      \draw[azulprof, line width=0.6pt] (\px-0.12,\py+\ub) -- (\px+0.12,\py+\ub);
-      \fill[azulpetroleo, draw=white, line width=0.6pt] (\px,\py) circle[radius=\rr cm];}
-    % punto anómalo: barra enorme, peso casi nulo
-    \draw[aguamarina, line width=0.8pt] (5.2,7.4) -- (14.4,7.4);
-    \draw[aguamarina, line width=0.8pt] (5.2,7.2) -- (5.2,7.6);
-    \draw[aguamarina, line width=0.8pt] (14.4,7.2) -- (14.4,7.6);
-    \fill[white, draw=aguamarina, line width=1pt] (9.8,7.4) circle[radius=0.09cm];
-    % rótulos
-    \node[anchor=west, text=grispizarra, font=\itshape\small] at (11.6,6.55) {sin pesos};
-    \node[anchor=west, text=azulacero, font=\itshape\small] at (14.0,10.35) {ponderado};
-    \node[anchor=south, text=ambar!90!black, font=\itshape\small] at (9.0,10.3) {$\tilde v_\mathrm{s}\,x$};
-    \draw[grispizarra!70, line width=0.35pt] (9.8,7.5) -- (8.2,8.8)
-      node[anchor=south east, text=grispizarra, font=\itshape\small, inner sep=1pt] {punto anómalo, $w\approx 0$};
-    \draw[grispizarra!70, line width=0.35pt] (7.0,4.36) -- (8.3,2.6)
-      node[anchor=north west, text=grispizarra, font=\itshape\small, inner sep=1pt] {$w_i = 1/u_i^2$: el tamaño es el peso};
-  \end{scope}
-  % ---- Franja: la primera cifra decide el corte
-  \begin{scope}[shift={($(O)+(2.2cm,13.05cm)$)}, x=1cm, y=1cm]
-    \node[anchor=west, font=\Large, text=grispizarra] at (0,0)
-      {$0{,}0\,\textcolor{azulacero}{\mathbf{1}}\,1\,8 \;\longrightarrow\; 0{,}0\textcolor{azulacero}{\mathbf{1}}2$};
-    \node[anchor=west, font=\small, text=grispizarra] at (6.4,0.12)
-      {$\lfloor\log_{10}0{,}0118\rfloor=-2$\quad\textperiodcentered\quad primera cifra $=1$\quad\textperiodcentered\quad se conservan dos};
-    \node[anchor=north, text=grispizarra, font=\scshape\scriptsize] at (8.3,-0.55)
-      {\textls[160]{los pesos deciden la recta; la primera cifra decide el corte}};
-  \end{scope}
-}{$\displaystyle w_i=\frac{1}{u^2(y_i)+a^2u^2(x_i)}$,\qquad
-  $\displaystyle a=\frac{\langle xy\rangle-\langle x\rangle\langle y\rangle}{\langle x^2\rangle-\langle x\rangle^2}$}
+\portadaEDO
 
 % =========================================================================
 \begin{abstract}

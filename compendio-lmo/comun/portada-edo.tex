@@ -1,0 +1,111 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Portada sobria, centrada (en la línea de los apuntes de EDO, en claro)
+% Logotipo, filete, rótulos en versalitas espaciadas, título, un único
+% dibujo de trazo fino con su pie y una fórmula; al pie, tres columnas.
+% Se rellenan estas macros antes de \portadaEDO:
+%   \PRotulo \PLinea \PTitulo \PSubtitulo \PTemas \PFigura \PPie \PFormula
+%   \PAutorEt \PAutor \PProfEt \PProf \PEdicion \PEdicionNota
+% Requiere tikz (calc) y los colores azulprof, turquesa, grispizarra,
+% azulclaro.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\versal}[2][120]{{\scshape\textls[#1]{#2}}}
+\newcommand{\portadaEDO}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (N) at (current page.north);
+  % logotipo y filete
+  \node[anchor=north, inner sep=0] at ($(N)+(0,-2.35cm)$)
+    {\includegraphics[height=1.35cm]{../comun/logo-usal-azul.png}};
+  \draw[azulclaro, line width=0.5pt] ($(N)+(-8.3cm,-4.35cm)$) -- ($(N)+(8.3cm,-4.35cm)$);
+  \node[anchor=north, text=grispizarra, font=\small] at ($(N)+(0,-5.0cm)$)
+    {\versal[150]{Facultad de Ciencias\quad\textperiodcentered\quad Grado en Física}};
+  % rótulos
+  \node[anchor=north, text=turquesa, font=\small] at ($(N)+(0,-6.25cm)$) {\versal[180]{\PRotulo}};
+  \node[anchor=north, text=grispizarra, font=\small] at ($(N)+(0,-6.95cm)$) {\versal[150]{\PLinea}};
+  % título
+  \node[anchor=north, text=azulprof, align=center, font=\fontsize{30}{36}\selectfont\bfseries]
+    at ($(N)+(0,-8.3cm)$) {\PTitulo};
+  \node[anchor=north, text=azulprof, align=center, font=\fontsize{19}{24}\selectfont\bfseries]
+    at ($(N)+(0,-9.75cm)$) {\PSubtitulo};
+  \draw[turquesa, line width=0.6pt] ($(N)+(-1.2cm,-11.05cm)$) -- ($(N)+(1.2cm,-11.05cm)$);
+  \node[anchor=north, text=grispizarra, align=center, text width=15.4cm, font=\small\itshape]
+    at ($(N)+(0,-11.55cm)$) {\PTemas};
+  % dibujo, su pie y la fórmula
+  \begin{scope}[shift={($(N)+(0,-17.6cm)$)}]
+    \PFigura
+  \end{scope}
+  \node[anchor=north, text=grispizarra, font=\scriptsize\itshape] at ($(N)+(0,-21.75cm)$) {\PPie};
+  \node[anchor=north, text=azulprof] at ($(N)+(0,-22.45cm)$) {\PFormula};
+  % pie: tres columnas
+  \draw[azulclaro, line width=0.5pt] ($(N)+(-8.3cm,-24.05cm)$) -- ($(N)+(8.3cm,-24.05cm)$);
+  \node[anchor=north west, align=left, inner sep=0, text width=5.4cm] at ($(N)+(-8.3cm,-24.7cm)$)
+    {{\color{turquesa}\footnotesize\versal[150]{\PAutorEt}}\\[4pt]{\color{azulprof}\PAutor}};
+  \node[anchor=north, align=center, inner sep=0, text width=5.4cm] at ($(N)+(0,-24.7cm)$)
+    {{\color{turquesa}\footnotesize\versal[150]{\PProfEt}}\\[4pt]{\color{azulprof}\PProf}};
+  \node[anchor=north east, align=right, inner sep=0, text width=5.4cm] at ($(N)+(8.3cm,-24.7cm)$)
+    {{\color{turquesa}\footnotesize\versal[150]{Edición}}\\[4pt]{\color{azulprof}\PEdicion}\\[2pt]
+     {\color{grispizarra}\footnotesize\PEdicionNota}};
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}}
+
+% ---- Dibujos de trazo fino ------------------------------------------------
+% Retrato de fase del péndulo simple: libraciones (cerradas), separatriz y
+% rotaciones (abiertas), en theta de -pi a 3 pi: dos «ojos» enlazados.
+\newcommand{\retratopendulo}{%
+  \begin{scope}[x=0.82cm, y=1.05cm]
+    % rotaciones: p = ±sqrt(2(E + cos th)), E > 1
+    \foreach \E/\c in {1.25/40, 1.6/32, 2.05/25, 2.6/18}{
+      \draw[azulpetroleo!\c!white, line width=0.35pt, domain=-3.1416:9.4248, samples=160, smooth]
+        plot (\x-3.1416, {sqrt(2*(\E+cos(\x r)))});
+      \draw[azulpetroleo!\c!white, line width=0.35pt, domain=-3.1416:9.4248, samples=160, smooth]
+        plot (\x-3.1416, {-sqrt(2*(\E+cos(\x r)))});}
+    % libraciones alrededor de 0 y de 2 pi: th = 2 asin(k sin s), p = 2 k cos s
+    \foreach \cx in {0, 6.2832}{
+      \foreach \k/\c in {0.15/90, 0.3/80, 0.45/70, 0.6/60, 0.72/52, 0.83/45, 0.92/38}{
+        \draw[azulacero!\c!white, line width=0.35pt, domain=0:360, samples=120, smooth, variable=\s]
+          plot ({\cx-3.1416+2*asin(\k*sin(\s))*pi/180}, {2*\k*cos(\s)});}
+      \fill[ambar] (\cx-3.1416,0) circle (1.3pt);}
+    % separatriz
+    \draw[azulprof, line width=0.9pt, domain=-3.1416:9.4248, samples=200, smooth]
+      plot (\x-3.1416, {2*cos(\x r/2)});
+    \draw[azulprof, line width=0.9pt, domain=-3.1416:9.4248, samples=200, smooth]
+      plot (\x-3.1416, {-2*cos(\x r/2)});
+    \foreach \cx in {-3.1416, 3.1416, 9.4248}{\fill[white, draw=azulprof, line width=0.5pt] (\cx-3.1416,0) circle (1.5pt);}
+  \end{scope}}
+
+% Curvas de nivel de chi^2(a, b) alrededor del mínimo, con la proyección
+% que da u(a): elipses concéntricas inclinadas.
+\newcommand{\elipseschi}{%
+  \begin{scope}[rotate=28]
+    \foreach \r/\c in {0.42/90, 0.78/76, 1.15/64, 1.55/53, 1.97/43, 2.42/34, 2.9/26, 3.4/19}{
+      \draw[azulpetroleo!\c!white, line width=0.4pt] (0,0) ellipse ({1.62*\r} and {0.52*\r});}
+    \draw[azulprof, line width=0.9pt] (0,0) ellipse ({1.62*1.38} and {0.52*1.38});
+  \end{scope}
+  \fill[ambar] (0,0) circle (1.6pt);
+  % tangentes verticales a la elipse Delta chi^2 = 1: a ± u(a)
+  \pgfmathsetmacro{\ua}{1.38*sqrt((1.62*cos(28))^2+(0.52*sin(28))^2)}
+  \draw[grispizarra!70, densely dashed, line width=0.35pt] (-\ua,-2.75) -- (-\ua,2.75);
+  \draw[grispizarra!70, densely dashed, line width=0.35pt] (\ua,-2.75) -- (\ua,2.75);
+  \draw[grispizarra!70, line width=0.35pt, {Stealth[length=3pt]}-{Stealth[length=3pt]}] (-\ua,-2.95) -- (\ua,-2.95);
+  \node[font=\scriptsize, text=grispizarra, anchor=north] at (0,-3.0) {$2\,u(a)$};
+  \draw[grispizarra!60, line width=0.3pt, -{Stealth[length=3pt]}] (-6.6,-3.45) -- (6.6,-3.45)
+    node[anchor=west, font=\scriptsize, text=grispizarra] {$a$};
+  \draw[grispizarra!60, line width=0.3pt, -{Stealth[length=3pt]}] (-6.6,-3.45) -- (-6.6,3.2)
+    node[anchor=south, font=\scriptsize, text=grispizarra] {$b$};}
+
+% Densidades t de Student para nu = 1, ..., 30 y la gaussiana límite.
+\newcommand{\familiat}{%
+  \begin{scope}[x=1.55cm, y=10cm, shift={(0,-0.145)}]
+    \foreach \n/\cte in {1/0.318310, 2/0.353553, 3/0.367553, 4/0.375000, 5/0.379607, 6/0.382733, 7/0.384991, 8/0.386699, 9/0.388035, 10/0.389108, 11/0.389990, 12/0.390726, 13/0.391351, 14/0.391887, 15/0.392353, 16/0.392761, 17/0.393122, 18/0.393443, 19/0.393730, 20/0.393989, 21/0.394223, 22/0.394436, 23/0.394631, 24/0.394809, 25/0.394974, 26/0.395126, 27/0.395266, 28/0.395397, 29/0.395519, 30/0.395632}{
+      \pgfmathsetmacro{\c}{12+2.6*\n}
+      \draw[azulpetroleo!\c!white, line width=0.35pt, domain=-5:5, samples=140, smooth]
+        plot (\x, {\cte*(1+\x*\x/\n)^(-(\n+1)/2)});}
+    \draw[azulprof, line width=0.9pt, domain=-5:5, samples=160, smooth]
+      plot (\x, {exp(-\x*\x/2)/sqrt(2*pi)});
+    \draw[grispizarra!60, line width=0.3pt] (-5,0) -- (5,0);
+    \foreach \t in {-1.96, 1.96}{\draw[ambar, line width=0.5pt] (\t,0) -- (\t,-0.012);}
+    \node[font=\scriptsize, text=ambar!90!black, anchor=north] at (-1.96,-0.014) {$-1{,}96$};
+    \node[font=\scriptsize, text=ambar!90!black, anchor=north] at (1.96,-0.014) {$1{,}96$};
+  \end{scope}}
