@@ -1,0 +1,620 @@
+\documentclass[a4paper,11pt]{amsart}
+\input{../comun/estilo}
+
+\hypersetup{pdftitle={Práctica 8 · Anexo: redondeo y ajuste ponderado},
+            pdfauthor={Daniel Martín Guerrero}}
+
+% Datos de la portada
+\newcommand{\RotuloDoc}{Práctica 8 \textperiodcentered\ Anexo}
+\newcommand{\TituloDoc}{Redondeo y ajuste\\ por mínimos cuadrados\\ ponderados}
+\newcommand{\TipoDoc}{Anexo al informe}
+\renewcommand{\RotuloAutores}{Autor}
+\newcommand{\AutoresDoc}{Daniel Martín Guerrero}
+\newcommand{\FechaDoc}{2026}
+\renewcommand{\AlturaTitulo}{11.7cm}
+\renewcommand{\TamTitulo}{29}
+
+\title[Práctica 8, anexo: redondeo y ajuste ponderado]{Redondeo y ajuste por mínimos cuadrados ponderados}
+\author[Laboratorio de Mecánica y Ondas]{Daniel Martín Guerrero}
+\address{Grado en Física, Facultad de Ciencias, Universidad de Salamanca, Salamanca, España}
+\date{}
+
+\begin{document}
+
+% =========================================================================
+%                                PORTADA
+% =========================================================================
+\portada{%
+  % ---- Motivo: un ajuste ponderado. Cada punto se dibuja con un tamaño
+  % proporcional a su peso; el punto impreciso arrastra la recta sin pesos
+  % (discontinua) pero apenas mueve la ponderada (continua).
+  \begin{scope}[shift={($(O)+(2.2cm,14.55cm)$)}, x=1cm, y=0.86cm]
+    \draw[grisclaro, line width=0.4pt] (0,0) -- (16.6,0);
+    \foreach \gx in {2,4,...,16}{\draw[grisclaro, line width=0.3pt] (\gx,0) -- (\gx,10.2);}
+    \foreach \gy in {2,4,...,10}{\draw[grisclaro, line width=0.3pt] (0,\gy) -- (16.6,\gy);}
+    % recta sin pesos, arrastrada por el punto anómalo
+    \draw[grispizarra!70, densely dashed, line width=0.7pt] (0.6,4.7) -- (16.2,7.2);
+    % recta ponderada
+    \draw[azulacero, line width=1.4pt] (0.6,1.0) -- (16.2,9.9);
+    % valor teórico
+    \draw[ambar, densely dashed, line width=0.8pt] (0.6,0.2) -- (11.4,10.1);
+    % puntos: (x, y, barra, radio)
+    \foreach \px/\py/\ub/\rr in {2.0/1.82/0.25/0.20, 4.6/3.30/0.18/0.24, 7.0/4.66/0.12/0.30,
+                                 9.4/6.04/0.22/0.22, 11.9/7.45/0.35/0.17, 14.6/9.00/0.5/0.13}{
+      \draw[azulprof, line width=0.6pt] (\px,\py-\ub) -- (\px,\py+\ub);
+      \draw[azulprof, line width=0.6pt] (\px-0.12,\py-\ub) -- (\px+0.12,\py-\ub);
+      \draw[azulprof, line width=0.6pt] (\px-0.12,\py+\ub) -- (\px+0.12,\py+\ub);
+      \fill[azulpetroleo, draw=white, line width=0.6pt] (\px,\py) circle[radius=\rr cm];}
+    % punto anómalo: barra enorme, peso casi nulo
+    \draw[aguamarina, line width=0.8pt] (5.2,7.4) -- (14.4,7.4);
+    \draw[aguamarina, line width=0.8pt] (5.2,7.2) -- (5.2,7.6);
+    \draw[aguamarina, line width=0.8pt] (14.4,7.2) -- (14.4,7.6);
+    \fill[white, draw=aguamarina, line width=1pt] (9.8,7.4) circle[radius=0.09cm];
+    % rótulos
+    \node[anchor=west, text=grispizarra, font=\itshape\small] at (11.6,6.55) {sin pesos};
+    \node[anchor=west, text=azulacero, font=\itshape\small] at (14.0,10.35) {ponderado};
+    \node[anchor=south, text=ambar!90!black, font=\itshape\small] at (9.0,10.3) {$\tilde v_\mathrm{s}\,x$};
+    \draw[grispizarra!70, line width=0.35pt] (9.8,7.5) -- (8.2,8.8)
+      node[anchor=south east, text=grispizarra, font=\itshape\small, inner sep=1pt] {punto anómalo, $w\approx 0$};
+    \draw[grispizarra!70, line width=0.35pt] (7.0,4.36) -- (8.3,2.6)
+      node[anchor=north west, text=grispizarra, font=\itshape\small, inner sep=1pt] {$w_i = 1/u_i^2$: el tamaño es el peso};
+  \end{scope}
+  % ---- Franja: la primera cifra decide el corte
+  \begin{scope}[shift={($(O)+(2.2cm,13.05cm)$)}, x=1cm, y=1cm]
+    \node[anchor=west, font=\Large, text=grispizarra] at (0,0)
+      {$0{,}0\,\textcolor{azulacero}{\mathbf{1}}\,1\,8 \;\longrightarrow\; 0{,}0\textcolor{azulacero}{\mathbf{1}}2$};
+    \node[anchor=west, font=\small, text=grispizarra] at (6.4,0.12)
+      {$\lfloor\log_{10}0{,}0118\rfloor=-2$\quad\textperiodcentered\quad primera cifra $=1$\quad\textperiodcentered\quad se conservan dos};
+    \node[anchor=north, text=grispizarra, font=\scshape\scriptsize] at (8.3,-0.55)
+      {\textls[160]{los pesos deciden la recta; la primera cifra decide el corte}};
+  \end{scope}
+}{$\displaystyle w_i=\frac{1}{u^2(y_i)+a^2u^2(x_i)}$,\qquad
+  $\displaystyle a=\frac{\langle xy\rangle-\langle x\rangle\langle y\rangle}{\langle x^2\rangle-\langle x\rangle^2}$}
+
+% =========================================================================
+\begin{abstract}
+Cuando hacemos una gráfica con ajuste, el código se encarga de dos tareas:
+calcular la recta que mejor describe los datos, teniendo en cuenta lo fiable
+que es cada punto, y presentar el resultado con el número correcto de cifras
+significativas. En este anexo al informe de la práctica~8 recorremos el
+código línea a línea con los números reales del ajuste de la velocidad del
+sonido (caso~1 del informe): $v$ frente a $x=1-f_\mathrm{E}/f_\mathrm{R}$. Primero,
+la función \cod{redondea}, que aplica el criterio de redondeo del informe;
+después, la función \cod{ajuste_ponderado}, que calcula la recta por mínimos
+cuadrados ponderados con varianza efectiva, corrige las incertidumbres con
+$\chi^2/\nu$ y da el intervalo al \SI{95}{\percent} con la $t$ de Student.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+
+% =========================================================================
+\section{Objetivo}\label{sec:objetivo}
+
+Cuando hacemos una gráfica con ajuste, el código se encarga de dos tareas:
+\begin{itemize}
+  \item calcular la recta que mejor describe los datos, teniendo en cuenta lo
+        fiable que es cada punto;
+  \item presentar el resultado con el número correcto de cifras significativas.
+\end{itemize}
+Vamos a recorrer el código línea a línea con los números reales del ajuste de
+la velocidad del sonido (caso~1 del informe): $v$ frente a $x=1-f_\mathrm{E}/f_\mathrm{R}$.
+
+% =========================================================================
+\section{El redondeo}\label{sec:redondeo}
+
+\subsection{Criterio de redondeo}
+En el informe seguimos este criterio:
+\begin{metodo}{Criterio del informe}
+\begin{itemize}[topsep=2pt]
+  \item la incertidumbre se da con una cifra significativa;
+  \item si esa cifra es un 1, se conservan dos;
+  \item el valor se redondea a la misma posición decimal.
+\end{itemize}
+\end{metodo}
+
+\begin{table}[h]
+\centering
+\caption{Los dos ejemplos que nos acompañarán en toda esta sección.}\label{tab:ejemplos}
+\begin{tabular}{@{}l l c l@{}}
+\toprule
+ & Sin redondear & 1.ª cifra & Resultado\\
+\midrule
+A & $0{,}353\,17 \pm 0{,}011\,8$ & 1 & $0{,}353 \pm 0{,}012$\\
+B & $244{,}66 \pm 88{,}6$        & 8 & $(2{,}4 \pm 0{,}9)\times 10^{2}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{La función \texttt{redondea}}
+Recibe el valor y su incertidumbre sin redondear y devuelve dos textos listos
+para el informe:
+\begin{codigo}
+def redondea(valor, incertidumbre):
+    exp = math.floor(math.log10(abs(incertidumbre)))
+    primera = int(abs(incertidumbre) / 10**exp)
+    decimales = -(exp - 1) if primera == 1 else -exp
+    v, u = round(valor, decimales), round(incertidumbre, decimales)
+    d = max(decimales, 0)
+    return f"{v:.{d}f}".replace(".", ","), f"{u:.{d}f}".replace(".", ",")
+\end{codigo}
+Cada una de sus líneas es uno de los cuatro pasos que siguen.
+
+\subsection{Paso 1: posición de la primera cifra}
+\begin{codigo}
+exp = math.floor(math.log10(abs(incertidumbre)))
+\end{codigo}
+El logaritmo decimal responde a la pregunta: ¿a qué número hay que elevar 10
+para obtener este? Si el número cae entre dos potencias, su logaritmo cae
+entre los dos enteros (\cref{tab:log}): $\log_{10}(88{,}6)\approx 1{,}95$ y
+$\log_{10}(0{,}0118)\approx -1{,}93$. El \cod{abs(...)} garantiza que el número
+sea positivo.
+
+\begin{table}[h]
+\centering
+\begin{minipage}[t]{0.42\linewidth}\centering
+\captionof{table}{Potencias de 10 y su logaritmo.}\label{tab:log}
+\begin{tabular}{@{}r c r@{}}
+\toprule
+Número & Potencia & $\log_{10}$\\
+\midrule
+100 & $10^{2}$ & 2\\
+10 & $10^{1}$ & 1\\
+1 & $10^{0}$ & 0\\
+0,1 & $10^{-1}$ & $-1$\\
+0,01 & $10^{-2}$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}\centering
+\captionof{table}{El papel de \texttt{floor} en los ejemplos.}\label{tab:floor}
+\begin{tabular}{@{}l r r l@{}}
+\toprule
+ & $\log_{10}$ & \texttt{floor} & Posición\\
+\midrule
+A: 0,0118 & $-1{,}93$ & $-2$ & centésimas ($10^{-2}$)\\
+B: 88,6   & $1{,}95$  & $1$  & decenas ($10^{1}$)\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\cod{math.floor} redondea siempre hacia abajo y conserva la parte entera, que
+indica la posición de la primera cifra significativa (\cref{tab:floor}).
+
+\begin{observacion}
+En los negativos, «hacia abajo» significa alejándose del cero: $-1{,}93$ pasa
+a $-2$, no a $-1$, y así debe ser, porque el 1 de $0{,}0118$ está en las
+centésimas.
+\end{observacion}
+
+\subsection{Paso 2: valor de la primera cifra}
+\begin{codigo}
+primera = int(abs(incertidumbre) / 10**exp)
+\end{codigo}
+Dividir entre $10^{\texttt{exp}}$ desplaza la coma hasta dejar la primera
+cifra delante, e \cod{int(...)} corta todo lo que hay detrás:
+\begin{equation}\label{eq:primera}
+\text{A: }\ \frac{0{,}0118}{10^{-2}} = 1{,}18 \;\to\; 1,
+\qquad
+\text{B: }\ \frac{88{,}6}{10^{1}} = 8{,}86 \;\to\; 8.
+\end{equation}
+Ya sabemos dónde está la primera cifra (\cod{exp}) y cuál es (\cod{primera}):
+con eso basta para aplicar el criterio.
+
+\subsection{Paso 3: posición de corte}
+\begin{codigo}
+decimales = -(exp - 1) if primera == 1 else -exp
+\end{codigo}
+\begin{itemize}
+  \item Si la primera cifra es un 1, se conservan dos cifras: se corta una
+        posición más a la derecha, \cod{-(exp - 1)}.
+  \item En otro caso se conserva una: \cod{-exp}.
+\end{itemize}
+\begin{table}[h]
+\centering
+\caption{Posición de corte en los dos ejemplos.}\label{tab:corte}
+\begin{tabular}{@{}l r r l@{}}
+\toprule
+ & \texttt{exp} & \texttt{primera} & \texttt{decimales}\\
+\midrule
+A & $-2$ & 1 & $-(-2-1) = 3$ (milésimas)\\
+B & $1$  & 8 & $-1$ (decenas)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paso 4: redondeo y escritura}
+\begin{codigo}
+v, u = round(valor, decimales), round(incertidumbre, decimales)
+d = max(decimales, 0)
+return f"{v:.{d}f}".replace(".", ","), f"{u:.{d}f}".replace(".", ",")
+\end{codigo}
+\begin{itemize}
+  \item \cod{round} redondea valor e incertidumbre a la misma posición.
+  \item \cod{max(decimales, 0)}: si se redondea a las decenas, no hay
+        decimales que escribir.
+\end{itemize}
+\begin{table}[h]
+\centering
+\caption{Lo que devuelve \texttt{redondea} con los dos ejemplos.}\label{tab:devuelve}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+ & Entrada & Devuelve\\
+\midrule
+A & $0{,}353\,17$; $0{,}011\,8$ & $0{,}353$ y $0{,}012$\\
+B & $244{,}66$; $88{,}6$ & 240 y 90, es decir, $(2{,}4 \pm 0{,}9)\times 10^{2}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{La función \texttt{coma} y dos detalles}
+\begin{codigo}
+def coma(x, d):
+    return f"{x:.{d}f}".replace(".", ",")
+\end{codigo}
+Solo da formato, sin aplicar el criterio de redondeo; se usa para números
+auxiliares como $t_{95,\nu}$ o $\chi^2/\nu$.
+
+\begin{observacion}[empates]
+Los 5 exactos van a la cifra par: \cod{round(0.125, 2)} da $0{,}12$.
+\end{observacion}
+\begin{observacion}[caso límite]
+$u=0{,}0196$ pasa a $0{,}020$ y conserva dos cifras aunque ahora empiece
+por 2; se corrige a mano.
+\end{observacion}
+
+% =========================================================================
+\section{El ajuste ponderado}\label{sec:ajuste}
+
+\subsection{Motivación}
+Cada punto es la media de seis lecturas, con $u^2=s^2/n+\Delta^2/12$, y la
+abscisa $x=1-f_\mathrm{E}/f_\mathrm{R}$ hereda la incertidumbre de las
+frecuencias (\cref{tab:motivacion}).
+
+\begin{table}[h]
+\centering
+\caption{Incertidumbre vertical de cada serie y la horizontal trasladada a la
+vertical, $a\,u(x)$.}\label{tab:motivacion}
+\begin{tabular}{@{}l S[table-format=1.4] S[table-format=1.3]@{}}
+\toprule
+Serie & {$u(y)$ (\si{\meter\per\second})} & {$a\,u(x)$ (\si{\meter\per\second})}\\
+\midrule
+Máxima, acercamiento & 0.0026 & 0.030\\
+Máxima, alejamiento  & 0.0012 & 0.184\\
+Media, acercamiento  & 0.0009 & 0.011\\
+Media, alejamiento   & 0.0008 & 0.015\\
+Mínima, acercamiento & 0.0004 & 0.025\\
+Mínima, alejamiento  & 0.0007 & 0.008\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La incertidumbre horizontal, trasladada a la vertical, es entre 10 y 150 veces
+mayor: el ajuste no puede ignorar la $x$ ni tratar igual todos los puntos.
+
+\subsection{La función \texttt{ajuste\_ponderado}}
+La función completa es la siguiente; en los apartados que siguen la
+recorremos bloque a bloque.
+\begin{codigo}
+def ajuste_ponderado(x, ux, y, uy, modelo="libre"):
+    x, ux, y, uy = (np.asarray(t, float) for t in (x, ux, y, uy))
+    n = len(x)
+    a = np.polyfit(x, y, 1)[0] if modelo == "libre" else (x @ y) / (x @ x)
+    for _ in range(500):
+        w = 1 / (uy**2 + a**2 * ux**2)
+        if modelo == "libre":
+            W = w.sum()
+            m = lambda z: (w * z).sum() / W
+            a_nueva = (m(x * y) - m(x) * m(y)) / (m(x * x) - m(x) ** 2)
+        else:
+            a_nueva = (w * x * y).sum() / (w * x * x).sum()
+        if abs(a_nueva - a) <= 1e-12 * max(1.0, abs(a)):
+            a = a_nueva
+            break
+        a = a_nueva
+    ue = np.sqrt(uy**2 + a**2 * ux**2)
+    w = 1 / ue**2
+    if modelo == "libre":
+        W = w.sum()
+        m = lambda z: (w * z).sum() / W
+        b = m(y) - a * m(x)
+        ua = 1 / math.sqrt(W) / math.sqrt(m(x * x) - m(x) ** 2)
+        ub = ua * math.sqrt(m(x * x))
+        nu = n - 2
+    else:
+        b, ub, nu = 0.0, 0.0, n - 1
+        ua = 1 / math.sqrt((w * x * x).sum())
+    chi2 = float((w * (y - a * x - b) ** 2).sum())
+    factor = max(1.0, math.sqrt(chi2 / nu)) if nu > 0 else 1.0
+    t95 = float(stats.t.ppf(0.975, nu)) if nu > 0 else float("nan")
+    return dict(a=a, b=b, ua=ua * factor, Ua=t95 * ua * factor, ...)
+\end{codigo}
+
+\subsection{Preparación y pendiente inicial}
+\begin{codigo}
+x, ux, y, uy = (np.asarray(t, float) for t in (x, ux, y, uy))
+n = len(x)
+a = np.polyfit(x, y, 1)[0] if modelo == "libre" else (x @ y) / (x @ x)
+\end{codigo}
+\begin{itemize}
+  \item \cod{np.asarray}: listas a \emph{arrays}, para operar punto a punto.
+  \item Pendiente de partida: el ajuste sin pesos de \cod{np.polyfit}.
+\end{itemize}
+En el caso~1 la pendiente de partida es $a_0=\SI{82.4}{\meter\per\second}$:
+el ajuste básico, arrastrado por el punto anómalo.
+
+\subsection{Pesos y varianza efectiva}
+\begin{codigo}
+w = 1 / (uy**2 + a**2 * ux**2)
+\end{codigo}
+Peso de cada punto:
+\begin{equation}\label{eq:pesos}
+w_i=\frac{1}{u_i^2},\qquad u_i^2=u^2(y_i)+a^2u^2(x_i).
+\end{equation}
+\begin{itemize}
+  \item Un punto con el doble de incertidumbre pesa cuatro veces menos: los
+        puntos precisos mandan en la recta.
+  \item ¿Por qué $a^2$? Un error horizontal $\delta x$ equivale a uno vertical
+        $a\,\delta x$; como $w_i$ depende de $a$, el cálculo se itera.
+\end{itemize}
+
+\subsection{La media ponderada}
+\begin{codigo}
+W = w.sum()
+m = lambda z: (w * z).sum() / W
+\end{codigo}
+\cod{lambda} define una función en una línea; \cod{z} es solo el nombre de su
+argumento. \cod{m} calcula la media ponderada:
+\begin{equation}\label{eq:media}
+\langle z\rangle=\frac{\sum_i w_i z_i}{\sum_i w_i}.
+\end{equation}
+
+\begin{table}[h]
+\centering
+\begin{minipage}[c]{0.5\linewidth}\centering
+\captionof{table}{Medias ponderadas en el caso~1.}\label{tab:medias}
+\begin{tabular}{@{}l c r@{}}
+\toprule
+Llamada & Calcula & Caso 1\\
+\midrule
+\texttt{m(x)}   & $\langle x\rangle$   & $3{,}27\times10^{-4}$\\
+\texttt{m(y)}   & $\langle y\rangle$   & $-0{,}0214$\\
+\texttt{m(x*x)} & $\langle x^2\rangle$ & $6{,}49\times10^{-7}$\\
+\texttt{m(x*y)} & $\langle xy\rangle$  & $1{,}26\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}
+\begin{destacado}[Ejemplo]
+\raggedright
+Con pesos $(1,1,2)$ y valores $(10,20,40)$, $\langle z\rangle=110/4=27{,}5$,
+mayor que la media aritmética ($23{,}3$), porque el 40 pesa el doble.
+\end{destacado}
+\end{minipage}
+\end{table}
+
+\subsection{La pendiente ponderada}
+\begin{codigo}
+a_nueva = (m(x * y) - m(x) * m(y)) / (m(x * x) - m(x) ** 2)
+\end{codigo}
+Mínimos cuadrados ponderados: minimizando
+$\chi^2=\sum_i w_i\,(y_i-ax_i-b)^2$ respecto de $a$ y $b$,
+\begin{equation}\label{eq:pendiente}
+a=\frac{\langle xy\rangle-\langle x\rangle\langle y\rangle}{\langle x^2\rangle-\langle x\rangle^2},
+\qquad b=\langle y\rangle-a\langle x\rangle.
+\end{equation}
+\begin{itemize}
+  \item El numerador es una «covarianza» ponderada entre $x$ e $y$, y el
+        denominador, una «varianza» ponderada de $x$.
+  \item Con todos los pesos iguales se recuperan las fórmulas básicas.
+\end{itemize}
+
+\subsection{Criterio de convergencia}
+\begin{codigo}
+if abs(a_nueva - a) <= 1e-12 * max(1.0, abs(a)):
+    a = a_nueva
+    break
+a = a_nueva
+\end{codigo}
+\noindent
+\begin{minipage}[c]{0.6\linewidth}
+Si la pendiente apenas cambia (una billonésima relativa), se sale con
+\cod{break}; si no, se da otra vuelta.
+
+El salto de 82 a \SI{244}{\meter\per\second} en la primera vuelta es el
+efecto de los pesos: el punto anómalo deja de arrastrar la recta.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}\centering
+\captionof{table}{Iteraciones.}\label{tab:iter}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Vuelta & $a$ (\si{\meter\per\second})\\
+\midrule
+Inicio & 82,4\\
+1 & 244,279\\
+2 & 244,657\\
+3 & 244,657\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\subsection{Pesos finales}
+\begin{codigo}
+ue = np.sqrt(uy**2 + a**2 * ux**2)
+w = 1 / ue**2
+\end{codigo}
+Con la pendiente ya convergida se recalculan la incertidumbre efectiva de cada
+punto y su peso definitivo (\cref{tab:pesos}).
+
+\begin{table}[h]
+\centering
+\caption{Incertidumbre efectiva y peso relativo de cada serie, ordenadas de más
+a menos peso.}\label{tab:pesos}
+\begin{tabular}{@{}l S[table-format=1.3] l@{\hspace{1.2em}}l@{}}
+\toprule
+Serie & {$u_i$ (\si{\meter\per\second})} & Peso & \\
+\midrule
+Mínima, alejamiento  & 0.008 & \SI{51}{\percent}  & \tikz{\fill[azulpetroleo] (0,0) rectangle (51*0.045,0.18);}\\
+Media, acercamiento  & 0.011 & \SI{26}{\percent}  & \tikz{\fill[azulpetroleo] (0,0) rectangle (26*0.045,0.18);}\\
+Media, alejamiento   & 0.015 & \SI{14}{\percent}  & \tikz{\fill[azulpetroleo] (0,0) rectangle (14*0.045,0.18);}\\
+Mínima, acercamiento & 0.025 & \SI{5}{\percent}   & \tikz{\fill[azulpetroleo] (0,0) rectangle (5*0.045,0.18);}\\
+Máxima, acercamiento & 0.030 & \SI{3.5}{\percent} & \tikz{\fill[azulpetroleo] (0,0) rectangle (3.5*0.045,0.18);}\\
+Máxima, alejamiento  & 0.184 & \SI{0.1}{\percent} & \tikz{\fill[azulpetroleo] (0,0) rectangle (0.1*0.045,0.18);}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El punto anómalo prácticamente no cuenta; las series a velocidad media y
+mínima, las más precisas, deciden la recta.
+
+\subsection{Ordenada e incertidumbres de los parámetros}
+\begin{codigo}
+b = m(y) - a * m(x)
+ua = 1 / math.sqrt(W) / math.sqrt(m(x * x) - m(x) ** 2)
+ub = ua * math.sqrt(m(x * x))
+nu = n - 2
+\end{codigo}
+Incertidumbres de los parámetros:
+\begin{equation}\label{eq:uab}
+u(a)=\frac{1}{\sqrt{\sum_i w_i}\,\sqrt{\langle x^2\rangle-\langle x\rangle^2}},
+\qquad u(b)=u(a)\sqrt{\langle x^2\rangle}.
+\end{equation}
+\begin{itemize}
+  \item $b=\SI{-0.1014}{\meter\per\second}$: la recta pasa por el centro de
+        gravedad ponderado.
+  \item $u(a)=\SI{7.67}{\meter\per\second}$, $u(b)=\SI{0.0062}{\meter\per\second}$ y $\nu=6-2=4$.
+\end{itemize}
+
+\subsection{Bondad del ajuste: \texorpdfstring{$\chi^2$}{chi cuadrado}}
+\begin{codigo}
+chi2 = float((w * (y - a * x - b) ** 2).sum())
+factor = max(1.0, math.sqrt(chi2 / nu)) if nu > 0 else 1.0
+\end{codigo}
+\begin{equation}\label{eq:chi2}
+\chi^2=\sum_i\left(\frac{y_i-ax_i-b}{u_i}\right)^{2}.
+\end{equation}
+\begin{itemize}
+  \item Si las barras de error están bien estimadas, $\chi^2\approx\nu$.
+  \item En el caso~1, $\chi^2=69{,}3$ frente a $\nu=4$: la dispersión supera
+        lo que indican las barras y $u(a)=\SI{7.67}{\meter\per\second}$ es
+        demasiado optimista.
+  \item Se corrige con $\sqrt{69{,}3/4}=4{,}16$; \cod{max(1.0, ...)} impide que
+        la incertidumbre disminuya.
+\end{itemize}
+
+\subsection{La \texorpdfstring{$t$}{t} de Student y el resultado}
+\begin{codigo}
+t95 = float(stats.t.ppf(0.975, nu)) if nu > 0 else float("nan")
+return dict(a=a, b=b, ua=ua * factor, Ua=t95 * ua * factor, ...)
+\end{codigo}
+\cod{stats.t.ppf(0.975, 4)} da el intervalo central del \SI{95}{\percent}:
+$t_{95,4}=2{,}78$, mayor que el $1{,}96$ de la gaussiana porque hay pocos
+puntos (\cref{tab:resultado}).
+
+\begin{table}[h]
+\centering
+\caption{Lo que devuelve \texttt{ajuste\_ponderado} en el caso~1.}\label{tab:resultado}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Clave & Contenido & Caso 1\\
+\midrule
+\texttt{a}  & pendiente              & \SI{244.657}{\meter\per\second}\\
+\texttt{ua} & $u(a)$ corregida       & $7{,}67\times4{,}16=\SI{31.9}{\meter\per\second}$\\
+\texttt{Ua} & $t_{95,4}\,u(a)$       & $2{,}78\times31{,}9=\SI{88.6}{\meter\per\second}$\\
+\texttt{b}, \texttt{Ub} & ordenada   & $\SI{-0.101\pm0.071}{\meter\per\second}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================================
+\section{Del código al resultado}\label{sec:resultado}
+
+La \cref{fig:ajuste} muestra el ajuste completo del caso~1: los seis puntos
+con sus barras, la recta ponderada y, debajo, los residuos normalizados
+$r_i/u_i$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=0.35cm,
+                               x descriptions at=edge bottom},
+                  datos, width=0.92\linewidth, xmin=-1.05, xmax=2.55,
+                  xtick={-1,-0.5,...,2.5}]
+\nextgroupplot[height=6.4cm, ymin=-0.46, ymax=0.46, ylabel={$v$ (\si{\meter\per\second})},
+  ytick={-0.4,-0.2,0,0.2,0.4},
+  legend columns=4, legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=8pt}}]
+  \addplot[ambar, densely dashed, line width=0.9pt, domain=-1.05:2.55, samples=2] {0.3449*x};
+  \addlegendentry{$v=\tilde v_\mathrm{s}\,x$ (valor teórico)}
+  \addplot[azulacero, line width=1pt, domain=-1.05:2.55, samples=2] {0.244657*x-0.1014};
+  \addlegendentry{ajuste ponderado}
+  \addplot[only marks, mark=*, mark size=2pt, azulprof, mark options={fill=azulprof, draw=white, line width=0.3pt},
+           error bars/.cd, x dir=both, x explicit, y dir=both, y explicit,
+           error bar style={azulprof, line width=0.5pt}, error mark options={rotate=90, mark size=2pt, azulprof}]
+    coordinates {(2.18,0.353) +- (0.12,0.0026) (1.23,0.2242) +- (0.04,0.0009) (0.68,0.1272) +- (0.10,0.0004)};
+  \addlegendentry{acercamiento}
+  \addplot[only marks, mark=square*, mark size=1.9pt, azulacero, mark options={fill=azulclaro, draw=azulacero, line width=0.5pt},
+           error bars/.cd, x dir=both, x explicit, y dir=both, y explicit,
+           error bar style={azulacero, line width=0.5pt}, error mark options={rotate=90, mark size=2pt, azulacero}]
+    coordinates {(-0.41,-0.2420) +- (0.06,0.0008) (-0.09,-0.1283) +- (0.03,0.0007)};
+  \addlegendentry{alejamiento}
+  \draw[-{Stealth[length=5pt]}, grispizarra, line width=0.6pt] (axis cs:-0.55,-0.3825) -- (axis cs:-1.03,-0.3825);
+  \node[anchor=west, font=\scriptsize, text=grispizarra, align=left] at (axis cs:-0.53,-0.3825)
+    {máxima, alejamiento: $10^{3}x=-6{,}11$, fuera de escala};
+\nextgroupplot[height=3.2cm, ymin=-4.2, ymax=7.8, ylabel={$r_i/u_i$}, ytick={-3,0,3,6},
+  xlabel={$10^{3}x=10^{3}\,(1-f_\mathrm{E}/f_\mathrm{R})$}]
+  \addplot[grispizarra, densely dashed, line width=0.5pt, domain=-1.05:2.55, samples=2] {0};
+  \addplot[only marks, mark=*, mark size=1.8pt, azulprof, mark options={fill=azulprof, draw=white, line width=0.3pt}]
+    coordinates {(2.18,-2.68) (1.23,2.51) (0.68,2.54)};
+  \addplot[only marks, mark=square*, mark size=1.7pt, azulacero, mark options={fill=azulclaro, draw=azulacero, line width=0.5pt}]
+    coordinates {(-0.41,-2.74) (-0.09,-0.66)};
+  \draw[-{Stealth[length=5pt]}, grispizarra, line width=0.6pt] (axis cs:-0.55,6.2) -- (axis cs:-1.03,6.2);
+  \node[anchor=west, font=\scriptsize, text=grispizarra] at (axis cs:-0.53,6.2) {$r/u\approx 6{,}6$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Velocidad relativa del emisor frente a $x=1-f_\mathrm{E}/f_\mathrm{R}$
+(caso~1). Círculos: acercamiento; cuadrados: alejamiento; barras:
+incertidumbre típica. Recta continua: ajuste ponderado con los seis puntos;
+discontinua: predicción con $\tilde v_\mathrm{s}$. El punto de alejamiento a
+velocidad máxima, fuera de la ventana, se señala con una flecha. Debajo, los
+residuos normalizados $r_i/u_i$.}\label{fig:ajuste}
+\end{figure}
+
+\begin{destacado}[Resultado del caso 1]
+\begin{equation*}
+v_\mathrm{s}=\SI{2.4\pm0.9e2}{\meter\per\second},\qquad
+b=\SI{-0.10\pm0.07}{\meter\per\second}.
+\end{equation*}
+Incertidumbres ampliadas al \SI{95}{\percent}, con $\nu=4$.
+\end{destacado}
+
+% =========================================================================
+\section{Resumen}\label{sec:resumen}
+
+\noindent
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}
+\begin{metodo}{Redondeo}
+\begin{enumerate}[leftmargin=1.4em]
+  \item el logaritmo y \cod{floor} localizan la primera cifra;
+  \item dividir y truncar indica cuál es;
+  \item si es un 1 se conservan dos cifras; si no, una;
+  \item valor e incertidumbre se cortan en la misma posición.
+\end{enumerate}
+\end{metodo}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+\begin{metodo}{Ajuste ponderado}
+\begin{enumerate}[leftmargin=1.4em]
+  \item cada punto pesa $1/u_i^2$, con la varianza efectiva;
+  \item se itera hasta que la pendiente no cambia;
+  \item $b$, $u(a)$ y $u(b)$ se calculan con medias ponderadas;
+  \item $\chi^2/\nu$ indica si hay que corregir las incertidumbres;
+  \item la $t$ de Student da el intervalo al \SI{95}{\percent}.
+\end{enumerate}
+\end{metodo}
+\end{minipage}
+
+\end{document}

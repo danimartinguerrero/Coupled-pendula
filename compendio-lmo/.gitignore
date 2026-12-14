@@ -1,0 +1,7 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+volumen/main.pdf
+volumen/main-doble.pdf

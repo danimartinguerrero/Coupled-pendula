@@ -1,0 +1,647 @@
+\documentclass[a4paper,11pt]{amsart}
+\input{../comun/estilo}
+
+\hypersetup{pdftitle={Incertidumbres de medida: lo esencial, formalizado},
+            pdfauthor={Laboratorio de Mecánica y Ondas}}
+\numberwithin{equation}{section}
+
+% Enunciados sin número, como en los apuntes originales
+\theoremstyle{cienplano}
+\newtheorem*{teorema*}{Teorema}
+\newtheorem*{proposicion*}{Proposición}
+
+% Notación
+\newcommand{\E}{\mathrm{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\cov}{cov}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\R}{\mathbb{R}}
+
+% Datos de la portada
+\newcommand{\RotuloDoc}{Apuntes}
+\newcommand{\TituloDoc}{Incertidumbres de medida}
+\newcommand{\TipoDoc}{Guía de estudio}
+\renewcommand{\RotuloAutores}{Basada en}
+\newcommand{\AutoresDoc}{\emph{Notes on Uncertainty}\\ \emph{in Measurements} (USAL)\\ y la GUM}
+\newcommand{\FechaDoc}{2026}
+\renewcommand{\AlturaTitulo}{10.9cm}
+
+\title[Incertidumbres de medida: lo esencial, formalizado]{Incertidumbres de medida: lo esencial, formalizado}
+\author[Laboratorio de Mecánica y Ondas]{Guía de estudio para los laboratorios}
+\address{Grado en Física, Facultad de Ciencias, Universidad de Salamanca, Salamanca, España}
+\date{}
+
+\begin{document}
+
+% =========================================================================
+%                                PORTADA
+% =========================================================================
+\portada{%
+  % ---- Motivo: la gaussiana y las t de Student con pocos grados de
+  % libertad, con el intervalo central del 95 % de cada una.
+  \begin{axis}[at={($(O)+(2.2cm,14.3cm)$)}, anchor=south west,
+      width=16.9cm, height=10.4cm, scale only axis=false,
+      xmin=-5.2, xmax=5.2, ymin=0, ymax=0.43,
+      axis lines=none, clip=false, samples=241, domain=-5.2:5.2]
+    % rejilla tenue
+    \foreach \gx in {-4,-3,...,4}{\edef\tmp{\noexpand\draw[grisclaro, line width=0.3pt] (axis cs:\gx,0) -- (axis cs:\gx,0.42);}\tmp}
+    \draw[grispizarra!60, line width=0.5pt] (axis cs:-5.2,0) -- (axis cs:5.2,0);
+    % área central del 95 %
+    \addplot[draw=none, fill=azulclaro!60, domain=-1.96:1.96] {exp(-x^2/2)/sqrt(2*pi)} \closedcycle;
+    \addplot[draw=none, fill=aguamarina!35, domain=-3.18:-1.96] {2/(pi*sqrt(3))*(1+x^2/3)^(-2)} \closedcycle;
+    \addplot[draw=none, fill=aguamarina!35, domain=1.96:3.18] {2/(pi*sqrt(3))*(1+x^2/3)^(-2)} \closedcycle;
+    % curvas
+    \addplot[aguamarina!90!azulpetroleo, line width=1pt] {1/(pi*(1+x^2))};
+    \addplot[azulpetroleo, line width=1.1pt] {2/(pi*sqrt(3))*(1+x^2/3)^(-2)};
+    \addplot[azulprof, line width=1.6pt] {exp(-x^2/2)/sqrt(2*pi)};
+    % marcas de 1,96 y 3,18
+    \foreach \xm/\lb in {-1.96/{-1{,}96}, 1.96/{1{,}96}}{
+      \edef\tmp{\noexpand\draw[azulacero, line width=0.5pt] (axis cs:\xm,0) -- (axis cs:\xm,-0.012)
+        node[anchor=north, font=\noexpand\scriptsize, text=azulacero] {$\lb$};}\tmp}
+    \foreach \xm/\lb in {-3.18/{-3{,}18}, 3.18/{3{,}18}}{
+      \edef\tmp{\noexpand\draw[azulpetroleo, line width=0.5pt] (axis cs:\xm,0) -- (axis cs:\xm,-0.012)
+        node[anchor=north, font=\noexpand\scriptsize, text=azulpetroleo] {$\lb$};}\tmp}
+    % rótulos
+    \draw[grispizarra!70, line width=0.35pt] (axis cs:0.75,0.30) -- (axis cs:1.9,0.36)
+      node[anchor=west, text=azulprof, font=\itshape\small] {gaussiana, $\N(0,1)$};
+    \draw[grispizarra!70, line width=0.35pt] (axis cs:1.55,0.125) -- (axis cs:2.6,0.22)
+      node[anchor=west, text=azulpetroleo, font=\itshape\small] {$t$ de Student, $\nu=3$};
+    \draw[grispizarra!70, line width=0.35pt] (axis cs:-2.6,0.042) -- (axis cs:-3.5,0.15)
+      node[anchor=east, text=aguamarina!70!azulprof, font=\itshape\small] {$t_1$: colas pesadas};
+    \node[text=azulacero, font=\small] at (axis cs:0,0.14) {\SI{95}{\percent}};
+  \end{axis}
+  % ---- Franja: tres ideas de la guía
+  \begin{scope}[shift={($(O)+(2.2cm,12.75cm)$)}, x=1cm, y=1cm]
+    \fill[azulclaro!70] (0,-0.25) rectangle (1.3,0.35);
+    \draw[azulacero, line width=0.5pt] (0,-0.25) -- (0,0.35) (1.3,-0.25) -- (1.3,0.35);
+    \draw[azulacero, line width=0.4pt, {Stealth[length=3pt]}-{Stealth[length=3pt]}] (0,-0.42) -- (1.3,-0.42);
+    \node[anchor=north, font=\scriptsize, text=azulacero] at (0.65,-0.45) {$\Delta$};
+    \node[anchor=west, font=\small, text=grispizarra] at (1.5,0.05) {$\sigma=\Delta/\sqrt{12}$};
+    \fill[azulclaro] (4.75,0.05) circle (1.3pt);
+    \node[anchor=west, font=\small, text=grispizarra] at (5.2,0.05) {$u^2(y)=\mathbf{c}^{\mathsf T}\Sigma\,\mathbf{c}$};
+    \fill[azulclaro] (9.0,0.05) circle (1.3pt);
+    \node[anchor=west, font=\small, text=grispizarra] at (9.45,0.05)
+      {$\nu_\mathrm{eff}=u^4(y)\Big/\sum_i c_i^4u^4(x_i)/\nu_i$};
+    \node[anchor=north, text=grispizarra, font=\scshape\scriptsize] at (8.3,-0.75)
+      {\textls[160]{de la varianza al intervalo del 95 por ciento}};
+  \end{scope}
+}{{\itshape\color{azulpetroleo}Lo esencial, formalizado: probabilidad mínima, distribuciones,\\
+  propagación y fórmula de Welch--Satterthwaite}\\[10pt]
+  $\displaystyle u^2(y)=\sum_k c_k^2\,u^2(x_k),\qquad U=t_{95,\nu_\mathrm{eff}}\,u$}
+
+% =========================================================================
+\begin{abstract}
+Guía de estudio para los laboratorios, basada en las \emph{Notes on
+Uncertainty in Measurements} de la Universidad de Salamanca y en la GUM. Reúne
+el marco probabilístico mínimo, las distribuciones que se necesitan, la
+estimación a partir de una muestra, la propagación de incertidumbres, el ajuste
+por mínimos cuadrados, la incertidumbre expandida con la fórmula de
+Welch--Satterthwaite, dos ejemplos resueltos y una receta para los informes.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+
+\begin{destacado}[Cómo leer esto]
+La idea central cabe en una línea: \emph{una medida es una variable aleatoria;
+el resultado es una estimación de su esperanza y la incertidumbre es una
+estimación de su desviación típica}. Todo lo demás (propagación, grados de
+libertad, factores de cobertura, Welch--Satterthwaite) son consecuencias de
+manipular esperanzas y varianzas. La \cref{sec:receta} es la receta práctica
+para los informes; las anteriores explican de dónde sale cada paso.
+\end{destacado}
+
+% =========================================================================
+\section{Marco probabilístico mínimo}\label{sec:marco}
+
+\subsection{Espacio de probabilidad y variable aleatoria}
+Un espacio de probabilidad es una terna $(\Omega,\mathcal F,P)$: $\Omega$ es el
+conjunto de resultados posibles, $\mathcal F$ una $\sigma$-álgebra de sucesos y
+$P:\mathcal F\to[0,1]$ una medida con $P(\Omega)=1$. Una variable aleatoria es
+una función medible $X:\Omega\to\R$. En el laboratorio, $\Omega$ es «todo lo
+que puede pasar al medir» (ruido, tiempo de reacción, temperatura\dots) y $X$
+es la lectura. Nunca necesitarás $\Omega$ explícitamente: basta con la
+distribución de $X$.
+
+\subsection{Función de densidad (PDF)}
+$X$ es continua con densidad $p(x)\ge0$ si para todo intervalo
+\begin{equation}\label{eq:pdf}
+P\bigl(X\in[a,b]\bigr)=\int_a^b p(x)\,\mathrm dx,\qquad \int_{-\infty}^{\infty}p(x)\,\mathrm dx=1.
+\end{equation}
+$p(x)\,\mathrm dx$ es la probabilidad de caer en $[x,x+\mathrm dx]$. Un
+histograma normalizado de $n$ medidas tiende a $p(x)$ cuando $n\to\infty$ y la
+anchura de las barras $\to0$: la PDF describe la población y el histograma, la
+muestra.
+
+\subsection{Esperanza: un operador lineal}
+Para cualquier función $g$,
+\begin{equation}\label{eq:esperanza}
+\E[g(X)]=\int_{-\infty}^{\infty}g(x)\,p(x)\,\mathrm dx.
+\end{equation}
+Es un funcional lineal y positivo sobre el espacio de variables aleatorias
+integrables:
+\begin{equation}\label{eq:linealidad}
+\E[aX+bY+c]=a\,\E[X]+b\,\E[Y]+c,\qquad X\ge0\ \Rightarrow\ \E[X]\ge0.
+\end{equation}
+La linealidad vale siempre, aunque $X$ e $Y$ sean dependientes. Lo que no vale
+en general es $\E[XY]=\E[X]\,\E[Y]$ ni $\E[g(X)]=g(\E[X])$; esto último es el
+origen de que la propagación lineal sea solo aproximada.
+
+\subsection{Media, varianza y momentos}
+\begin{align}
+\mu&\equiv\E[X],\label{eq:media}\\
+\sigma^2&\equiv\Var(X)=\E\bigl[(X-\mu)^2\bigr]=\E[X^2]-\mu^2.\label{eq:varianza}
+\end{align}
+La segunda igualdad sale desarrollando el cuadrado y usando
+\eqref{eq:linealidad}. De la definición se siguen directamente
+\begin{equation}\label{eq:escala}
+\Var(aX+b)=a^2\Var(X),\qquad \sigma(aX+b)=\lvert a\rvert\,\sigma(X).
+\end{equation}
+(Una constante desplaza la distribución, pero no la ensancha.)
+
+\subsection{Covarianza: una forma bilineal}
+\begin{equation}\label{eq:covarianza}
+\Cov(X,Y)=\E\bigl[(X-\mu_X)(Y-\mu_Y)\bigr]=\E[XY]-\mu_X\mu_Y.
+\end{equation}
+Este es el punto donde conecta tu álgebra lineal. Sobre el espacio vectorial de
+variables aleatorias con varianza finita (módulo constantes), $\Cov(\cdot,\cdot)$
+es una forma bilineal simétrica semidefinida positiva, y $\Var(X)=\Cov(X,X)$ es
+su forma cuadrática asociada. Por tanto:
+\begin{itemize}
+  \item \emph{Desarrollo bilineal:} $\Var(X+Y)=\Var X+\Var Y+2\Cov(X,Y)$ y, en general,
+  \begin{equation}\label{eq:bilineal}
+  \Var\Bigl(\sum_i a_iX_i\Bigr)=\sum_{i,j}a_ia_j\Cov(X_i,X_j)=\mathbf a^{\mathsf T}\Sigma\,\mathbf a,
+  \end{equation}
+  con $\Sigma_{ij}=\Cov(X_i,X_j)$ la matriz de covarianzas (simétrica y
+  semidefinida positiva).
+  \item \emph{Cauchy--Schwarz:} $\lvert\Cov(X,Y)\rvert\le\sigma_X\sigma_Y$, de modo
+  que el coeficiente de correlación
+  \begin{equation}\label{eq:correlacion}
+  r(X,Y)=\frac{\Cov(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]
+  \end{equation}
+  es literalmente el coseno del «ángulo» entre $X-\mu_X$ e $Y-\mu_Y$ con este
+  producto escalar. $\lvert r\rvert=1$ si y solo si $Y=aX+b$ casi seguro
+  (igualdad en Cauchy--Schwarz).
+  \item \emph{Independencia $\Rightarrow$ $\Cov=0$} (incorrelación). El recíproco
+  es falso: si $X\sim\N(0,1)$ e $Y=X^2$, entonces $\Cov(X,Y)=\E[X^3]=0$, pero son
+  totalmente dependientes.
+\end{itemize}
+
+\subsection{Población frente a muestra}
+$\mu$, $\sigma^2$, $\Cov$ son propiedades de la distribución y son
+desconocidas. Con datos $\{x_1,\dots,x_n\}$ calculamos \emph{estimadores}, que
+son a su vez variables aleatorias (cambian si repites la serie de medidas). La
+notación de los apuntes del laboratorio distingue $\Var$, $\Cov$ (población) de
+$\var$, $\cov$ (muestra), y aquí se respeta.
+
+% =========================================================================
+\section{Distribuciones que necesitas}\label{sec:distribuciones}
+
+\subsection{Gaussiana (normal)}
+\begin{equation}\label{eq:gauss}
+p(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-(x-\mu)^2/2\sigma^2},\qquad X\sim\N(\mu,\sigma^2).
+\end{equation}
+Queda determinada por $\mu$ y $\sigma^2$, que son exactamente su media y su
+varianza (se comprueba con $\int e^{-t^2/2}\,\mathrm dt=\sqrt{2\pi}$, la paridad
+y una integración por partes). Probabilidades a recordar:
+\begin{equation}\label{eq:probs}
+\begin{aligned}
+P(\lvert X-\mu\rvert\le\sigma)&\simeq\SI{68.3}{\percent}, &
+P(\lvert X-\mu\rvert\le2\sigma)&\simeq\SI{95.4}{\percent},\\
+P(\lvert X-\mu\rvert\le1{,}96\,\sigma)&=\SI{95}{\percent}, &
+P(\lvert X-\mu\rvert\le3\sigma)&\simeq\SI{99.7}{\percent}.
+\end{aligned}
+\end{equation}
+Dos propiedades clave: las combinaciones lineales de gaussianas independientes
+son gaussianas, y la tipificación $Z=(X-\mu)/\sigma\sim\N(0,1)$ reduce todo al
+caso estándar.
+
+\subsection{Uniforme (rectangular)}
+Si $X$ es uniforme de anchura $\Delta$ centrada en $\mu$, $p(x)=1/\Delta$ en
+$[\mu-\Delta/2,\mu+\Delta/2]$ y $0$ fuera. Su varianza:
+\begin{equation}\label{eq:uniforme}
+\sigma^2=\frac1\Delta\int_{-\Delta/2}^{\Delta/2}t^2\,\mathrm dt
+=\frac1\Delta\cdot\frac23\Bigl(\frac\Delta2\Bigr)^{3}=\frac{\Delta^2}{12}
+\quad\Longrightarrow\quad \sigma=\frac{\Delta}{\sqrt{12}}\simeq0{,}29\,\Delta.
+\end{equation}
+Es el modelo para lo que solo conoces por sus cotas; el caso típico es la
+resolución de un instrumento. Si un multímetro marca \SI{3.513}{\volt}, el valor
+está en $[3{,}5125;\,3{,}5135]$\,\si{\volt} sin preferencia, así que
+$\Delta=\SI{e-3}{\volt}$.
+
+\subsection{Chi-cuadrado y \texorpdfstring{$t$}{t} de Student (las que hay detrás de los grados de libertad)}
+Si $Z_1,\dots,Z_\nu$ son $\N(0,1)$ independientes,
+$V=\sum_{k=1}^{\nu}Z_k^2\sim\chi^2_\nu$, con
+\begin{equation}\label{eq:chi2}
+\E[V]=\nu,\qquad \Var(V)=2\nu.
+\end{equation}
+(Basta ver que $\E[Z^4]=3$, de donde $\Var(Z^2)=3-1=2$, y sumar $\nu$ términos
+independientes.) Si además $Z\sim\N(0,1)$ es independiente de $V$,
+\begin{equation}\label{eq:student}
+T=\frac{Z}{\sqrt{V/\nu}}\sim t_\nu\qquad\text{(Student con $\nu$ grados de libertad).}
+\end{equation}
+$t_\nu$ es simétrica como la gaussiana, pero tiene colas más pesadas, porque el
+denominador también fluctúa; cuando $\nu\to\infty$, $t_\nu\to\N(0,1)$. Este es
+todo el contenido de los «factores de cobertura» (\cref{sec:expandida}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[datos, width=0.82\linewidth, height=5.6cm, xmin=-4, xmax=4, ymin=0, ymax=0.42,
+  xlabel={$t$}, ylabel={densidad}, samples=161, domain=-4:4,
+  ytick={0,0.1,0.2,0.3,0.4},
+  legend pos=north east, legend style={fill opacity=1}]
+  \addplot[azulprof, line width=1.2pt] {exp(-x^2/2)/sqrt(2*pi)};
+  \addlegendentry{$\N(0,1)$}
+  \addplot[azulpetroleo, line width=1pt, densely dashed] {2/(pi*sqrt(3))*(1+x^2/3)^(-2)};
+  \addlegendentry{$t_3$}
+  \addplot[aguamarina!90!azulpetroleo, line width=1pt, dotted] {1/(pi*(1+x^2))};
+  \addlegendentry{$t_1$}
+\end{axis}
+\end{tikzpicture}
+\caption{Con pocos grados de libertad, la $t$ concentra menos probabilidad en el
+centro: hace falta un intervalo más ancho para cubrir el \SI{95}{\percent}.}
+\label{fig:student}
+\end{figure}
+
+\subsection{Teorema central del límite (TCL)}
+\begin{teorema*}
+Si $X_1,\dots,X_n$ son independientes e idénticamente distribuidas, con media
+$\mu$ y varianza finita $\sigma^2$, entonces
+\begin{equation}\label{eq:tcl}
+\frac{\bar X-\mu}{\sigma/\sqrt n}\ \xrightarrow[n\to\infty]{\text{en distribución}}\ \N(0,1).
+\end{equation}
+\end{teorema*}
+En la práctica: la media de medidas repetidas es aproximadamente gaussiana
+aunque cada medida no lo sea, y la aproximación suele ser buena ya con $n$
+pequeño. Tres uniformes sumadas ya se parecen mucho a una campana. Por eso todo
+el formalismo gaussiano se aplica a $\bar x$ y a las magnitudes derivadas de ella.
+
+% =========================================================================
+\section{Estimación a partir de una muestra (incertidumbre tipo A)}\label{sec:tipoA}
+
+\subsection{Estimadores básicos}
+Para $n$ medidas $\{x_i\}$ independientes de la misma magnitud:
+\begin{align}
+\bar x&=\frac1n\sum_{i=1}^{n}x_i &&\text{(mejor estimación),}\label{eq:xbar}\\
+s_x^2=\var(x)&=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)^2 &&\text{(varianza muestral),}\label{eq:s2}\\
+u(\bar x)&=\frac{s_x}{\sqrt n},\qquad \nu=n-1 &&\text{(incertidumbre típica de la media).}\label{eq:uxbar}
+\end{align}
+$s_x$ mide la dispersión de \emph{una} medida; $u(\bar x)$ mide la dispersión
+de la \emph{media}, que es lo que se informa como resultado.
+
+\subsection{Por qué \texorpdfstring{$\sqrt n$}{raíz de n}}
+Por \eqref{eq:bilineal} con $a_i=1/n$ y $\Cov(X_i,X_j)=\sigma^2\delta_{ij}$, se
+obtiene $\Var(\bar X)=\frac{1}{n^2}\,n\sigma^2=\sigma^2/n$. Hace falta solo
+incorrelación, no gaussianidad.
+
+\subsection{Por qué \texorpdfstring{$n-1$}{n − 1}: insesgadez y grados de libertad}
+\begin{proposicion*}
+$\E[s_x^2]=\sigma^2$.
+\end{proposicion*}
+\begin{proof}
+Se tiene $\sum_i(x_i-\bar x)^2=\sum_i(x_i-\mu)^2-n(\bar x-\mu)^2$. Tomando
+esperanzas, $\E\bigl[\sum_i(x_i-\mu)^2\bigr]=n\sigma^2$ y
+$\E\bigl[n(\bar x-\mu)^2\bigr]=n\cdot\sigma^2/n=\sigma^2$, luego
+$\E\bigl[\sum_i(x_i-\bar x)^2\bigr]=(n-1)\sigma^2$.
+\end{proof}
+Geométricamente, el vector de residuos $(x_i-\bar x)_i\in\R^n$ cumple la
+ligadura $\sum_i(x_i-\bar x)=0$: vive en un subespacio de dimensión $n-1$ (el
+ortogonal a $(1,\dots,1)$). Ese número, elementos menos ligaduras, es lo que
+llamamos \emph{grados de libertad} $\nu$. En general,
+\begin{equation}\label{eq:nu}
+s^2=\frac1\nu\sum_i\varepsilon_i^2,\qquad \nu=n-q,
+\end{equation}
+donde $q$ es el número de parámetros estimados con los mismos datos ($q=1$ para
+la media, $q=2$ para un ajuste $y=ax+b$).
+
+\subsection{La incertidumbre de la incertidumbre}
+Si los datos son gaussianos, $\nu s^2/\sigma^2\sim\chi^2_\nu$. Por
+\eqref{eq:chi2} y \eqref{eq:escala}:
+\begin{equation}\label{eq:incinc}
+\Var(s^2)=\frac{\sigma^4}{\nu^2}\Var(\chi^2_\nu)=\frac{2\sigma^4}{\nu}
+\quad\Longrightarrow\quad \frac{u(s)}{s}\simeq\frac{1}{\sqrt{2\nu}}.
+\end{equation}
+(La segunda igualdad usa $\delta(s^2)=2s\,\delta s$.) Con $n=6$, la propia
+incertidumbre es incierta en un $\sim\SI{32}{\percent}$; hacen falta $\sim50$
+medidas para bajar del \SI{10}{\percent}. Consecuencia práctica: \emph{nunca más
+de dos cifras significativas en la incertidumbre}. Consecuencia teórica: $\nu$
+cuantifica cuánto te fías de tu $u$, y esta relación,
+$\Var(u^2)\simeq2u^4/\nu$, es la que usa Welch--Satterthwaite.
+
+% =========================================================================
+\section{Propagación de incertidumbres}\label{sec:propagacion}
+
+\subsection{Derivación (linealización + operador \texorpdfstring{$\E$}{E})}
+Sea $y=f(x_1,\dots,x_N)$ con entradas de mejores estimaciones $x_k$ (medias) y
+desarrollemos al primer orden:
+\begin{equation}\label{eq:linealizacion}
+y\simeq f(\mathbf x)+\sum_k c_k\,(X_k-x_k),\qquad
+c_k\equiv\left.\frac{\partial f}{\partial x_k}\right|_{\mathbf x}\quad\text{(coeficientes de sensibilidad).}
+\end{equation}
+El término constante no aporta varianza; el resto es una combinación lineal,
+así que por \eqref{eq:bilineal}:
+\begin{metodo}{Ley de propagación (GUM)}
+\begin{equation}\label{eq:propagacion}
+u^2(y)=\mathbf c^{\mathsf T}\Sigma\,\mathbf c=\sum_k c_k^2\,u^2(x_k)+2\sum_{k<l}c_kc_l\cov(x_k,x_l).
+\end{equation}
+Si las entradas son incorreladas:
+\begin{equation}\label{eq:propagacion-inc}
+u(y)=\sqrt{\sum_k c_k^2\,u^2(x_k)}.
+\end{equation}
+La mejor estimación es $y=f(x_1,\dots,x_N)$, evaluada en las mejores estimaciones.
+\end{metodo}
+Matricialmente es la congruencia $\Sigma_y=J\Sigma_xJ^{\mathsf T}$, con $J$ la
+jacobiana: la covarianza se transforma como una forma bilineal bajo la
+aplicación lineal tangente $\mathrm df$. La aproximación es válida si $f$ es
+casi lineal en un entorno de tamaño $\sim u(x_k)$; si no lo es, aparecen sesgos
+de segundo orden, proporcionales a $\partial^2 f$.
+
+\subsection{Atajo para productos y potencias}
+Si $y=C\,x_1^{a_1}x_2^{a_2}\cdots$, entonces $c_k=a_k\,y/x_k$ y
+\begin{equation}\label{eq:potencias}
+\left(\frac{u(y)}{y}\right)^{2}=\sum_k a_k^2\left(\frac{u(x_k)}{x_k}\right)^{2}.
+\end{equation}
+Así se ve de un vistazo qué entrada domina: los exponentes grandes amplifican.
+Por ejemplo, en $\rho=6M/\pi D^3$ el diámetro pesa $3^2=9$.
+
+\subsection{Las correlaciones pueden ayudar}
+Para $z=x_1-x_2$ con $u(x_1)=u(x_2)=u$: si $r=+1$, $u(z)=0$ (el error común se
+cancela; esta es la idea de medir diferencias); si $r=-1$, $u(z)=2u$.
+
+\subsection{Resolución del instrumento (incertidumbre tipo B)}
+Se modela la lectura como $\hat x=\bar x+C$, con $C$ una corrección uniforme de
+anchura $\Delta$, media nula e independiente de la dispersión estadística. Por
+\eqref{eq:propagacion-inc} y \eqref{eq:uniforme}:
+\begin{equation}\label{eq:resolucion}
+u(\hat x)=\sqrt{u^2(\bar x)+\frac{\Delta^2}{12}},\qquad\text{y con una sola medida: }\ u(z)=\frac{\Delta_z}{\sqrt{12}}.
+\end{equation}
+La resolución es una cota inferior de la incertidumbre y es despreciable si
+$u(\bar x)\gtrsim\Delta$. Convenio: en analógicos, $\Delta$ es la mínima
+división; en digitales, una unidad del último dígito. La resolución no se
+escribe con $\pm$.
+
+\subsection{Media ponderada}
+Si tienes estimaciones independientes $x_j\pm u_j$ de la misma magnitud, con
+$w_j=1/u_j^2$:
+\begin{equation}\label{eq:media-pond}
+\langle x\rangle=\frac{\sum_j w_jx_j}{\sum_j w_j},\qquad
+\frac{1}{u^2(\langle x\rangle)}=\sum_j\frac{1}{u_j^2}.
+\end{equation}
+Es el estimador lineal insesgado de varianza mínima (minimiza
+\eqref{eq:bilineal} con la ligadura $\sum_j a_j=1$, mediante un multiplicador de
+Lagrange). Solo tiene sentido si las estimaciones son compatibles entre sí; si
+no lo son, alguna incertidumbre está subestimada.
+
+% =========================================================================
+\section{Ajuste lineal por mínimos cuadrados (resumen)}\label{sec:ajuste}
+
+\subsection{Principio}
+Modelo $y_i=f(x_i;\mathbf a)+\varepsilon_i$ con $\varepsilon_i\sim\N(0,u_i^2)$
+independientes. La verosimilitud es $\propto e^{-\chi^2/2}$, luego maximizarla
+equivale a minimizar
+\begin{equation}\label{eq:chi2-ajuste}
+\chi^2(\mathbf a)=\sum_i\frac{\bigl[y_i-f(x_i;\mathbf a)\bigr]^2}{u_i^2}.
+\end{equation}
+Es un principio variacional discreto: imponer $\partial\chi^2/\partial a_j=0$ da
+las ecuaciones normales.
+
+\subsection{Recta \texorpdfstring{$y=ax+b$}{y = ax + b} con incertidumbre común}
+\begin{equation}\label{eq:recta}
+\begin{gathered}
+a=\frac{\cov(x,y)}{\var(x)},\qquad b=\bar y-a\bar x,\qquad
+s_\varepsilon=\sqrt{\frac{\sum_i(y_i-ax_i-b)^2}{n-2}},\\[2pt]
+u(a)=\frac{s_\varepsilon}{\sqrt{(n-1)\var(x)}},\qquad u(b)=u(a)\sqrt{\overline{x^2}},
+\end{gathered}
+\end{equation}
+con $\nu=n-2$. Con incertidumbres distintas, se sustituyen los promedios por
+promedios ponderados con $w_i=1/u_i^2$, y
+$u(a)=\bigl(\sum_iw_i\bigr)^{-1/2}\bigl(\langle x^2\rangle-\langle x\rangle^2\bigr)^{-1/2}$.
+Para comprobar el modelo: $s_\varepsilon$ debe ser comparable a la incertidumbre
+de las $y_i$, o bien $\chi^2_\mathrm{min}\approx\nu$, y los residuos no deben
+mostrar tendencias.
+
+% =========================================================================
+\section{Incertidumbre expandida y fórmula de Welch--Satterthwaite}\label{sec:expandida}
+
+\subsection{Factor de cobertura}
+Si los datos son gaussianos, $(\bar x-\mu)/u(\bar x)$ no es $\N(0,1)$, porque
+$u(\bar x)$ es estimada; es exactamente una $t_{n-1}$, por \eqref{eq:student}
+con $Z=(\bar x-\mu)\sqrt n/\sigma$ y $V=(n-1)s^2/\sigma^2$. De ahí:
+\begin{metodo}{Incertidumbre expandida al 95\,\%}
+\begin{equation}\label{eq:expandida}
+U(x)=t_{95\%,\nu}\,u(x),\qquad P\bigl(\mu\in[x-U,\,x+U]\bigr)\simeq\SI{95}{\percent},
+\end{equation}
+y se informa como $x\pm U(x)$, indicando que es un intervalo al
+\SI{95}{\percent}. La incertidumbre típica se escribe preferentemente como
+$x(u)$, p.\,ej.\ \SI{423(12)}{\nano\meter}.
+\end{metodo}
+
+\begin{table}[h]
+\centering
+\caption{Factor de cobertura $t_{95\%,\nu}$ para cada número de grados de libertad.}\label{tab:t}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l*{13}{c}@{}}
+\toprule
+$\nu$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 20 & 50 & $\infty$\\
+\midrule
+$t_{95\%,\nu}$ & 12,71 & 4,30 & 3,18 & 2,78 & 2,57 & 2,45 & 2,36 & 2,31 & 2,26 & 2,23 & 2,09 & 2,01 & 1,96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para elegir la fila hay que conocer $\nu$. Con una media, $\nu=n-1$. Con una
+magnitud derivada de varias entradas, cada una con su $\nu_i$, la respuesta la
+da Welch--Satterthwaite.
+
+\subsection{Enunciado}
+Para una magnitud derivada de varias entradas:
+\begin{metodo}{Fórmula de Welch--Satterthwaite}
+Para $y=f(x_1,\dots,x_N)$ con entradas incorreladas y $u(x_i)$ con $\nu_i$
+grados de libertad:
+\begin{equation}\label{eq:ws}
+\nu_\mathrm{eff}=\frac{u^4(y)}{\displaystyle\sum_i\frac{c_i^4\,u^4(x_i)}{\nu_i}},
+\qquad\text{truncado al entero inferior.}
+\end{equation}
+Las contribuciones exactas (resolución modelada como uniforme, constantes)
+tienen $\nu_i=\infty$: no aparecen en el denominador.
+\end{metodo}
+
+\subsection{Derivación (por igualación de momentos)}
+La idea es tratar $u^2(y)$ como un estimador de varianza y preguntarse a
+cuántos grados de libertad «equivale».
+\begin{enumerate}
+  \item Cada $u_i^2\equiv u^2(x_i)$ es un estimador con
+        $\Var(u_i^2)\simeq2u_i^4/\nu_i$, por \eqref{eq:incinc}.
+  \item $u^2(y)=\sum_ic_i^2u_i^2$ es una combinación lineal de esas varianzas
+        estimadas. Suponiendo que las $u_i^2$ son incorreladas entre sí, por
+        \eqref{eq:bilineal}:
+        \begin{equation}\label{eq:var-u2}
+        \Var\bigl(u^2(y)\bigr)=\sum_ic_i^4\Var(u_i^2)\simeq\sum_i\frac{2c_i^4u_i^4}{\nu_i}.
+        \end{equation}
+  \item Se exige que $u^2(y)$ se comporte como una varianza muestral con
+        $\nu_\mathrm{eff}$ grados de libertad, es decir,
+        $\Var\bigl(u^2(y)\bigr)\simeq2u^4(y)/\nu_\mathrm{eff}$.
+  \item Igualando 2 y 3, el factor 2 se cancela y resulta \eqref{eq:ws}.
+\end{enumerate}
+Es una aproximación (Satterthwaite, 1946): una combinación de $\chi^2$ no es
+exactamente una $\chi^2$, pero se aproxima por la que tiene los mismos dos
+primeros momentos.
+
+\subsection{Propiedades y casos particulares}
+Llamando $a_i=c_i^2u_i^2\ge0$, de modo que $u^2(y)=\sum_ia_i$:
+\begin{equation}\label{eq:cotas}
+\min_i\nu_i\ \le\ \nu_\mathrm{eff}\ \le\ \sum_i\nu_i.
+\end{equation}
+\emph{Cota inferior:} $\sum_ia_i^2/\nu_i\le(\min\nu)^{-1}\sum_ia_i^2\le(\min\nu)^{-1}\bigl(\sum_ia_i\bigr)^2$.
+\emph{Cota superior:} por Cauchy--Schwarz,
+$\bigl(\sum_ia_i\bigr)^2=\Bigl(\sum_i\frac{a_i}{\sqrt{\nu_i}}\sqrt{\nu_i}\Bigr)^2\le\sum_i\frac{a_i^2}{\nu_i}\,\sum_i\nu_i$.
+
+\emph{Interpretación:} domina la entrada que más contribuye a $u^2(y)$. Si una
+sola entrada domina, $\nu_\mathrm{eff}\approx$ sus $\nu_i$. Casos útiles:
+\begin{itemize}
+  \item Dos entradas con $c_i=1$ y $u_1\simeq u_2$:
+        $\nu_\mathrm{eff}=\dfrac{4\nu_1\nu_2}{\nu_1+\nu_2}$.
+  \item Media de $n$ medidas más resolución $\Delta$ (que tiene $\nu=\infty$):
+        \begin{equation}\label{eq:ws-resolucion}
+        \nu_\mathrm{eff}=(n-1)\,\frac{\bigl[u^2(\bar x)+\Delta^2/12\bigr]^2}{u^4(\bar x)}\ \ge\ n-1.
+        \end{equation}
+        Añadir una contribución «exacta» \emph{aumenta} los grados de libertad.
+  \item Si $y=f(x)$ depende de una sola entrada, $c$ se cancela y
+        $\nu_\mathrm{eff}=\nu_x$.
+\end{itemize}
+\begin{observacion}
+Por las cuartas potencias, conviene usar todas las cifras de las $u$ al
+calcular $\nu_\mathrm{eff}$ y redondear solo al final.
+\end{observacion}
+
+% =========================================================================
+\section{Ejemplos resueltos}\label{sec:ejemplos}
+
+\begin{ejemplo}{Momento de inercia de un cilindro, $I=\frac12MR^2$}
+\textbf{Datos.} $M=\SI{252.6}{\gram}$, $u(M)=\SI{2.5}{\gram}$ ($n=8$,
+$\nu_M=7$); $R=\SI{6.35}{\centi\meter}$, $u(R)=\SI{0.05}{\centi\meter}$ ($n=5$,
+$\nu_R=4$).
+\begin{enumerate}
+  \item \emph{Mejor estimación.} $I=\frac12(252{,}6)(6{,}35)^2=\SI{5092.73}{\gram\centi\meter\squared}$.
+  \item \emph{Sensibilidades.} $c_M=R^2/2=\SI{20.161}{\centi\meter\squared}$ y
+        $c_R=MR=\SI{1604.0}{\gram\centi\meter}$, de donde $c_Mu(M)=50{,}40$ y
+        $c_Ru(R)=80{,}20$ (en \si{\gram\centi\meter\squared}).
+  \item \emph{Propagación.} $u^2(I)=50{,}40^2+80{,}20^2=8972{,}6$, así que
+        $u(I)=\SI{94.72}{\gram\centi\meter\squared}$. Por \eqref{eq:potencias}:
+        $u_r^2=(\SI{0.99}{\percent})^2+4(\SI{0.79}{\percent})^2$.
+  \item \emph{Welch--Satterthwaite.}
+        \[
+        \nu_\mathrm{eff}=\frac{8972{,}6^2}{50{,}40^4/7+80{,}20^4/4}
+        =\frac{8{,}051\times10^{7}}{9{,}22\times10^{5}+1{,}034\times10^{7}}=7{,}15\ \to\ 7.
+        \]
+        Cumple $4\le7\le11$, como exige \eqref{eq:cotas}, y está cerca de
+        $\nu_R$ porque $R$ domina.
+  \item \emph{Expandida.} $t_{95\%,7}=2{,}36$, luego
+        $U(I)=2{,}36\times94{,}72=\SI{224}{\gram\centi\meter\squared}$.
+\end{enumerate}
+\textbf{Resultado.} $I=\SI{5.093(95)}{\kilo\gram\centi\meter\squared}$ (típica) o
+$I=\SI{5.09\pm0.22}{\kilo\gram\centi\meter\squared}$ (\SI{95}{\percent}, $\nu_\mathrm{eff}=7$).
+\end{ejemplo}
+
+\begin{ejemplo}{Sección de un hilo, $A=\pi D^2/4$ (ejercicio 9 de los apuntes)}
+\textbf{Datos.} $n=5$ medidas, $\bar D=\SI{0.253}{\milli\meter}$,
+$u(\bar D)=\SI{0.007}{\milli\meter}$, resolución $\Delta=\SI{0.01}{\milli\meter}$.
+\begin{enumerate}
+  \item \emph{Incluir la resolución.} Por \eqref{eq:resolucion}:
+        \[
+        u(\hat D)=\sqrt{0{,}007^2+0{,}01^2/12}
+        =\sqrt{4{,}9\times10^{-5}+8{,}33\times10^{-6}}\ \si{\milli\meter}=\SI{0.007572}{\milli\meter}.
+        \]
+  \item \emph{Propagación.} $A=\SI{0.050273}{\milli\meter\squared}$ y
+        $c=\pi D/2=\SI{0.39741}{\milli\meter}$, de donde
+        $u(A)=\SI{0.003009}{\milli\meter\squared}$ (relativa:
+        $2\times\SI{2.99}{\percent}\approx\SI{6.0}{\percent}$).
+  \item \emph{Grados de libertad.} Por \eqref{eq:ws-resolucion} con $n-1=4$:
+        $\nu_\mathrm{eff}=4\,(5{,}733/4{,}9)^2=5{,}48\to5$. Como $A$ depende
+        solo de $D$, el mismo $\nu_\mathrm{eff}$ vale para $A$.
+  \item \emph{Expandida.} $t_{95\%,5}=2{,}57$, luego
+        $U(A)=\SI{0.00773}{\milli\meter\squared}$.
+\end{enumerate}
+\textbf{Resultado.} $A=\SI{0.0503\pm0.0077}{\milli\meter\squared}$
+(\SI{95}{\percent}, $\nu_\mathrm{eff}=5$), es decir, el intervalo
+$[0{,}0426;\,0{,}0580]$\,\si{\milli\meter\squared}.
+\end{ejemplo}
+
+% =========================================================================
+\section{Receta para los informes de laboratorio}\label{sec:receta}
+
+\begin{metodo}{Algoritmo}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Medidas directas repetidas:} calcula $\bar x$, $s_x$,
+        $u(\bar x)=s_x/\sqrt n$ y $\nu=n-1$.
+  \item \emph{Resolución:} $u(\hat x)=\sqrt{u^2(\bar x)+\Delta^2/12}$ y su
+        $\nu_\mathrm{eff}$ con \eqref{eq:ws-resolucion}. Con una sola medida:
+        $u=\Delta/\sqrt{12}$ y $\nu=\infty$.
+  \item \emph{Otras tipo B} (certificado, tolerancia del fabricante):
+        conviértelas en $u$ típica (si es una cota uniforme $\pm a$,
+        $u=a/\sqrt3$) y asígnales $\nu$ (alto si te fías; o bien
+        $\nu\approx\frac12(u/\delta u)^2$ por \eqref{eq:incinc}).
+  \item \emph{Magnitud derivada:} $y=f(\mathbf x)$; las $c_k$ se evalúan en las
+        mejores estimaciones; $u(y)$ por \eqref{eq:propagacion-inc}, o por
+        \eqref{eq:propagacion} si hay correlaciones. Si es producto de
+        potencias, usa \eqref{eq:potencias}.
+  \item \emph{Ajustes:} parámetros e incertidumbres por \eqref{eq:recta}, con
+        $\nu=n-2$.
+  \item \emph{Grados de libertad efectivos:} Welch--Satterthwaite
+        \eqref{eq:ws}, truncando hacia abajo.
+  \item \emph{Expandida:} $U=t_{95\%,\nu_\mathrm{eff}}\,u$.
+  \item \emph{Presentación:} incertidumbre con 1--2 cifras significativas; el
+        valor, redondeado a la misma posición decimal; redondeo al par si el
+        dígito sobrante es exactamente 5; y declara siempre qué significa la
+        incertidumbre, p.\,ej.\ «$x\pm U$, \SI{95}{\percent},
+        $\nu_\mathrm{eff}=7$» o «$x(u)$, incertidumbre típica».
+\end{enumerate}
+\end{metodo}
+
+\subsection{Errores típicos}
+\begin{itemize}
+  \item Usar $s_x$ en lugar de $s_x/\sqrt n$ como incertidumbre de la media, o
+        al revés.
+  \item Dividir por $n$ en vez de $n-1$ en la varianza muestral.
+  \item Redondear en pasos intermedios, sobre todo antes de
+        Welch--Satterthwaite.
+  \item Escribir la resolución con $\pm$ como si fuera una incertidumbre.
+  \item Ignorar una correlación evidente (dos magnitudes medidas con el mismo
+        instrumento descalibrado): los errores sistemáticos no se reducen
+        promediando.
+  \item Promediar con pesos estimaciones incompatibles.
+\end{itemize}
+
+\subsection{Vocabulario mínimo (VIM/GUM)}
+\begin{itemize}
+  \item \emph{Precisión:} dispersión. \emph{Exactitud:} cercanía al valor
+        verdadero. Una medida puede ser precisa y no exacta (sistemáticos).
+  \item \emph{Tipo A:} evaluada estadísticamente. \emph{Tipo B:} evaluada por
+        otros medios (resolución, certificados). Ambas se combinan igual, por
+        \eqref{eq:propagacion-inc}.
+  \item \emph{Incertidumbre típica $u$:} una desviación típica
+        ($\sim\SI{68}{\percent}$). \emph{Expandida $U=k\,u$:} intervalo de
+        cobertura (habitualmente \SI{95}{\percent}).
+\end{itemize}
+
+% =========================================================================
+\section*{Referencias}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2.2em, itemsep=3pt]\small
+  \item A. Rodríguez González. \emph{Notes on Uncertainty in Measurements}.
+        Laboratorio de Mecánica y Ondas, Universidad de Salamanca, 2025.
+  \item JCGM 100:2008. \emph{Guide to the Expression of Uncertainty in
+        Measurement} (GUM). BIPM, 2008.
+  \item L. Kirkup y R. B. Frenkel. \emph{An Introduction to Uncertainty in
+        Measurement}. Cambridge University Press, 2006.
+  \item F. E. Satterthwaite. An approximate distribution of estimates of
+        variance components. \emph{Biometrics Bulletin} \textbf{2}, 110, 1946.
+\end{enumerate}
+
+\end{document}

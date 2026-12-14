@@ -1,0 +1,2 @@
+t95 = float(stats.t.ppf(0.975, nu)) if nu > 0 else float("nan")
+return dict(a=a, b=b, ua=ua * factor, Ua=t95 * ua * factor, ...)

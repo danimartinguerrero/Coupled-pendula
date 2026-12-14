@@ -1,0 +1,231 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Laboratorio de Mecánica y Ondas · volumen de la asignatura
+% Portada, índice y los documentos en orden, incluidos tal cual (pdfpages):
+% ninguno se modifica.
+% Compilación:
+%   pdflatex main.tex                                  -> una cara
+%   pdflatex -jobname=main-doble "\def\DOBLECARA{}\input{main}"
+%       -> doble cara: cada documento empieza en página impar
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{XCharter}
+\usepackage[xcharter,vvarbb]{newtxmath}
+\usepackage[final]{microtype}
+\usepackage{amsmath}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{azulprof}{HTML}{0A1736}
+\definecolor{azulacero}{HTML}{173A82}
+\definecolor{azulpetroleo}{HTML}{2353A8}
+\definecolor{turquesa}{HTML}{3D74C7}
+\definecolor{aguamarina}{HTML}{93B4E2}
+\definecolor{azulclaro}{HTML}{C2D3EC}
+\definecolor{grispizarra}{HTML}{3E4859}
+\definecolor{grisclaro}{HTML}{E3E8F1}
+\definecolor{azulfondo}{HTML}{F2F5FA}
+\usepackage{tikz}
+\usetikzlibrary{babel, calc, arrows.meta, decorations.pathmorphing, shadings, patterns}
+\usepackage{pdfpages}
+\usepackage[colorlinks=true, linkcolor=azulacero, urlcolor=azulacero,
+            pdftitle={Laboratorio de Mecánica y Ondas · Informes de prácticas},
+            pdfauthor={David Gómez García; Daniel Martín Guerrero},
+            bookmarksopen=true, bookmarksnumbered=false]{hyperref}
+\usepackage{bookmark}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- Doble cara: cada documento empieza en página impar ---------------
+\newif\ifdoblecara
+\ifdefined\DOBLECARA \doblecaratrue \fi
+\newcommand{\aimpar}{\ifdoblecara\ifodd\value{page}\else
+  \hbox{}\thispagestyle{empty}\newpage\fi\fi}
+
+% ---- Inclusión de un documento, con marcador y etiqueta ---------------
+% \documento{etiqueta}{fichero}{marcador}
+\newcommand{\documento}[3]{%
+  \aimpar
+  \includepdf[pages=-, fitpaper=false, noautoscale=true,
+              addtotoc={1,section,1,{#3},#1}]{#2}}
+
+% Número de páginas de cada documento (se rellena con el script de abajo)
+\input{paginas}
+
+\begin{document}
+\pdfbookmark[1]{Portada}{portada}
+% =========================================================================
+%                                PORTADA
+% =========================================================================
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (O) at (current page.south west);
+
+  % ---- Sello: banda vertical en el margen izquierdo, con un tono por práctica
+  \fill[azulprof] ($(O)+(0,0)$) rectangle ($(O)+(0.5cm,29.7cm)$);
+  \foreach \c [count=\i] in {azulclaro,aguamarina,turquesa,azulpetroleo,azulacero,aguamarina,azulclaro}{
+    \fill[\c] ($(O)+(0,{12.6+0.62*\i})$) rectangle ($(O)+(0.5cm,{12.6+0.62*\i+0.62})$);}
+
+  % ---- Cabecera
+  \node[anchor=north west, inner sep=0] at ($(O)+(2.2cm,27.9cm)$)
+    {\includegraphics[height=1.42cm]{../comun/logo-usal.png}};
+  \node[anchor=north east, inner sep=0] at ($(O)+(18.8cm,27.9cm)$)
+    {\includegraphics[height=1.42cm]{../comun/logo-ciencias.png}};
+  \draw[azulclaro, line width=0.4pt] ($(O)+(2.2cm,26.0cm)$) -- ($(O)+(18.8cm,26.0cm)$);
+  \draw[azulacero, line width=1.6pt] ($(O)+(2.2cm,26.0cm)$) -- ($(O)+(4.4cm,26.0cm)$);
+  \node[anchor=north west, inner sep=0, text=grispizarra, font=\scshape\small]
+    at ($(O)+(2.2cm,25.7cm)$) {\textls[80]{Universidad de Salamanca\ \textbar\ Facultad de Ciencias}};
+  \node[anchor=north east, inner sep=0, text=grispizarra, font=\scshape\small]
+    at ($(O)+(18.8cm,25.7cm)$) {\textls[80]{Grado en Física}};
+
+  % ---- Motivo: una «onda de péndulos». Siete péndulos de longitudes
+  % crecientes, uno por práctica, colgados de un mismo soporte; en este
+  % instante sus masas dibujan una onda. Detrás de cada uno, dos posiciones
+  % anteriores, cada vez más tenues, sugieren el vaivén.
+  \begin{scope}[shift={(O)}, x=1cm, y=1cm]
+    \def\ytop{24.45}
+    % soporte
+    \fill[pattern=north east lines, pattern color=grispizarra!45] (2.9,\ytop) rectangle (18.1,{\ytop+0.32});
+    \draw[grispizarra, line width=1.1pt] (2.9,\ytop) -- (18.1,\ytop);
+    \foreach \n [count=\i from 0] in {1,2,3,4,5,7,8}{
+      \pgfmathsetmacro{\px}{3.6+2.15*\i}
+      \pgfmathsetmacro{\L}{7.0+1.9*sin(deg(1.05*\i-0.6))}
+      \pgfmathsetmacro{\th}{7*cos(deg(1.05*\i-0.6))}
+      \pgfmathsetmacro{\dth}{-7*sin(deg(1.05*\i-0.6))}   % sentido del movimiento
+      % trayectoria de la masa
+      \draw[grisclaro, line width=0.6pt] ({\px+\L*sin(-11)},{\ytop-\L*cos(-11)})
+        arc[start angle=-101, end angle=-79, radius=\L];
+      % posiciones anteriores (estela)
+      \foreach \k/\op in {2/0.10, 1/0.2}{
+        \pgfmathsetmacro{\tg}{\th-\k*0.55*\dth}
+        \draw[azulacero, opacity=\op, line width=0.5pt] (\px,\ytop) -- ({\px+\L*sin(\tg)},{\ytop-\L*cos(\tg)});
+        \fill[azulacero, opacity=\op] ({\px+\L*sin(\tg)},{\ytop-\L*cos(\tg)}) circle (0.5);}
+      % hilo y pivote
+      \draw[grispizarra, line width=0.7pt] (\px,\ytop) -- ({\px+\L*sin(\th)},{\ytop-\L*cos(\th)});
+      \fill[grispizarra] (\px,\ytop) circle (1.6pt);
+      \coordinate (b\i) at ({\px+\L*sin(\th)},{\ytop-\L*cos(\th)});}
+    % la onda que dibujan las masas en este instante
+    \draw[aguamarina, densely dashed, line width=0.7pt]
+      plot[smooth, tension=0.6] coordinates {(b0) (b1) (b2) (b3) (b4) (b5) (b6)};
+    % masas, por encima de la onda
+    \foreach \n [count=\i from 0] in {1,2,3,4,5,7,8}{
+      \shade[ball color=azulacero] (b\i) circle (0.55);
+      \node[text=white, font=\bfseries\large] at (b\i) {\n};}
+    % nombres de las prácticas, en fila bajo las masas
+    \foreach \nm [count=\i from 0] in {{Momento de\\inercia}, {Ondas\\estacionarias}, {Péndulos\\acoplados},
+                                       {Péndulo\\de Pohl}, {Giróscopo}, {Tubo de\\Quincke}, {Efecto\\Doppler}}{
+      \node[anchor=north, text width=2.1cm, align=center, font=\itshape\footnotesize,
+            text=grispizarra, inner sep=0] at ({3.6+2.15*\i},14.05) {\nm};}
+    \draw[azulclaro, line width=0.4pt] (2.9,14.45) -- (18.1,14.45);
+  \end{scope}
+
+  % ---- Franja: el oscilador que lo une todo
+  \node[anchor=center, text=azulprof] at ($(O)+(10.5cm,12.15cm)$)
+    {$\ddot x+2\gamma\,\dot x+\omega_0^{2}\,x=\dfrac{F(t)}{m}$};
+  \node[anchor=north, text=grispizarra, font=\scshape\scriptsize] at ($(O)+(10.5cm,11.45cm)$)
+    {\textls[160]{siete prácticas, un mismo oscilador}};
+
+  % ---- Bloque del título
+  \node[anchor=north west, inner sep=0, text width=16.6cm, align=left]
+    at ($(O)+(2.2cm,10.3cm)$)
+    {{\color{azulacero}\scshape\large\textls[120]{Grado en Física\ \textbar\ Curso 2025/2026}}\\[12pt]
+     {\color{azulprof}\fontsize{40}{44}\selectfont\bfseries\spaceskip=0.26em plus 0.08em\relax Laboratorio de\\[2pt] Mecánica y Ondas}\\[12pt]
+     {\color{azulpetroleo}\itshape\Large Informes de prácticas y material complementario}\\[13pt]
+     {\color{azulacero}\rule{2.2cm}{1.6pt}}};
+
+  % ---- Pie: documento, autores y tutores
+  \draw[azulclaro, line width=0.4pt] ($(O)+(2.2cm,4.6cm)$) -- ($(O)+(18.8cm,4.6cm)$);
+  \node[anchor=north west, inner sep=0, text width=5.2cm, align=left] at ($(O)+(2.2cm,4.25cm)$)
+    {{\scshape\small\color{azulacero}\textls[80]{Documento}}\\[3pt]
+     {\large\bfseries\color{azulprof}Volumen de la asignatura}};
+  \node[anchor=north west, inner sep=0, text width=5.6cm, align=left] at ($(O)+(7.6cm,4.25cm)$)
+    {{\scshape\small\color{azulacero}\textls[80]{Autores}}\\[3pt]
+     {\large\color{black!85}David Gómez García\\ Daniel Martín Guerrero}};
+  \node[anchor=north west, inner sep=0, text width=5cm, align=left] at ($(O)+(13.8cm,4.25cm)$)
+    {{\scshape\small\color{azulacero}\textls[80]{Tutores}}\\[3pt]
+     {\large\color{black!85}Mario Amado\\ Ivan de Martino\\ Manuel Pino}};
+  \node[anchor=south east, inner sep=0, text=grispizarra, font=\scshape\small]
+    at ($(O)+(18.8cm,1.4cm)$) {\textls[100]{Salamanca, 2026}};
+  \draw[azulacero, line width=1.6pt] ($(O)+(16.6cm,1.15cm)$) -- ($(O)+(18.8cm,1.15cm)$);
+\end{tikzpicture}
+\newpage
+
+% =========================================================================
+%                                 ÍNDICE
+% =========================================================================
+\pdfbookmark[1]{Índice}{indice}
+\newcommand{\grupo}[1]{%
+  \par\vspace{14pt}
+  {\color{turquesa}\scshape\textls[100]{#1}}\par\vspace{3pt}
+  {\color{azulclaro}\rule{\linewidth}{0.4pt}}\par\vspace{6pt}}
+% \entrada{insignia}{título}{subtítulo}{etiqueta}{páginas}
+\newcommand{\entrada}[5]{%
+  \par\noindent
+  \begin{tikzpicture}[baseline=(b.base)]
+    \node[circle, minimum size=1.02cm, inner sep=0, shading=ball, ball color=azulacero,
+          text=white, font=\bfseries\large] (b) {#1};
+  \end{tikzpicture}\hspace{0.9em}%
+  \begin{minipage}[c]{0.70\linewidth}\raggedright
+    \hyperref[#4]{{\color{azulprof}\large\bfseries #2}}\\[1pt]
+    {\color{grispizarra}\itshape #3}
+  \end{minipage}\hfill
+  {\color{grispizarra}\small #5~págs.}\par\vspace{12pt}}
+
+\vspace*{0.6cm}
+{\color{azulprof}\fontsize{28}{32}\selectfont\scshape\textls[60]{Índice}}\par\vspace{6pt}
+\tikz{\draw[azulclaro, line width=0.4pt] (0,0) -- (\linewidth,0);
+      \draw[azulacero, line width=1.6pt] (0,0) -- (2.2cm,0);}\par
+\vspace{4pt}
+{\color{grispizarra}\itshape Laboratorio de Mecánica y Ondas \textperiodcentered\ Grado en Física
+\textperiodcentered\ Universidad de Salamanca \textperiodcentered\ Curso 2025/2026}\par
+
+\grupo{Informes de prácticas}
+\entrada{1}{Momento de inercia. Teorema de Steiner}{Oscilaciones de torsión de un sólido rígido}{doc-p1}{\PagUno}
+\entrada{2}{Ondas estacionarias}{Modos normales de una cuerda tensa}{doc-p2}{\PagDos}
+\entrada{3}{Péndulos acoplados}{Modos normales de oscilación y pulsaciones}{doc-p3}{\PagTres}
+\entrada{4}{Péndulo de Pohl}{Oscilaciones libres, amortiguadas y forzadas: la resonancia}{doc-p4}{\PagCuatro}
+\entrada{5}{Giróscopo}{Rotación, precesión y nutación de un sólido rígido}{doc-p5}{\PagCinco}
+\entrada{7}{Tubo de Quincke}{Principio de superposición e interferencia}{doc-p7}{\PagSiete}
+\entrada{8}{Efecto Doppler con ultrasonidos}{Emisor y receptor en movimiento}{doc-p8}{\PagOcho}
+
+\grupo{Material complementario}
+\entrada{8\kern0.5pt\textsuperscript{\scriptsize A}}{Redondeo y ajuste por mínimos cuadrados ponderados}{Anexo a la práctica 8: el código, línea a línea}{doc-redondeo}{\PagRed}
+\entrada{\Large$u$}{Incertidumbres de medida}{Lo esencial, formalizado: propagación y Welch--Satterthwaite}{doc-inc}{\PagInc}
+
+\vfill
+% ---- El volumen, en páginas: una barra con un tramo por documento
+{\color{turquesa}\scshape\textls[100]{El volumen, en páginas}}\par\vspace{8pt}
+\begin{tikzpicture}
+  \pgfmathsetmacro{\tot}{\PagUno+\PagDos+\PagTres+\PagCuatro+\PagCinco+\PagSiete+\PagOcho+\PagRed+\PagInc}
+  \pgfmathsetmacro{\esc}{\linewidth/\tot/1cm}
+  \def\x{0}
+  \foreach \n/\c/\lb in {\PagUno/azulclaro/1, \PagDos/aguamarina/2, \PagTres/turquesa/3, \PagCuatro/azulpetroleo/4,
+                         \PagCinco/azulacero/5, \PagSiete/azulpetroleo!70/7, \PagOcho/turquesa!80/8,
+                         \PagRed/aguamarina!70/{8\textsuperscript{A}}, \PagInc/azulclaro!80/$u$}{
+    \pgfmathsetmacro{\w}{\n*\esc}
+    \fill[\c] (\x,0) rectangle ++(\w-0.04,0.42);
+    \node[font=\scriptsize\bfseries, text=azulprof, anchor=south] at ({\x+\w/2},0.46) {\lb};
+    \node[font=\scriptsize, text=grispizarra, anchor=north] at ({\x+\w/2},-0.04) {\n};
+    \pgfmathsetmacro{\nx}{\x+\w}\global\let\x\nx}
+\end{tikzpicture}
+\par\vspace{12pt}
+{\color{azulclaro}\rule{\linewidth}{0.4pt}}\par\vspace{4pt}
+{\small\color{grispizarra}\itshape Cada documento se reproduce tal cual, con su propia portada y su propia numeración de páginas.}
+\newpage
+
+% =========================================================================
+%                          DOCUMENTOS, EN ORDEN
+% =========================================================================
+\documento{doc-p1}{../informes/p1-steiner.pdf}{Práctica 1 · Momento de inercia. Teorema de Steiner}
+\documento{doc-p2}{../informes/p2-ondas.pdf}{Práctica 2 · Ondas estacionarias}
+\documento{doc-p3}{../informes/p3-acoplados.pdf}{Práctica 3 · Péndulos acoplados}
+\documento{doc-p4}{../informes/p4-pohl.pdf}{Práctica 4 · Péndulo de Pohl}
+\documento{doc-p5}{../informes/p5-giroscopo.pdf}{Práctica 5 · Giróscopo}
+\documento{doc-p7}{../informes/p7-quincke.pdf}{Práctica 7 · Tubo de Quincke}
+\documento{doc-p8}{../informes/p8-doppler.pdf}{Práctica 8 · Efecto Doppler con ultrasonidos}
+\documento{doc-redondeo}{../redondeo/main.pdf}{Anexo a la práctica 8 · Redondeo y ajuste ponderado}
+\documento{doc-inc}{../incertidumbres/main.pdf}{Apuntes · Incertidumbres de medida}
+
+\end{document}
