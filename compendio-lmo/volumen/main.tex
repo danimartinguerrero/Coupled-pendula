@@ -28,7 +28,7 @@
 \definecolor{azulfondo}{HTML}{F5F7FB}
 \definecolor{ambar}{HTML}{B7791F}
 \usepackage{tikz}
-\usetikzlibrary{babel, calc}
+\usetikzlibrary{babel, calc, arrows.meta, decorations.pathmorphing}
 \usepackage{pdfpages}
 \usepackage[colorlinks=true, linkcolor=azulacero, urlcolor=azulacero,
             pdftitle={Laboratorio de Mecánica y Ondas · Informes de prácticas},
@@ -65,9 +65,10 @@
   Péndulos acoplados\enspace\textperiodcentered\enspace Péndulo de Pohl\\
   Giróscopo\enspace\textperiodcentered\enspace Tubo de Quincke\enspace\textperiodcentered\enspace Efecto Doppler\\
   Redondeo y ajuste ponderado\enspace\textperiodcentered\enspace Incertidumbres de medida}
-\newcommand{\PFigura}{\retratopendulo}
-\newcommand{\PPie}{Retrato de fase del péndulo simple, $\ddot\theta+(g/\ell)\sin\theta=0$: libraciones, separatriz y rotaciones.}
-\newcommand{\PFormula}{$\displaystyle \ddot x+2\gamma\,\dot x+\omega_0^2\,x=\frac{F(t)}{m}$}
+\input{../comun/figura-acoplados}
+\newcommand{\PFigura}{\figuraacoplados}
+\newcommand{\PPie}{Dos péndulos acoplados: su trayectoria en el plano $(\varphi_1,\varphi_2)$, entre los modos en fase y en contrafase, y sus pulsaciones.}
+\newcommand{\PFormula}{$\displaystyle I\ddot\varphi_{1,2}=-mgL\,\varphi_{1,2}\pm k\ell^2(\varphi_2-\varphi_1)\qquad\Longrightarrow\qquad \omega_\pm=\frac{\omega_1\pm\omega_0}{2}$}
 \newcommand{\PAutorEt}{Autores}
 \newcommand{\PAutor}{David Gómez García\\ Daniel Martín Guerrero}
 \newcommand{\PProfEt}{Tutores}
